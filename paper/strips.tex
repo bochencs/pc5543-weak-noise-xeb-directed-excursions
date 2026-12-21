@@ -1,0 +1,205 @@
+\section{Concentration at weak local noise}
+Hunter-Jones and Haferkamp~\cite[Outlook]{hjh} ask whether the
+concentration of ideal collision statistics persists with local
+depolarization. Dalzell, Hunter-Jones and Brand\~ao~\cite{dhb} obtain
+averaged estimates for noisy circuits and their approximation by global
+white noise. Here the probability concerns the collision excess of the
+same sampled circuit relative to its own ensemble mean. At the opposite
+extreme of very strong noise, the community result~\cite{asa} and
+review~\cite{rev} give obstructions to concentration and sampling.
+The proofs below do not use those obstructions.
+
+\subsection{Statement}
+
+Let $n$ be even, $d=2^n$, $L=\lceil cn\rceil$, and $c$ a sufficiently large fixed constant independent of the accuracy and the noise. Use independent Haar two-site gates in alternating perfect matchings of the periodic chain. Start in the computational zero state. After each layer apply independent local replacement by the maximally mixed qubit with probability $\gamma$. Put $p,q$ for the ideal and noisy computational laws, $u$ for the uniform law,
+\[
+  \|v\|_d^2=d\sum_i v_i^2,\qquad C=\|q-u\|_d^2,\qquad m=\mathbb E C.
+\]
+Define
+\[
+ \theta=\tfrac34(2\gamma-\gamma^2),\quad z=(1-\theta)^{-n}-1,\quad
+ w=(1+z)^{-L},\qquad \beta=(1-3\gamma/4)^{nL}.
+\]
+
+For some positive constants $a,A,z_0$ depending at most on $c$, uniformly in $0\le z\le z_0$,
+\[
+ |m/w-1|\le A(z+e^{-an}),\qquad
+ \mathbb E\|q-u-\beta(p-u)\|_d^2\le A w(z+e^{-an}).                 \tag{1}
+\]
+For each fixed $0<\delta<1$, with $a_\delta,A_\delta,z_\delta>0$ depending at most on $c,\delta$, uniformly for $0\le z\le z_\delta$,
+\[
+ \Pr\big\{|C-m|>\delta m\ \text{or}\
+       \|q-u-\beta(p-u)\|_d^2>\delta w\big\}
+       \le A_\delta\exp[-a_\delta\min(n,1/z)].                    \tag{2}
+\]
+Read $1/0=+\infty$. In particular, $z\sim(3/2)n\gamma$ for positive $\gamma=o(1/n)$. When $\gamma nL$ stays in a fixed bounded interval, (2) is exponentially small in $n$ uniformly and $m=e^{-3\gamma nL/2}(1+O_c(n\gamma+e^{-an}))$ there, with constants allowed to depend on the interval. For the larger range $\gamma=o(1/n)$ one still has concentration, and $m\sim w\sim\beta^2\sim e^{-3\gamma nL/2}$ by $nL\gamma^2=o(1)$. We give no matching lower bound on the fixed-deviation tail.
+
+Section~2 gives the sampling result. The mechanism behind (2) is the
+following. If two Pauli histories differ, a Haar average across one
+interval splits the circuit into two overlap experiments. Between
+overlap returns the mixed part of a two-copy swap expansion
+contracts by at least a fixed factor per clean layer. A short
+return needs a second label in the light cone of the first ones.
+Counting those possibilities controls the total weight of histories
+where the return estimate alone would be weak.
+
+\subsection{Fixed-order moment mixing}
+
+For any fixed positive integer $t$, the $t$-copy twirl of $j\ge1$ consecutive layers differs from the global Haar twirl $P$ by at most $r_t^{j-1}$ in Hilbert--Schmidt operator norm for some $r_t<1$, independent of $n$ and the starting layer. We give details to avoid assuming a depth-dependent design theorem.
+
+For an interval $X$ write $P_X$ for its full twirling projection and $Q_X=I-P_X$. The common range for neighboring pair projections on $X$ is the range of $P_X$. Indeed swaps permit any pair, and commutators of Pauli strings overlapping on one anticommuting site generate strings of the next weight. Thus the pair groups generate a dense subgroup of the full unitary group. On any fixed finite interval of at least two sites $H_X=\sum_{i,i+1\in X}Q_{i,i+1}$ has a positive gap above this common space.
+
+For related spectral-gap methods see~\cite{hhj,abc}. We include a blocking argument. For large block length $B$, consider three blocks $A_1,A_2,A_3$ of between $B$ and $2B$ sites each. The ranges of $P_{A_1A_2}$ and $P_{A_2A_3}$ after removing their common space have angle cosine at most $1/3$. To see this, Schur--Weyl duality gives the normalized permutation vectors $v_i$ on each block, $i\in S_t$. Their Gram entries in block dimension $h$ are $h^{\#\mathrm{cycles}(i^{-1}j)-t}$, tending uniformly to $\delta_{ij}$. The free outside block can be restricted to this span, since its orthogonal complement is perpendicular to both the other range and the common space. In the two resulting frames $v_iv_iv_k$ and $v_l v_j v_j$, each internal Gram tends to the identity and the cross Gram to the matrix supported only on $i=j=k=l$, with ones there. Orthogonality to the common words $v_i v_i v_i$ makes those coordinates tend uniformly to zero on unit vectors. This proves the claimed bound for sufficiently large fixed $B$ by finite-dimensional norm convergence.
+
+Partition the open chain into blocks of those lengths and let $\widehat H$ sum complementary projections on neighboring block unions. For projections of angle cosine at most $1/3$ off the intersection, the complementary pair $Q,Q'$ has $QQ'+Q'Q\ge-(Q+Q')/3$. Indeed the two original projections sum to an operator of norm at most $4/3$ off their common space by the block Gram inequality. Square the resulting lower spectral bound on $Q+Q'$. Since disjoint terms commute, $\widehat H^2\ge\widehat H/3$. Comparing to the minimum of the finitely many local gaps on unions of two blocks and counting each bond at most twice gives the open-chain uniform gap. Shorter sizes form a finite list. Adding the periodic bond preserves the kernel and the bound. Call the resulting gap $g>0$.
+
+If $v\perp\operatorname{ran}P$ is fixed by one matching and $v'$ its projection by the opposite matching, put $u_j=(I-P_j)P_{j-1}\cdots P_1v$ for the latter's commuting edge projections. The drops are mutually orthogonal. For a first-matching edge $i$, omitting its at most two neighbors $N_i$ in the second matching gives a vector fixed by $P_i$. Its difference from $v'$ is
+\[
+ \sum_{j\in N_i}\left(\prod_{k>j,\ k\notin N_i}P_k\right)u_j .
+\]
+The summands are still orthogonal by the earlier indexed omitted projection. Each $u_j$ is used at most twice. Thus $g\|v'\|^2\le2(\|v\|^2-\|v'\|^2)$, proving the assertion. We take $c$ large enough that $d^6 r_t^{L-1}\le e^{-a n}$ for $t\le6$, reducing $a$ if needed.
+
+\subsection{Two trajectories and a Haar strip}
+
+Write the local channel as an independent Pauli with identity probability $1-3\gamma/4$ and probability $\gamma/4$ for each other Pauli. For two independent trajectories $f,g$, the relative labels are independent, nonidentity with probability $\theta$ per site and layer. Phases are immaterial. Absorb the first path's Paulis into the preceding gates. Conditional on both paths the transformed gates are independent Haar. The second trajectory differs by a fixed product Pauli at the end of each occupied layer. The marginal gates of either path always have the original law.
+
+Let $K$ be the number of occupied layers and
+\[
+ Y=d\sum_i p_f(i)p_g(i),\qquad C_f=\|p_f-u\|_d^2.
+\]
+The $K$ times divide the gates into $K+1$ strips, each ending just before a relative label or at output. The last strip may be empty. In particular no relative label lies inside a strip.
+
+In the two- and four-copy expressions for $\mathbb E Y$ and $\mathbb E Y^2$, replace a nonempty subset of strips by independent global Haar unitaries, retaining all intervening labels. Allow an empty final strip to be replaced too. The alternating sum of all these modified expressions, with sign $(-1)^{|S|+1}$, leaves an error obtained by replacing every strip twirl $T$ by $T-P$. This is the multilinear expansion of the product of the differences. The constant term in $(Y-1)^2$ is reproduced exactly. By Section~1.2, the sum of absolute errors for the centered second moment is at most
+\[
+ (d^3+2d^{3/2})r^{L-K-1},\qquad r=\max(r_2,r_4)<1.             \tag{3}
+\]
+Indeed all fixed interposed maps are unitary on operator space. The input has Hilbert--Schmidt norm one, while the two weighted output effects have norms $d^{3/2}$ and $d^3$. A zero-length strip has difference norm at most one.
+
+In each modified expression choose one replaced strip as a cut. Conditional on both sides, $Y$ compares two fixed input unit vectors $v,w'$ and two output measurement bases $a_i,b_i$ through a common Haar unitary $U$. Set
+\[
+ B=|\langle v,w'\rangle|^2,\qquad
+ Z=d^{-1}\sum_i|\langle a_i,b_i\rangle|^2 .
+\]
+Then for an absolute constant $C_0$,
+\[
+             \mathbb E_U(Y-1)^2\le C_0(d^{-1}+BZ).              \tag{4}
+\]
+Here is one verification. The two-copy formula gives $\mathbb E_U Y=1+(dB-1)(dZ-1)/(d^2-1)$. For the variance of $Y$ use a polynomial Poincar\'e estimate on $U(d)$ with the real Hilbert--Schmidt metric. A matrix coefficient of $U^{\otimes2}\otimes\bar U^{\otimes2}$ has all nonconstant negative-Laplacian eigenvalues at least $2d$. In fact summing the negative second directional derivatives along $iH$ over an orthonormal Hermitian basis gives the operator
+\[
+ 4dI+2(S_{12}+S_{\bar1\bar2})-2\sum_{i,j}K_{i\bar j}.
+\]
+Here $S$ exchanges factors and $K$ in this formula is the outer product of the unnormalized maximally entangled vector with itself. The identity follows by completeness of the Hermitian basis. On the common kernel of the contractions $K$, the lower bound is $4d-4$. Its orthogonal complement is spanned by the invariant spaces obtained by inserting a maximally entangled vector into one contracted pair, where the remaining pair gives $2dI-2K$. Thus integration by parts gives variance at most $1/(2d)$ times the mean squared gradient. Writing $x_i=|\langle a_i,Uv\rangle|^2, y_i=|\langle b_i,Uw'\rangle|^2$, the ambient gradient has squared norm at most $8d^2\sum_i(x_i^2 y_i+y_i^2 x_i)$ by orthogonality. Its expectation is bounded by an absolute constant by H\"older and $\mathbb E x_i^3=\mathbb E y_i^3=6/[d(d+1)(d+2)]$. Finally $(\mathbb E_U Y-1)^2\le C_0(BZ+d^{-2})$. The two sides of the cut are independent, so the remaining term averages to $(\mathbb E B)(\mathbb E Z)$.
+
+
+\subsection{The overlap chain and its nonreturn bound}
+
+Compute either side's averaged squared overlap by propagating a two-copy swap $S$ outwards from the cut to its boundary basis vector. On the input side this is backwards evolution using adjoint gates. On the other side it uses forward gates, and at the boundary we average over equal output strings. All gate twirls are the same in either direction. With $P$ now denoting a Hermitian Pauli string modulo phase, write $X_P=S(P\otimes P)$. On a fixed relative label $E$, conjugation on the second copy takes $X_P$ to $X_{PE}$, since the opposite phases cancel. Twirling a pair preserves the identity Pauli on that pair, and randomizes each nonidentity pair uniformly over its fifteen choices. This follows by projecting onto the local identity and swap, or by first averaging Pauli signs and then permuting the nonidentity Paulis by Clifford gates. Global Haar twirling likewise randomizes any nonidentity string over all nonidentity strings. The terminal expectation of $X_P$ on two identical computational vectors is exactly the indicator that $P$ is diagonal.
+
+Thus the averaged overlap is the probability of a diagonal endpoint for a classical Pauli chain starting at identity. A label at occupied layer $i$ deterministically multiplies the current string. All other operations preserve identity and nonidentity separately. This gives a unique partition of the occupied times on each side into excursions from identity back to identity, and at most one final unreturned excursion reaching the boundary. A closed excursion has first and last labels at distinct times. Its length $T$ is their time separation. A boundary excursion starting at time $i$ has length $T=i$ on the input side or $T=L-i$ on the output side. Length counts ordinary layers before any Haar replacements. Length zero is possible. We need two facts.
+
+\begin{itemize}
+\item If an excursion passes through another replaced strip while away from identity, its contribution to a specified return or to a diagonal terminal endpoint is at most $1/(d+1)$. Indeed the subdistribution immediately after that strip has pointwise masses at most $1/(d^2-1)$. Subsequent doubly stochastic transitions, translations and deletions of identity do not increase this maximum. For a diagonal endpoint count at most $d-1$ nonidentity strings.
+\item For an excursion with only ordinary layers along its active part, containing $h$ labels, the probability of its specified first return, or nonreturn with a diagonal endpoint, is at most
+\end{itemize}
+\[
+                  D^h\big((4/5)^T+d^{-1}\big)                    \tag{5}
+\]
+for an absolute constant $D$. A closed excursion additionally requires that the final label have support contained in the union of the radius-$T$ cones around all earlier label sites of that excursion. This deterministic support condition follows from nearest-neighbor propagation, including backwards propagation.
+
+To prove (5) keep the unnormalized subdistribution of Pauli strings after deleting any early returns. Encode it as $X=\sum_P r_P X_P$. After an ordinary matching twirl it lies in the span of partial swaps $S_F$ on site subsets $F$ constant on the twirled pairs. Deleting the identity removes a multiple of $S=S_{[n]}$ and preserves this property. Write
+\[
+ X=x_0 I+x_n S+\sum_{\varnothing\ne F\subsetneq[n]}x_F S_F,\quad
+ M=\sum_{\varnothing\ne F\subsetneq[n]}|x_F|.
+\]
+When the identity Pauli has been deleted, $\operatorname{Tr}(SX)/d^2=0$ and $0\le\operatorname{Tr}X/d^2\le1/d$. The pure coefficients have normalized Gram with diagonal one and off-diagonal $1/d$. Each mixed word has normalized overlap at most $1/2$ with each pure word. Inverting the Gram gives
+\[
+                   |x_0|+|x_n|\le 2(M+1/d).
+\]
+
+Here is the local calculation for a pair, with bits indicating whether its sites are swapped. After a relative twist and then the local matching twirl the coefficients of $(I,S_{\rm pair})$ are
+\[
+\begin{array}{c|cc}
+\text{word} &\text{no twist on swapped sites}&
+                          \text{nonidentity twist there}\\ \hline
+00 &(1,0)&\text{inapplicable}\\
+11 &(0,1)&(4,-1)/15\\
+01,\ 10 &(2,2)/5&(8,-2)/15 .
+\end{array}
+\]
+These entries are obtained from the two traces against identity and swap using the Gram with diagonal 16 and off-diagonal 4. In particular every column of the transfer on words has absolute sum at most one. A clean layer multiplies $M$ by at most $4/5$, because each mixed word constant on the previous matching crosses at least one opposite-matching edge. A layer preceded by a twist gives $M'\le M+|x_n|\le3M+2/d$. Deleting identity changes neither bound. The first ordinary twirl after the departing twist gives $M\le1$. There are at most $h$ twisted layers among the $T$ updates and all others use the clean contraction. Consequently $M\le D_1^h((4/5)^T+d^{-1})$ for some absolute $D_1$. Extracting a specified return after the final twist is a normalized swap trace. A diagonal endpoint is a basis-vector expectation, with a possible final twist. Either is bounded by $|x_0|+|x_n|+M$ before this operation. If a final twist must exclude a return at the boundary, deletion of the corresponding nonnegative probability can only help. The case $T=0$ uses the bound one. This proves (5).
+
+\subsection{A deterministic cost for a relative label pattern}
+
+An admissible partition of a nonempty pattern divides its occupied times into consecutive blocks in their natural order.
+
+\begin{itemize}
+\item It may have one input-boundary block at the start and one output-boundary block at the end. They are disjoint. Their lengths are the last time of the first block and $L$ minus the first time of the last block, respectively.
+\item All remaining blocks are closed, of at least two labels each, with length equal to their span. Choose an orientation separately for each. Require that in this orientation the last label's support meets the union of the radius-length cones from the sites of the other labels in its block.
+\end{itemize}
+
+Let $J$ be the minimum total length of such a partition. It exists by allowing just one boundary block. The intersection requirement is weaker than the necessary containment condition in Section~1.4. It suffices for counting.
+
+For every nonempty fixed pattern, with both trajectories held fixed,
+\[
+             \|Y-1\|_{L^2(U)}
+                \le A^K(e^{-bJ}+e^{-bn})                         \tag{6}
+\]
+for some constants $A>1,b>0$. Indeed for any chosen Haar cut, the two overlap chains of Section~1.4 contribute a sum over excursion partitions, with at most $2^{K+2}$ choices. Given a partition, probabilities multiply by the Markov property at identity returns. An active crossing of another replaced strip gives an $O(1/d)$ bound. Otherwise the partition is admissible. In multiplying (5), the term with no $d^{-1}$ factors is bounded by $D^K(4/5)^J$ and all other terms combined by $(2D)^K/d$. Apply (4), sum over at most $2^{K+1}$ modified expressions, include (3), and take the square root. The term $r^{-K}$ in (3) costs only another constant to the power $K$. All constants are independent of $K$ and the pattern.
+
+The individual path is itself an ordinary Haar brickwork circuit in distribution. By Section~1.2 and the uniform simplex moments of a Haar vector,
+\[
+                 \|C_f-1\|_{L^2(U)}\le A e^{-bn}.                \tag{7}
+\]
+Here the mean of $C_f$ under global Haar is $(d-1)/(d+1)$ and the variance is $4d^2(d-1)/[(d+1)^2(d+2)(d+3)]$. The errors for the first two moments are at most $d^{3/2}r^{L-1}$ and $d^3 r^{L-1}$.
+
+\subsection{Counting short excursions}
+
+Let $\mathbb E_*$ denote the average over two independent Pauli histories. For fixed $A\ge1$ and $0<s\le1$, with $Az\le s/4$ and $z$ sufficiently small,
+\[
+ \mathcal Z_A(s)=w^{-1}\mathbb E_*\big[1_{K>0}A^K e^{-sJ}\big]
+    \le(1+C Az/s)^2\exp\!\big(C(L/n)(Az/s)^2\big)-1 .            \tag{8}
+\]
+Throughout, the symbols $C$ for numerical constants in estimates are unrelated to the collision random variable.
+
+In fact the occupied times form a Bernoulli process of odds $z$. After division by $w$ an exact set of $k$ times carries weight $z^k$. At these times the supports are independent Bernoulli-$\theta$ sets conditioned to be nonempty. Their conditional mean size is $n\theta/(1-(1-\theta)^n)\le2$ for $z$ small. Put $v=Az$. Replace the maximizing exponential of minus the minimum cost by the sum over all admissible partitions.
+
+Each nonempty input-boundary block ending at $t$ contributes at most $v(1+v)^{t-1}e^{-st}$ after summation over possible internal times. At the output boundary the corresponding contribution at distance $t\ge0$ is $v(1+v)^t e^{-st}$. Each sum is at most $C v/s$. For a closed block of length $t\ge1$ with $j$ internal times, the necessary intersection probability in a specified orientation is at most
+\[
+             4(2t+1)(j+1)/n.
+\]
+Indeed condition on the first $j+1$ supports. Their cone union has size at most $(2t+1)$ times their total size, and by site symmetry the last support hits any fixed site with probability at most $2/n$. Thus the combined activity of all single closed blocks, including both orientations and summing over starts, is at most
+\[
+ C\frac{L}{n}v^2\sum_{t\ge1}t(1+vt)(1+v)^{t-1}e^{-st}
+        \le C'\frac{L}{n}(v/s)^2 .
+\]
+This uses $\sum_j\binom{t-1}j(j+1)v^j\le(1+vt)(1+v)^{t-1}$. In an actual partition the different blocks use disjoint labels, so their bounds multiply. Dropping exclusion only after taking those products bounds the unordered collection of closed blocks by the exponential of their total activity. The constant term is the empty pattern. Removing it gives (8).
+
+\subsection{Averaging without losing the exponential tail}
+
+Using the same $U$ for both paths,
+\[
+ C=\mathbb E_*(Y-1),\qquad
+ \|q-u-\beta(p-u)\|_d^2
+   =\mathbb E_*[1_{f\ne0}1_{g\ne0}(Y-1)] .                        \tag{9}
+\]
+Here $f=0$ means no Pauli anywhere. The second identity follows by expanding the square of the mixture of $p_f-u$ over the remaining paths. In the first identity the equal-path part $K=0$ has weight $w$, in the second it has weight $w-\beta^2$. Its deviation from this weight has $L^2(U)$ norm at most $Awe^{-bn}$ by (7). Also
+\[
+ 0\le (w-\beta^2)/w\le C nL\gamma^2=O_c(z^2),
+\]
+by comparing the per-site coincidence probability to $(1-3\gamma/4)^2$.
+
+For either expression, averaging (6) and using Minkowski and (8) at small fixed $s\le b$ bounds the nonempty part in $L^2(U)$ by
+\[
+    w\{O_c(z)+e^{-bn}(1+Az)^L\}\le w\,O_c(z+e^{-b'n})
+\]
+for $z$ small enough. This proves (1). A separate truncation improves the relative tail. Choose
+\[
+       s=\max(1/n,M_\delta z),\qquad R=1/s .
+\]
+For large $n$, small $z$ and a sufficiently large fixed $M_\delta$, the normalized mass of nonempty patterns with $J\le R$ is at most $e\,\mathcal Z_1(s)$, which is as small a constant as desired compared to $\delta$. For these patterns use the pointwise bound
+\[
+                 |Y-1|\le1+(C_f+C_g)/2.
+\]
+Indeed $Y\ge0$ and $Y\le 1+(C_f+C_g)/2$. Their total contribution is bounded by twice their mass plus a nonnegative error of $L^2(U)$ norm at most $Awe^{-bn}$ by (7). The remaining patterns have $J>R$. Split $e^{-bJ}\le e^{-bR/2}e^{-bJ/2}$, reduce $b$ below one, and use (8) at $b/2$. Their $L^2(U)$ contribution is bounded by $A_c w(e^{-bR/2}+e^{-b'n})$. Chebyshev, (1) and (9) now give (2), reducing $z_\delta$ and increasing the finite prefactor as needed.
+
+For any fixed $0<a_0\le b_0$ and all $c$ at least the absolute threshold in Section~1.2, the window $a_0\le\gamma nL\le b_0$ has $z\le C_{b_0,c}/n$. Thus for each fixed $\delta$ and every sufficiently large even $n$, $m>0$ and the relative tail alone is at most $e^{-\alpha n}$ for some $\alpha>0$ uniformly over the entire window. Prefactors are absorbed by increasing the size threshold. This is the order of quantifiers of the scoped formal challenge, interpreted as a mathematical assertion only.

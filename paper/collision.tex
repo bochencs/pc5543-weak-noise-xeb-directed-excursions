@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.03in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{microtype,booktabs,graphicx,xcolor,fancyhdr,titlesec}
+\usepackage[bookmarksopen=true,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{122D44}
+\definecolor{teal}{HTML}{006861}
+\definecolor{muted}{HTML}{436375}
+\hypersetup{linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Collision statistics under local noise},pdfsubject={Noisy periodic Haar brickwork}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Collision statistics under local noise}
+\fancyhead[R]{\small\sffamily\color{muted}Quantum information}
+\fancyfoot[L]{\small\sffamily\color{muted}Physics Commons PC-5543 \quad 21 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{teal}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\setlength{\parskip}{3.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\issue}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\begin{document}
+\thispagestyle{empty}
+{\small\bfseries\sffamily\color{teal}QUANTUM INFORMATION \hfill PC-5543 \ \ / \ \ RESEARCH DRAFT}\par
+\vspace{8pt}
+{\fontsize{23}{27}\selectfont\sffamily\bfseries\color{ink}\raggedright
+Collision statistics under local noise\\in random quantum circuits\par}
+\vspace{6pt}
+{\large\sffamily\color{muted}Concentration, sample complexity and boundary fluctuations\par}
+\vspace{10pt}
+
+Consider an even periodic chain of $n$ qubits with $L=\lceil cn\rceil$
+alternating layers of independent Haar gates, each followed by
+single-site depolarization at rate $\gamma$. We draw one circuit and
+repeatedly sample its noisy computational law $q$. Its collision excess is
+$C=2^n\sum q_i^2-1$, with circuit mean $m$. We take $c$ sufficiently
+large and fixed, before specifying either an accuracy or a noise window.
+
+\textbf{Concentration.}
+For any fixed relative accuracy, the probability of missing that
+accuracy around $m$ is exponentially small in $n$ when $\gamma n L$
+is bounded. More generally $\gamma=o(1/n)$ gives a tail at most
+$\exp[-\Omega(\min(n,1/(n\gamma)))]$. A four-copy calculation
+replaces intervals between relative Pauli labels by global Haar gates.
+At each resulting cut, a two-copy return process measures the
+residual correlations.
+
+\textbf{Samples.}
+For the empirical average of $2^n q_i-1$ to reach $(1-\delta)m$
+with probability tending to one, the necessary and sufficient
+condition is $km\to\infty$, where $k$ denotes the sample count
+and $0<\delta<1$ is fixed. We give matching high-confidence bounds
+above a specified failure threshold, and the weak-signal transition
+probability $\Phi(\delta\sqrt t)$ when $k\to\infty$, $m\to0$ and $km\to t$.
+
+\textbf{Larger noise.}
+For $\gamma n\to\alpha$ with $\alpha$ sufficiently small, put
+$w=(1-3(2\gamma-\gamma^2)/4)^{nL}$. We obtain
+\[
+        m/w\longrightarrow \exp(11\alpha/6+8c\alpha^2/15).
+\]
+The relative variance is $O(1/n)$ and the sampling criterion still
+holds. In particular a decaying mean can coexist with instance-wise
+concentration. At inverse-polynomial positive noise rates in this
+range, the leading relative fluctuations are Gaussian and of order
+$\gamma\sqrt n$. They come from the two temporal boundaries.
+
+\textbf{Scope.}
+Section~1 proves the bounded-total-noise concentration milestone
+analytically. Sections~2--4 cover the sampling problem and extensions
+in the stated windows. The full intermediate-noise phase diagram,
+sharp fixed-deviation exponents and a formal Lean proof remain open here.
+
+\vfill
+{\small\sffamily\color{muted}Physics Commons PC-5543 \hfill
+21 December 2026 \quad Mathematical review copy}
+\newpage
+\input{strips}
+\clearpage\input{samples}
+\clearpage\input{critical}
+\clearpage\input{fluctuations}
+\clearpage
+\section*{Verification notes}
+\addcontentsline{toc}{section}{Verification notes}
+
+The four sections form a single mathematical argument. Sections~1
+and~2 stand independently of the fixed-layer-rate and fluctuation
+extensions. All noise thresholds and depth constants are existence
+bounds. Identifying practical numerical choices would require additional
+estimates.
+
+\textbf{Local checks.}
+The accompanying \code{check_critical.py} uses Python and NumPy.
+It checks the two time recurrences of Section~3.5 by an independent
+positive transfer on active gates, using rational arithmetic at nine
+depths. It also verifies the Green-function sums and the sign of the
+polynomial expectation in Section~2.5. A separate direct matrix
+calculation checks the strip identities of Section~3.2 on finite
+unitaries, including a final strip of length zero.
+
+For a periodic check, use ordinary nonidentity Pauli support masks.
+At a Haar gate, a nonempty support on its two wires is sent to the
+left singleton, the right singleton or both with respective
+probabilities $1/5,1/5,3/5$. The squared noise factor per occupied
+site is $(1-\gamma)^2$. At input each nonempty support corresponds
+to one diagonal Pauli with nonzero expectation. At the output sum
+the remaining diagonal probabilities. Aggregating masks by active
+gates yields a smaller transfer with a binary index across the
+periodic seam. The script compares it in floating point with the
+full rational computation at 64 settings and prints finite-size
+diagnostics. The illustrative depths and rates are not certified
+values for the asymptotic thresholds.
+
+\textbf{Provenance.}
+The matrix-coefficient and quadratic-form estimates in Sections~1.3
+and~3.6 use techniques developed in parallel local work on cross-entropy
+benchmarking. Their proofs are included here. The return decomposition,
+strip replacement and boundary calculations concern two paths of the
+noisy circuit. The finite checks supplement the proofs. They do not
+constitute a formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{hjh} N.~Hunter-Jones and J.~Haferkamp. Ideal random quantum
+circuits pass the LXEB test. \arxiv{2602.22692}.
+\bibitem{dhb} A.~M.~Dalzell, N.~Hunter-Jones and F.~G.~S.~Brand\~ao.
+Random quantum circuits transform local noise into global white noise.
+\emph{Commun.\ Math.\ Phys.} (2024). \arxiv{2111.14907}.
+\bibitem{asa} R.~Asagiri. Strong-noise result on PC-5543, as recorded
+in the public problem listing, \issue{1262}.
+\bibitem{rev} DelicateNorman. Review of the strong-noise result and
+an all-sample obstruction. \issue{1273}.
+\bibitem{hhj} J.~Haferkamp and N.~Hunter-Jones. Improved spectral
+gaps for random quantum circuits: large local dimensions and
+all-to-all interactions. \arxiv{2012.05259}.
+\bibitem{abc} J.~Allen, D.~Belkin and B.~K.~Clark. Conditional
+$t$-independent spectral gap for random quantum circuits and implications
+for $t$-design depths. \arxiv{2411.13739}.
+\end{thebibliography}
+\end{document}

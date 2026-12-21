@@ -1,0 +1,114 @@
+\section{Boundary fluctuations}
+Take $\alpha_*>0$ sufficiently small and the depth coefficient $c$ fixed as in Section~3. Write
+\[
+        r_n=\frac{\theta}{3(1-\theta)},\qquad \xi_n=3 n r_n .
+\]
+There exist $b>0$ and a finite constant $\sigma^2\ge8/525$ independent of the depth coefficient and the layer rate such that whenever $0<n\gamma\le\alpha_*$ and $\sqrt n\,e^{-bn}=o(\xi_n)$,
+\[
+   \frac{\sqrt n}{\xi_n}\left(\frac C m-1\right)
+        \ \Longrightarrow\ N(0,\sigma^2),\qquad
+   \operatorname{Var}(C/m)\sim \frac{\xi_n^2\sigma^2}{n}.           \tag{23}
+\]
+The condition includes all inverse-polynomial positive rates in the indicated window. In the scoped regime $\gamma nL$ of order one the typical relative fluctuation is of order $n^{-3/2}$. The Gaussian limit concerns the central scale. Fixed positive deviations require separate estimates.
+
+\subsection{Truncation in centered mean square}
+
+Use the amplitudes $a_S$ and notation $H,T_S$ of Sections~3.2--3.3. For positive integer $M$, let $F_M$ denote
+\[
+ \frac1w\mathbb E_*
+ \left[1_{H\le M}\frac1d\sum_x
+       \left|\sum_{S\ne\varnothing,\ T_S\le M}a_S(x)\right|^2\right].
+\]
+For $V^\circ=V-\mathbb EV$ we have
+\[
+       \|(C/w-F_M)^\circ\|_2
+         \le A e^{-bn}+ A\,\xi_n e^{-b'M}/\sqrt n.               \tag{24}
+\]
+Indeed (16) gives the first term after summing all histories, decreasing $b$ by a fixed amount if needed. The translation covariance estimate following (20) gives the second term upon keeping just terms with $H>M$ or at least one of $T_S,T_T>M$. More explicitly, insert a factor $e^{a(H+T_S+T_T)}$ in (20) for sufficiently small fixed $a>0$. The length weight in (19) absorbs it, since $T_S,T_T\le L$ even in the exponentially small term. The proof of (20) allowed this fixed fugacity increase. After dropping $K=0$, the bound in (20) is $O_c(z)=O_c(\xi_n)$, since (8) excludes the constant term. In the remainder sum use $(1+A z)^L-1\le L A z(1+Az)^L$ before absorbing polynomials by the exponential. On the restricted terms one can now extract $e^{-aM}$. Applying the restricted bound twice in the variance proves (24). All constants in (24) are independent of $M$.
+
+\subsection{The finite local approximation}
+
+For each allowed time define local averages using the actual ideal gates. Write $U_{a:b}$ for the unitary of layers $a$ through $b$ and use identity for zero layers. All sums indexed by $P$ below range over the three single-site nonidentity Paulis on the indicated site.
+\[
+\begin{aligned}
+ A_t^-&=\frac1{3n}\sum_{j,P_j}|\langle0|U_{1:t}^*P_jU_{1:t}|0\rangle|^2,
+            &&t\ge1,\\
+ A_t^+&=\frac1{3nd}\sum_{j,P_j,x}|\langle x|U_{L-t+1:L}P_jU_{L-t+1:L}^*|x\rangle|^2,
+            &&t\ge0,\\
+ B_t&=\frac1{3nL}\sum_{s=1}^{L-t}\sum_{j,P_j}\sum_{l,P_l}
+    |\operatorname{Tr}(P_l U_{s+1:s+t}P_j U_{s+1:s+t}^*)/d|^2,
+            &&t\ge1 .
+\end{aligned}
+\]
+These lie in $[0,1]$ by Parseval for the Pauli expansion. For fixed $t$ and large $n$ their respective means are $a_t,a_t,(1-t/L)b_t$ from Section~3.5. Define
+\[
+ \eta_n=3nL r_n^2,\qquad
+ P_M=\sum \frac{\prod_t\big[(\xi_n A_t^-)^{j_t^-}
+                    (\xi_n A_t^+)^{j_t^+}
+                    (\eta_n B_t)^{k_t}\big]}
+                   {\prod_t [j_t^-! j_t^+! k_t!]}.
+\]
+The nonnegative integer arrays use the displayed time ranges. Omit factors outside their corresponding ranges and take those indices to be zero in the constraints. With $\max\varnothing=0$ their constraints are
+\[
+ \sum_t(j_t^-+j_t^++2k_t)\le M,\qquad
+ \max\{t:j_t^->0\}+\max\{t:j_t^+>0\}+\sum_t t k_t\le M.
+\]
+The second bound uses the outermost time on each boundary.
+
+For each fixed $M$ we claim that uniformly over the ideal gates,
+\[
+                          |F_M-P_M|\le C_{M,c}\xi_n/n .           \tag{25}
+\]
+Here are the details underlying the counting. At fixed cutoff every factor is bounded by a constant depending only on $M$, and each pattern has at most $4^{M+1}$ possible pairs of decompositions $S,T$. A partition with nonvanishing amplitude has, in each closed block, no singleton spatial component when connecting sites at distance at most $2(M+1)$, by disjoint cones as in Section~3.4. This also holds pointwise, since a spatially separated single Pauli has traceless descendants and a vanishing final trace. Equivalently an impossible partition has zero mean square and by continuity vanishes for every gate choice. The bound counts all labels even when several share a time.
+
+Call a partition separated if every closed block has exactly two site labels, boundary labels at each end have mutually disjoint cones with spatial starting distances greater than $4(M+1)$, and distinct closed blocks and both ends are separated in time by more than $4(M+1)$. For this last condition one can use strips of length $4(M+1)$ at both boundaries independently of whether boundary labels occur. A nonzero closed pair has separation in space at most its time span. In counting nonseparated partitions, a closed block of $h>2$ site labels has at most $O_M(n^{1+\lfloor h/2\rfloor})=O_M(n^{h-1})$ choices including the start time. For each ordinary closed pair there are $O_M(n^2)$ choices, and for a boundary label $O_M(n)$. A violation of boundary spatial separation removes a factor $n$, as does a violation of temporal separation between closed pairs or with either end. Thus for total $H\ge1$ at most $O_{M,c}(n^{H-1})$ patterns contribute via a nonseparated nonzero partition. Their relative weights are $r_n^H$, giving $O_{M,c}(\xi_n/n)$ after summation, since $\xi_n$ is bounded. This also controls all cross terms involving such a partition.
+
+Given a remaining pattern, its separated partition is unique. The two boundary groups and the isolated pairs are read off from the times. All cross terms between distinct $S,T$ are therefore covered by the error just estimated. For a separated partition, the squared amplitude factors into independent spatial or temporal pieces even at fixed gates. The boundary projections $R$ act trivially after a single isolated Pauli propagation and likewise after any further spatially disjoint Pauli is inserted on that boundary, since the product stays traceless. The output average over $x$ factors between disjoint spatial cones. A closed pair propagates its first traceless Pauli until its return test at the second. This gives exactly the local terms displayed above, firstly using the transformed gates that absorb the first path.
+
+At all sites with identity relative label, the conditional probability of a common nonidentity Pauli is $O(\gamma^2)$. Only $O_M(1)$ gates in the finite cones affect a given squared factor. A union bound thus permits dropping these common Pauli modifications with uniform error $O_M(\gamma^2)$ on each such pattern. At a differing site the first path's Pauli is adjacent to the relative Pauli at the same time. It conjugates that Pauli to itself up to sign in the input and closing-label tests. At the opening of a closed pair or a terminal-side test it lies before the starting label and has no effect. Cones of other factors do not reach the site at that time. Thus the squared factors now use the ideal gates exactly. The normalized mass of the nonempty retained patterns is $O_{M,c}(\xi_n)$, so the extra error after averaging is within (25).
+
+Finally expand $P_M$. It counts ordered choices divided by the factorial for each type and time or span. On separated choices the factors cancel exactly the permutations of distinct labels or pairs. After dropping choices violating separation, the same placement estimates just given bound the additional terms in the polynomial by $O_{M,c}(\xi_n/n)$. All vanishing closed-pair terms outside a light cone can be discarded before counting. Repeated choices among the ordered lists violate separation and are covered by this error too. This proves (25).
+
+\subsection{Boundary covariance and normal limit}
+
+Let $A_{j,t}^\pm$ denote the site terms such that $A_t^\pm=n^{-1}\sum_j A_{j,t}^\pm$. Define the limiting covariance matrices of the vectors $\sqrt n(A_t^\pm-a_t)$ by
+\[
+       \Gamma^\pm_{tu}=\tfrac12\sum_{j=0}^1\sum_{l\in\mathbb Z}
+          \operatorname{Cov}(A^\pm_{j,t},A^\pm_{j+l,u}).
+\]
+Here use the infinite line with alternating independent Haar gates in the corresponding boundary layers. The operators have finite light cones and the basis average for $+$ is just a uniform average over the output cone. Either parity convention for the first matching gives the same answer after averaging $j$. Each inner sum has finitely many terms. These are exactly the covariance limits for periodic chains by translation by two and absence of winding at fixed times. The input and output vectors are independent once $L>2M$. For absolute convergence, use $0\le A_{j,t}^\pm\le1$, mean $a_t$, and disjointness for $|l|>t+u+2$. Then
+\[
+           |\Gamma^\pm_{tu}|\le C(1+t+u)\sqrt{a_t a_u}.
+\]
+The exponential bound on $a_t$ in Section~3.5 implies
+\[
+             \sigma^2=\sum_{t,u\ge1}\Gamma^-_{tu}
+                         +\sum_{t,u\ge0}\Gamma^+_{tu}<\infty .   \tag{26}
+\]
+
+For fixed $M$, these two centered vectors have a joint Gaussian limit. For any fixed linear combination divide the cyclic chain into blocks of length $\lfloor n^{1/4}\rfloor$ with gaps of $2M+4$ sites, leaving a gap also at the seam. The discarded sites have total variance $o(n)$ by bounded finite dependence. The retained centered block sums are independent, uniformly $o(\sqrt n)$, and their normalized variance tends to the variance of the combination. The independent triangular-array central limit theorem applies, with convergence to zero in mean square when the variance vanishes. Centered averages have fourth moments $O_M(n^{-2})$ by expanding the fourth power and excluding tuples with an isolated site. For $B_t$, the spatial and temporal dependence ranges are both bounded for fixed $t$, giving variance $O_M((nL)^{-1})$.
+
+Take any subsequence with $n\gamma\to\alpha$. Let $D_{M,t}^{\pm}$ denote the partial derivative of $P_M$ with respect to the variable \emph{including its weight} $\xi_n A_t^\pm$, evaluated at the limiting means of all weighted variables, namely $(3\alpha/2)a_t$ on each boundary and $(3c\alpha^2/4)b_t$ in the interior. The limiting derivative is well defined even when $\alpha=0$. For fixed $M$, (25), the finite polynomial expansion and the preceding moment bounds give
+\[
+    \frac{\sqrt n}{\xi_n} F_M^\circ
+        =\sum_{\pm,t\le M}D_{M,t}^\pm \sqrt n(A_t^\pm-a_t)
+                           +o_{L^2}(1).                          \tag{27}
+\]
+Indeed replacing bulk variables by their expectations costs $O_{M,c}(\eta_n/n)$ in $L^2$ by bounded derivatives. Terms nonlinear in centered boundary variables have norm $O_{M,c}(\xi_n^2/n)$ using fourth moments and boundedness. Centering doubles these bounds at most. The linear coefficients converge as stated.
+
+For every fixed boundary index the positive derivative series tends, as $M\to\infty$, to
+\[
+                  D=\exp(11\alpha/6+8c\alpha^2/15).
+\]
+This follows by dropping the cutoff constraints increasingly, which after differentiating one weighted variable correspond to adding one prescribed boundary label before testing both constraints. Each truncated derivative is between zero and the full exponential. Thus the Gaussian limit variances in (27) approach $D^2\sigma^2$ by (26), also giving convergence of second moments. The uniform centered approximation (24) transfers both conclusions to $C/w$ by first letting $n$ and then $M$ tend to infinity. For example the difference in characteristic functions is bounded by the frequency times the $L^2$ error. Since $m/w\to D$, (23) follows on this subsequence. Every sequence has such a further subsequence and the limiting variance in (23) is independent of $\alpha$.
+
+\subsection{Strict positivity}
+
+For the input terms let $R_b$ be the squared Bloch radius of one qubit of the two-qubit pure state produced on pair $b$ by the first layer. Both reduced qubits have the same radius. These independent random variables have variance $12/175$. Indeed the Bloch vector is isotropic and its third coordinate has density $3(1-z^2)/4$ by the two-plus-two grouping of a uniform complex four-vector's squared coordinates. Thus the radius has density $3r^2$ on $[0,1]$ by mixing the uniform distributions on $[-r,r]$, giving $\mathbb E R_b=3/5$ and $\mathbb E R_b^2=3/7$.
+
+At $t=1$, $A_{j,1}^-=R_{b(j)}/3$. At $t\ge2$, condition on all first-layer states. Average the later gates backwards as in Section~3.5. The first twirl of the tested Pauli gives $(4F_1-I)/15$. Subsequently all swap coefficients are nonnegative, apart from the fixed negative constant term. Evaluating a partial swap on the first-layer product of pairs gives the product, over cut pairs, of $(1+R_b)/2$, by the purity identity. Hence the conditional mean of every later site term is nondecreasing in each $R_b$. Its covariance with $\sum_b R_b$ is nonnegative by conditioning on the other independent variables. Therefore for each fixed upper time bound the variance of the sum of centered input terms, scaled by $n$, is at least the corresponding time-one variance
+\[
+         n\,\operatorname{Var}\left(\frac{2}{3n}\sum_b R_b\right)
+                   =\frac29\cdot\frac{12}{175}=\frac8{525}.
+\]
+Passing to the limit and using the nonnegative separate output variance proves the asserted lower bound.

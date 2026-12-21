@@ -1,0 +1,220 @@
+\section{Small positive limiting noise per layer}
+We retain the same conventions. Increase the absolute depth threshold
+from Section~1.2 to ensure $d^6 r^{L/2-1}\le e^{-a n}$, with
+$r=\max_{1\le j\le6}r_j<1$. This change still precedes the choice of
+accuracy and noise parameters.
+
+\subsection{Results}
+
+There exists $\alpha_*>0$ such that for all $0\le n\gamma\le\alpha_*$,
+\[
+             \operatorname{Var}(C/w)\le C_0/n.                     \tag{14}
+\]
+If $n\gamma\to\alpha\in[0,\alpha_*]$, then
+\[
+            m/w\ \longrightarrow\
+                 \exp\{11\alpha/6+8c\alpha^2/15\}.                \tag{15}
+\]
+In particular $C/m\to1$ in probability. This extends the positive concentration result past the strictly vanishing layer-noise window. It does not give an exponential upper tail for a positive limiting layer rate. (2) gives a better guarantee for bounded total noise.
+
+\subsection{Removing the part active through every strip}
+
+Fix both histories and absorb the first path into the Haar gates as in Section~1. Write $E_j$ for the nonidentity relative Pauli after strip $j-1$, $1\le j\le K$. Number strips $0,\ldots,K$. For the cross operator start from $W_0=|0\rangle\langle0|$, apply conjugation by the strip unitary, then left multiplication by the next label if present, and continue. Thus the terminal $W$ is the ket of the second trajectory times the bra of the first. Put
+\[
+      \Pi(X)=\operatorname{Tr}(X)I/d,\qquad R=I_{\rm op}-\Pi .
+\]
+Insert $\Pi$ at the strips in $S$ and $R$ at all other strips. Both commute with conjugations. Denote by $a_S(x)$ the resulting terminal diagonal entry times $d$. For all subsets together,
+\[
+ dW_{xx}=\sum_S a_S(x),\quad Y=d^{-1}\sum_x|dW_{xx}|^2,\qquad
+ F=d^{-1}\sum_x\left|\sum_{S\ne\varnothing}a_S(x)\right|^2 .
+\]
+For each nonempty $S$ call the strips in it idle and the other strips active. An idle strip erases all spatial dependence across it. We claim
+\[
+          \|Y-1-F\|_{L^2(U)}\le A^{K+1}e^{-bn}.                 \tag{16}
+\]
+Here and throughout $A,b$ may be enlarged or decreased, respectively, from line to line.
+
+First, $|a_S(x)|\le2^{K+1}$ whenever $S\ne\varnothing$. From the input up to the first idle strip propagate in trace norm, with $R$ costing at most two. At the idle strip the operator norm becomes at most the previous trace norm divided by $d$. Thereafter use operator norm, with cost at most two for $R$ and one for $\Pi$. All left Pauli multiplications preserve both norms.
+
+For any nonempty subset of strips replaced by independent global Haar unitaries select one such strip $j$. For the terms containing $j$,
+\[
+       d^{-1}\sum_x\left|\sum_{S\ni j}a_S(x)\right|^2=BZ
+\]
+exactly, by inserting just $\Pi$ there. Here $B,Z$ are the prefix and suffix overlaps from Section~1.3 for that cut. In fact the sum before absolute squaring is the product of the two complex overlaps. Conditional on all other strips, $Y$ differs from $1+BZ$ in $L^2$ by $O(d^{-1/2})$ by that section's variance and exact mean.
+
+If $S\ne\varnothing$ misses $j$, then $a_S(x)=d\operatorname{Tr}(A_0 U_j B_0 U_j^*)$, with $B_0$ traceless by $R$. Both Hilbert--Schmidt norms are at most one. At least one is at most $2^{K+1}/\sqrt d$, by propagating in trace norm up to the first idle strip on either side, using adjoints on the output side, then propagating in Hilbert--Schmidt norm. The Haar second moment yields
+\[
+  \mathbb E_{U_j}|a_S(x)|^2\le
+       \frac{d^2}{d^2-1}\|A_0\|_{\rm HS}^2\|B_0\|_{\rm HS}^2
+       \le O(4^{K+1}/d).
+\]
+The uniform pointwise bound and the triangle inequality therefore give (16) for every modified expression, with $e^{-bn}$ here of order $d^{-1/2}$.
+
+Finally expand the mean of $(Y-1-F)^2$ by strip inclusion--exclusion as in Section~1.3. Each term is a product of at most four amplitudes or their conjugates, with possibly unprojected amplitudes $d W_{xx}$. Conjugate amplitudes use the adjoint cross matrix with right multiplication instead of left. After extracting at most $d^4$, each term is a contraction of copy twirls between unit Hilbert--Schmidt vectors and norm-one interposed maps. The sums over $x$ are averages. The total count apart from these averages is at most $A^{K+1}$. Thus the all-difference remainder is at most $A^{K+1}d^4r^{L-K-1}$. The constant term cancels. This proves (16) in the original circuit as well.
+
+\subsection{Local factors and a variance estimate}
+
+Let the first and last idle strips for $S\ne\varnothing$ be $i,j$. The complex amplitude $a_S(x)$ factors into an input-boundary factor for all labels through time index $i$ in the list, an output-boundary factor for labels after index $j$, and closed factors between consecutive idle strips. A factor with no labels equals one. A closed factor starts at $I$ and ends by normalized trace. The output factor starts at $I$ and ends by the basis-vector expectation. The input factor starts at the input projector and ends by ordinary trace. This follows successively from the definition of $\Pi$. It applies also when $i=j$.
+
+For each fixed $x$, the mean squared modulus of a closed factor is the probability of a Pauli excursion in Section~1.4 returning at the last label without previous returns. For the output factor use the nonreturn probability with diagonal endpoint. For the input factor take the adjoint of its transfer and run the same calculation backwards. To see these identities directly, expand a propagated operator initially equal to $I$ in Hermitian Pauli strings, with normalized trace inner product. The covariance of the coefficients is diagonal and its diagonal evolves by the classical rules. Left or right multiplication by a fixed Pauli permutes the coefficients up to phases. The matching twirl for second moments averages the squared coefficients on each active pair and kills mixed coefficients by Pauli signs. Applying $R$ deletes the identity coefficient. A final normalized trace selects that coefficient, and evaluation on any computational vector without return selects the nonidentity diagonal strings in mean square. This remains true if the final strip is empty. The factors use disjoint gates, so their mean squares multiply.
+
+Write $T_S$ for the sum of the active strip lengths. This is exactly the sum of the block lengths in Section~1.5. The corresponding partition has closed blocks oriented forward. Each needs the cone condition there, otherwise its factor vanishes. For a nonzero partition,
+\[
+              \|a_S(x)\|_2\le A^{K+1}(e^{-bT_S}+e^{-bn})          \tag{17}
+\]
+by (5). The amplitude depends only on gates in the ordinary forward cones from the occupied sites within each closed or output block and the backwards cones within the input block. Indeed conjugation outside those cones acts on identity, and subtracting a scalar multiple of identity via $R$ does not enlarge support. Only the transformed gates in those cones are needed. Each such gate depends on the original gate at the same location and the fixed first path. With $H$ the total number of nonidentity relative sites, the union $D_{S,T}$ of gate sets needed for $a_S$ and $a_T$ has size bounded by
+\[
+                C H(1+T_S+T_T)^2.                                \tag{18}
+\]
+A cone of length $j$ uses $O((1+j)^2)$ gates, even with periodic wrap. A gate whose common Pauli absorption changes a scalar phase has no effect on conjugation.
+
+For $G_{S,T}=d^{-1}\sum_x a_S(x)\overline{a_T(x)}$ with $S,T$ nonempty, (17) and the uniform bound, using the longer of the two lengths, yield
+\[
+        \|G_{S,T}\|_2\le V_{S,T}
+           = A^{K+1}\big(e^{-b'(T_S+T_T)}+e^{-b'n}\big).          \tag{19}
+\]
+Use $V=0$ if either partition violates the cone condition. For sufficiently small $z$ one has
+\[
+ w^{-1}\mathbb E_*\sum_{S,T\ne\varnothing}
+          V_{S,T}(1+|D_{S,T}|)\le C_c .                          \tag{20}
+\]
+For clarity, absorb the number of sets, at most $4^{K+1}$, in $A^{K+1}$. For the length term retain half the exponential to absorb the polynomial in (18) and use $T_S,T_T\ge J$ when $K>0$. The factor $H$ can be bounded by $e^H$. Dividing by $w$, every specified pattern of nonidentity site labels has weight $[\theta/(3(1-\theta))]^H$. Multiplication by $e^H$ simply changes the occupied-layer odds to $(1+e\theta/(1-\theta))^n-1=O(z)$. Apply (8) with these odds. For the $e^{-b'n}$ term use $T_S+T_T\le2L$, and sum without cone conditions to get $O_c((1+L)^2 e^{-b'n}(1+A O(z))^L)$, bounded for sufficiently small $z$. The case $K=0$ contributes just one constant.
+
+The normalized average of $F$ over the two histories has variance $O_c(1/n)$. In fact two terms in that variance with disjoint gate sets have zero covariance. All other covariances are bounded in absolute value by the product of their $V$ bounds. Translate independently the relative labels of the second pattern by a uniform even cyclic shift. Its weight, lengths, cone tests and $V$ are unchanged. The gate sets in (18) can be taken translation covariant. The probability of intersection under this shift is at most $2|D||D'|/n$ by a union bound over gate pairs. All histories use the same original circuit in this argument. The first path need not be independent of the relative labels after conditioning, since the bound depends only on those labels. Apply (20) twice. Finally (16) gives a normalized $L^2$ error at most $A e^{-bn}(1+Az)^L$, exponentially small for small $z$. This proves (14).
+
+\subsection{The limiting mean}
+
+Distinct $S,T\ne\varnothing$ give $\mathbb E G_{S,T}=0$. If they differ on a positive-length strip, one side is independent of its gates and the other uses traceless conjugation there, which averages to zero by one perfect matching. If they differ only on the empty final strip, they share at least one earlier idle strip. Starting there with $I$, the operator at the output has diagonal Pauli covariance by Section~3.3. Its identity and nonidentity coefficients are uncorrelated, giving the assertion also in this case.
+
+It follows from (16) that the normalized mean is the partition sum, up to exponentially small error, of $\mathbb E|a_S(x)|^2$ weighted by the relative-pattern weights divided by $w$. These quantities are independent of $x$ and nonnegative. We can restrict to bounded $H$ and $T_S$ with an arbitrarily small uniform error. Indeed the argument of (20) has enough slack to insert $e^{b_1 T_S+b_2 H}$ for sufficiently small fixed $b_1,b_2>0$, since $T_S\le L$ and $z$ can be chosen small. The same holds for the corresponding scalar-factor series.
+
+For a finite pattern with nonzero weight in this sum, assign the labels in each block, with at least two occupied times in each closed block. A block assignment determines the set of idle strips uniquely. In a boundary block the idle strip next to the boundary is absent when the block is nonempty, and each closed block has idle strips immediately before and after it. Use
+\[
+   r_n=\theta/(3(1-\theta)),\qquad n r_n\longrightarrow\alpha/2.
+\]
+Each individual nonidentity site label, including a specification of its axis, contributes exactly $r_n$.
+
+Fix a bound on $H$ and $T_S$ temporarily. In a closed block with $h$ nonidentity site labels, group their sites by connected components of the relation of distance at most $2(T_S+1)$. A component with just one label prevents return, since no other correction can reach its nonidentity descendant. Indeed the components have disjoint spacetime cones throughout the block. Each component has at least two labels, so for fixed times and axes there are $O(n^{\lfloor h/2\rfloor})$ possible spatial placements. There are $O(n)$ choices of the initial time and boundedly many relative times. The factor $r_n^h$ therefore makes every block with $h>2$ negligible. On either boundary all times already have bounded choices. Boundary sites at bounded distance of one another are negligible by the same counting. Between different closed blocks one can ignore overlapping time ranges for an upper count, and the tuples where two bounded-length blocks are at bounded temporal distance, or near a boundary, cost one less factor of $n$. These statements concern fixed bounded total sizes, so all error estimates may depend on the cutoff.
+
+It remains to count independent isolated boundary labels and closed pairs of labels. In a boundary block the nonidentity descendants of the separated labels evolve on disjoint sets of gates, never returning to identity. Their diagonal tests multiply. In a closed pair the closing label must cancel the propagated first label exactly. For a single initial Pauli on the unbounded line, with the first axis averaged uniformly, let $a_t$ be the probability of a diagonal string after $t$ layers and $b_t$ the probability of support size one. Use $a_0=1/3$. For $t\ge1$ both probabilities are independent of the first axis, first matched neighbor and which matching comes first. At bounded $t$ there is no winding for large $n$.
+
+\begin{itemize}
+\item A boundary label at distance $t$ contributes $3n r_n a_t$. The distances start at one at the input and zero at the output. For multiple labels the unordered choices divide the count by their factorial, including when several occur in the same layer.
+\item For a closed pair of time separation $t\ge1$, sum over the first site and axis and all final sites and axes. There is just one cancelling choice when the propagated string is a singleton and none otherwise. Including the free start time, the contribution is asymptotic in the additive sense to $3Ln r_n^2 b_t$. For several such blocks sort their start times, dividing by their factorial when summing all ordered choices.
+\end{itemize}
+
+For a fixed cutoff these rules apply with the same bound on total size and duration. Removing the cutoff by the uniform tail estimate above, and then summing the nonnegative limiting series, gives
+\[
+ \lim m/w=
+ \exp\left[\frac{3\alpha}{2}\left(\frac13+2\sum_{t\ge1}a_t\right)
+               +\frac{3c\alpha^2}{4}\sum_{t\ge1}b_t\right].        \tag{21}
+\]
+The boundary exponential includes arbitrarily many spatially separated corrections in a bounded time region.
+
+\subsection{A Green function on the half-line}
+
+For completeness, let $F_l$ denote a swap on an interval of $2l$ qubits, $F_0=I$. The averaged two-copy $P\otimes P$ after the first matching equals $(4F_1-I)/15$, by projection onto the pair swap and identity. Each later layer acts on both interval edges. For $l\ge1$ the opposite edges are distinct even when $l=1$, and each mixed edge projects to $2(I+S_{\rm pair})/5$. For questions invariant under position the resulting transfer is
+\[
+           F_l\longmapsto\frac4{25}(F_{l-1}+2F_l+F_{l+1}).
+\]
+Let $K$ here denote the restriction of this symmetric transfer to positive lengths, discarding the transition to zero. It has row sums at most $16/25$. On the full half-line the sequence $4^{-l}$ is harmonic, including at zero. The equal-basis-vector expectation of every interval swap equals one, and the sum of the coefficients of $P\otimes P$ for singleton Paulis in $F_l$ equals $6l\,4^{-l}$ by the Pauli expansion of a swap. Consequently for $t\ge1$,
+\[
+ a_t=\tfrac4{15}(K^{t-1}(1-4^{-l}))_1,\qquad
+ b_t=\tfrac8{5}(K^{t-1}(l4^{-l}))_1 .
+\]
+Here the first expression subtracts the harmonic sequence, canceling the $-I/15$ from the first matching. The first row of $(I-K)^{-1}$ is $(25/4)4^{-l}$, $l\ge1$, by substitution in the three-term recurrence and uniqueness in the bounded class. Thus
+\[
+      \sum_{t\ge1}a_t=\frac49,\qquad
+      \sum_{t\ge1}b_t=\frac{32}{45}.
+\]
+Equation (21) yields (15).
+
+\subsection{Fourth moments of the rescaled sampled score}
+
+After decreasing $\alpha_*$ if necessary one has
+\[
+                \mathbb E_U E(d q_i-1)^4\le C_c w^2 ,            \tag{22}
+\]
+where $E$ averages over a uniform output. We prove this for each fixed output $i$. For a path $f$ let $h(f)$ be the total number of single-site Pauli errors, $p(f)$ its classical probability and $X_f=d p_f(i)-1$ its centered scaled ideal-path score. Work with the fixed-count pieces $Z_h=\sum_{h(f)=h}p(f)X_f$. We use a large fixed number $\lambda$ below, chosen before reducing $\alpha_*$. For any fixed small $\kappa>0$, by choosing $\alpha_*$ small enough the paths with $h>\kappa n$ contribute $O(e^{-bn}\sqrt w)$ in sup norm. Indeed $|X_f|\le d$ and $h(f)$ is binomial of mean at most $(3/4)\alpha_*L$. For any fixed $d_0>0$, the tail is bounded by $\exp(-d_0\kappa n+(e^{d_0}-1)(3/4)\alpha_*L)$. Choose $d_0$ large and then $\alpha_*$ small. The case $h=0$ follows by the ordinary fourth Haar moment and Section~1.2, since $\beta\le\sqrt w$.
+
+For $1\le h\le\kappa n$ divide the layers into $8h$ consecutive strips as equal in length as possible. In any ordered quartet of paths of this count, at most $4h$ strips are dirty, meaning some one of the paths has a label in them. On the others do inclusion--exclusion replacing nonempty subsets by global Haar unitaries. The all-difference error in the expectation of the product of the four $X_f$ is at most
+\[
+       16 d^4 r^{L/2-12h},\qquad r=\max_{1\le j\le4}r_j<1.
+\]
+We can take all $r_j$ strictly positive. Expand the product of centered scores. On each nonconstant term the input and effect without the scalar factors have Hilbert--Schmidt norms one. The operators on dirty strips have norm at most one as averages of unitary conjugations on the corresponding copies. The total clean length is at least $L/2-4h$, and there are at most $8h$ clean strips. The constant term cancels. By the depth slack and small $\kappa,\alpha_*$, the total error for $Z_h^4$ is at most $w^2 e^{-b n}$, since the sum of quartet weights is at most one.
+
+For each given nonempty subset $I$ of replacement strips, the signed contribution in that expansion is, up to the common sign, the expectation in the modified circuit of the fourth power of
+\[
+             D_I=\sum_{h(f)=h,\ f\text{ clean on } I}p(f)X_f.
+\]
+This factorization uses the same cut set for all four copies and imposes no restrictions on unselected strips. Condition on the circuit outside any one selected Haar unitary $U_j$. The variable $D_I$ is a real centered quadratic form in the vectorized $U_j$. For such a form,
+\[
+        \mathbb E_j D_I^4\le C_1(\mathbb E_j D_I^2)^2
+\]
+with an absolute constant. In detail, write the vectorized unitary as $v$ and the form as $v^*Bv$ with $B$ Hermitian. Subtract the trace and both traceless one-factor partial-trace components of $B$. These change the quadratic form only by its constant mean, zero here, because the two reductions of $vv^*$ equal identity. Now both partial traces vanish. The two-copy formula gives $\mathbb E_j D_I^2=\operatorname{Tr}(B^2)/(d^2-1)$ and $\mathbb E_j(v^*B^2v)^2\le 2(\operatorname{Tr}B^2)^2/(d^2-1)$. To verify this formula in general, for Hermitian $G$ the numerator of $\mathbb E_j(v^*Gv)^2$ is $(\operatorname{Tr}G)^2+\operatorname{Tr}G^2-\sum_l\operatorname{Tr}[(\operatorname{Tr}_l G)^2]/d$, with the same denominator, by the identity and swap projection. Apply the Poincar\'e estimate of Section~1.3 to $D_I^2$, whose ambient gradient is $4D_I Bv$. Cauchy--Schwarz gives
+\[
+ \mathbb E_j D_I^4\le(\mathbb E_j D_I^2)^2+
+       8\sqrt2\,(\mathbb E_j D_I^2)(\mathbb E_j D_I^4)^{1/2}.
+\]
+This proves the bound.
+
+For any pair in the indicated sum,
+\[
+   \mathbb E_j X_f X_g=\frac{(dB-1)(dZ_i-1)}{d^2-1},
+\]
+with $B$ the squared input overlap and $Z_i$ the squared pulled-back overlap of the specified one output. Its $L^2$ norm over the remaining gates is at most $A^{K+1}(e^{-b J}+e^{-bn})$ by exactly the two overlap chains of Sections~1.4--1.5, using $B^2 Z_i^2\le B Z_i$. Put $J=0$ for $K=0$. A selected global Haar inside a strip can split it into smaller pieces, but any excursion passing such a replacement while active costs $O(1/d)$. All other excursions still use their full ordinary length, as they start and stop at actual labels. All selected strips are free of labels on both paths.
+
+The weighted sum of these norms over the pairs is at most $C w\lambda^{-2h}$. To check this, insert $\lambda^{h(f)+h(g)}$ before dropping the restrictions on the two paths. At equal relative sites the conditional mean factor is at most $1+C\lambda^2\gamma^2$, and their product at most $e^{C\lambda^2 nL\gamma^2}$. At differing sites use the upper bound $\lambda^2$, changing the normalized layer odds to $(1+\lambda^2\theta/(1-\theta))^n-1=O_\lambda(z)$. Now use (8) and the same exponential remainder sum as in (20), choosing $\alpha_*$ sufficiently small. Thus $\mathbb E D_I^4\le C w^2\lambda^{-4h}$. Sum over at most $2^{8h}$ sets $I$ and include the all-difference error. Choosing $\lambda>4$ and summing the fourth roots over $h$ by Minkowski proves (22).
+
+
+\clearpage\subsection{Consequences for sampling at positive layer rate}
+
+Uniformly in $0\le n\gamma\le\alpha_*$, for fixed $0<\delta<1$ the conclusion of (10) holds with second upper-bound term replaced by $C_\delta/n$. The exact criterion $km\to\infty$ and transition (11) continue to hold.
+
+For the upper bound use the event $|EZ^2-m|\le\delta m/4$ from (14), with exceptional probability $O_\delta(1/n)$, since $m\asymp w$ by (1). For $m\le1/n$, trimming $Z=dq_i-1$ as in Section~2.3 incurs conditional mean loss at most $2EZ^4$ at cap one. By (22) the probability of loss exceeding $\delta m/4$ is $O_\delta(m)=O_\delta(1/n)$. For $m>1/n$, $w\gtrsim1/n$ implies $z=O_c((\log n)/n)$, so (10) already suffices.
+
+For the lower bound at small $m$, take a circuit event of fixed probability at least one half where $m/2\le EZ^2\le2m$ and $EZ^4\le C' m^2$, using (14) and (22). In Section~2.4 replace the two variables $Y,X$ there by the same variable $Z/\sqrt m$, with bounded fourth moment and variance between $1/2$ and $2$. The rejection set $Z<-1/2$ has second moment contribution at most $4EZ^4=O(m^2)$ before scaling. The same coupling, negative-sum and entropy argument applies. For $m$ bounded below, $z=O(1/n)$ and Section~2.5 applies. For (11), use $Y=Z/\sqrt m$ and the resulting $EY^2\to1$ in probability from (14). Uniform integrability in probability follows from (22) by Markov. The characteristic-function proof in Section~2.6 goes through with $m$ replacing $w$ throughout.
+
+\subsection{Regime summary}
+
+Let $\lambda=\gamma nL$ and let $r$ denote a desired upper bound on
+the joint failure probability. In this summary $0<\delta<1$ and $c$
+are fixed as above. When $\lambda$ is bounded, any diverging sample
+count suffices for success tending to one. When $\lambda$ diverges
+but $n\gamma$ is still small, the sample requirement grows exponentially
+in $\lambda$. More precisely, (1), (10), (14), (15) and Section~3.7 give
+the following scales.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Noise range & Sufficient range for $r$ & Sample count up to constants\\
+\midrule
+$\lambda=O(1)$ & $e^{-b n}\le r\le r_0$ & $\log(1/r)$\\[2pt]
+$\lambda\to\infty,\ n\gamma\to0$ &
+$e^{-b/(n\gamma)}\le r\le r_0$ & $e^{3\lambda/2}\log(1/r)$\\[2pt]
+$n\gamma\to\alpha\in(0,\alpha_*]$ &
+$A/n\le r\le r_0$ & $w^{-1}\log(1/r)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $b,r_0>0$ are sufficiently small and $A$ sufficiently large.
+In the first row $b$ and the implicit constants can depend on the
+chosen bound for $\lambda$. The failure ranges describe guarantees
+obtained by the estimates, with no assertion of optimal endpoints.
+A sample is an independent index from $q$ whose probability under
+the same $q$ is available to the scorer. Computing that probability
+can itself be expensive. No efficient probability oracle is supplied.
+
+For a fixed sequence with $n\gamma\to\alpha$ we can also remove $w$
+from the leading mean. The expansion of $\log w$ gives
+\[
+   \log m = -3\lambda/2+11\alpha/6
+                  +(19/120)c\alpha^2+o(1).
+\]
+Indeed $nL\gamma^2\to c\alpha^2$ and the quadratic coefficient in
+$\log(1-\theta)$ is $-3/8$. The first term contains the actual
+rounded layer count $L$. Retaining it avoids any dependence of the
+constant term on a rounding convention.

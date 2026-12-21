@@ -1,0 +1,100 @@
+\section{The empirical noisy self-score}
+\subsection{Statement}
+
+Let $X=d p_i-1$, $Z=d q_i-1$, where $i$ is a uniformly drawn output when using the expectation symbol $E$ in the proof. For $k\ge1$ independent samples drawn from the same noisy circuit write
+\[
+ F_k=\Pr_{U,i_j\sim q}\left\{k^{-1}\sum_{j=1}^k Z(i_j)<(1-\delta)m\right\}.
+\]
+For every fixed $0<\delta<1$ and $c$ sufficiently large, there exist $A,c_1,c_2>0$, $z_\delta>0$ such that uniformly in sufficiently large even $n$, $0\le z\le z_\delta$ and arbitrary integer $k\ge1$,
+\[
+ e^{-A(1+km)}\le F_k
+      \le e^{-c_1km}+A\exp(-c_2\min(n,1/z)).                    \tag{10}
+\]
+Consequently in $\gamma=o(1/n)$ the joint success probability goes to one \textbf{if and only if} $km\to\infty$. For sufficiently small desired failure $\alpha$ above twice the second upper-bound term, the necessary and sufficient scale is $k=\Theta_{\delta,c}(m^{-1}\log(1/\alpha))$. In the bounded-total-noise window the upper range includes exponential confidence in $n$ with a sufficiently small exponent. We do not assert a sample bound when the requested confidence exceeds what the circuit itself permits.
+
+In addition, if $\gamma=o(1/n)$, $m\to0$, $k\to\infty$ and $km\to t\in[0,\infty)$, then
+\[
+                          1-F_k\longrightarrow\Phi(\delta\sqrt t),       \tag{11}
+\]
+where $\Phi$ is the standard Gaussian distribution function.
+
+\subsection{The high-probability event}
+
+Throughout the proof, $E$ denotes uniform averaging over the $d$ outputs for a fixed circuit. Hence $EX=EZ=0$, $EZ^2=C$ in the notation of Section~1, and a $q$ sample has density $1+Z$ relative to this uniform law. Use $Y=Z/\sqrt w$ in this section only.
+
+Given any fixed $\varepsilon>0$, except for probability at most $A_\varepsilon\exp(-b_\varepsilon\min(n,1/z))$ we have
+\[
+   |EX^2-1|\le\varepsilon,\quad E|X|^3\le B,\quad
+   E(Y-X)^2\le\varepsilon,\quad |EY^2-1|\le\varepsilon,\quad
+   |m/w-1|\le\varepsilon,                                        \tag{12}
+\]
+with an absolute $B$, sufficiently large $n$ and sufficiently small $z$. Indeed (1), (2) and (7) of Section~1 and $\beta/\sqrt w=1+O_c(z^2)$ supply everything except the third absolute moment. For $S=1+X$, the random variable $ES^3$ has Haar mean $6d^2/[(d+1)(d+2)]$ and Haar variance $O(d^{-1})$. Its Haar second moment is
+\[
+             d^4\{720d+36d(d-1)\}/(d)_6,\quad
+             (d)_j=d(d+1)\cdots(d+j-1).
+\]
+These are the ordinary simplex moments. The additive comparison errors are exponentially small by Section~1.2 at orders three and six, since the corresponding effects have Hilbert--Schmidt norms at most $d^6$. Thus $ES^3\le7$ except for exponentially small probability and $|X|^3\le S^3+1$ suffices. In particular
+\[
+             E[Y^2 1_H]\le2\varepsilon+2 B^{2/3}\Pr_u(H)^{1/3}   \tag{13}
+\]
+for every event $H$ on the outputs.
+
+\subsection{Upper bound}
+
+Put $V=\min(Z,R)$ with a fixed positive $R$ to be chosen. On (12) for large $R$ and small $\varepsilon$ we have
+\[
+ \mathbb E_q V\ge (1-\delta/2)m,\qquad
+ \mathbb E_q V^2\le (1+R)EZ^2 .
+\]
+Indeed the untrimmed mean under $q$ is $EZ^2$. The trimming loss is at most $(1+1/R)E[Z^2 1_{Z>R}]$, which is arbitrarily small compared with $w$ by (13) and $\Pr_u(Z>R)\le (1+\varepsilon)w/R^2$. For the second bound, $(1+Z)V^2\le(1+R)Z^2$ holds even on $Z>R$. Since $-1\le V\le R$, the one-sided Bernstein inequality for the average of $k$ independent copies gives the first upper-bound term in (10). The exceptional probability in (12) gives the other.
+
+\subsection{Lower bound for small coincidence weight}
+
+Here and below constants may depend on $\delta$. Work on the event (12) with $\varepsilon$ small and assume $w\le w_0$ for $w_0$ sufficiently small. All constants in the following choices can be taken independent of $k,n,z$. Let $H=\{Z<-1/2\}$ and let $\nu$ be uniform conditioned on its complement. We have $h=\Pr_u(H)\le4(1+\varepsilon)w$. Equation (13) makes $E[Z^2 1_H]/w$ arbitrarily small by reducing $\varepsilon,w_0$. Consequently
+\[
+    \mathbb E_\nu Z
+     =-E[Z1_H]/(1-h)\le 2E[Z^2 1_H]/(1-h)
+                      \le (1-\delta)m/2 .
+\]
+The relative entropy satisfies
+\[
+ D(\nu\|q)=-\log(1-h)-\mathbb E_\nu\log(1+Z)
+     \le-\log(1-h)-\mathbb E_\nu Z+2\mathbb E_\nu Z^2=O(m),
+\]
+using $-\log(1+x)\le-x+2x^2$ on $x\ge-1/2$ and $\mathbb E_\nu Z\ge0$.
+
+It remains to exhibit a fixed positive probability of underperformance under $\nu^{\otimes k}$ for all $k$. Under the uniform distribution let $W_k=k^{-1/2}\sum_{j=1}^k X_j$ for independent draws. Its mean is zero, its variance is between $1/2$ and $2$, and $\mathbb E|W_k|^3$ is bounded by an absolute constant uniformly in $k$. For the last assertion, subtract independent copies using Jensen, introduce independent random signs on the symmetric differences, and bound the conditional third moment by the three-quarter power of the fourth moment. The latter is at most $3(\sum_j |X_j-X'_j|^2/k)^2$. Jensen on the resulting $3/2$ power and (12) give the bound. Thus $\mathbb E|W_k|$ is bounded below by Cauchy--Schwarz on the second moment. Since the two signs have equal first absolute contribution, another Cauchy--Schwarz gives constants $\tau,\kappa>0$ with
+\[
+                  \Pr(W_k\le-2\tau)\ge\kappa .
+\]
+Couple each uniform index to an index of law $\nu$ by redrawing from $\nu$ just on $H$. Then $Y_\nu$ and the original $X$ are arbitrarily close in mean square for small $\varepsilon,w_0$. On $H^c$ use (12). On $H$ use $E[X^2 1_H]\le B^{2/3}h^{1/3}$ and $h\mathbb E_\nu Y^2\le h(1+\varepsilon)/(1-h)$. Centering $Y_\nu$ can only reduce this error. Under independent copies, the normalized sums of centered variables have exactly the same mean square error as one copy. Hence with probability at least $\kappa/2$ under $\nu^{\otimes k}$ the centered scaled sum is below $-\tau$, so the empirical mean of $Z$ strictly misses the target.
+
+Data processing for relative entropy to the indicator of failure gives
+\[
+          kD(\nu\|q)\ge(\kappa/2)\log(1/\Pr_{q^{\otimes k}}
+                         (\text{failure}))-\log 2 .
+\]
+Averaging over the event (12), of probability at least $1/2$ after parameter choices, proves the desired lower bound.
+
+\subsection{Lower bound for coincidence weight bounded away from zero}
+
+Consider the polynomial
+\[
+                  P(s)=s(1-s)(30-12s+s^2)^2 .
+\]
+For an exponential variable of mean one, $\mathbb E P=12$, by inserting $j!$ for each monomial $s^j$. For the ideal scaled probability $S$ averaged over circuits and uniform output, $\mathbb E_U E P(S)\to12$ by the same six-copy comparison and $d^j j!/(d)_j\to j!$ for the Haar moments. The polynomial is nonpositive for $s\ge1$ and tends to zero at both endpoints of $[0,1]$. Thus for some absolute $\rho,\lambda>0$ and all sufficiently large $n$,
+\[
+       \mathbb E_U\Pr_u\{\rho\le S\le1-\rho\}\ge\lambda .
+\]
+By (1) of Section~1 and $\beta/\sqrt w=1+O_c(z^2)$, the joint mean square of $Y-X$ can be made arbitrarily small by taking $n$ large and $z$ small. Therefore at least $\lambda/2$ of joint uniform-output and circuit mass also has $|Y-X|<\rho/2$ in this interval. There $Z<0$ and $1+Z\ge\rho/2$ since $\sqrt w\le1$. The joint $q$-sample probability of $Z<0$ is bounded below by $\rho\lambda/4$. Conditional independence and Jensen show that all $k$ scores are strictly negative with probability at least $(\rho\lambda/4)^k$. Since $m\ge w_0/2$, this gives the claimed lower bound, including the noiseless endpoint.
+
+\subsection{Weak-signal transition}
+
+Under the hypotheses of (11), $w\sim m\to0$. In probability over circuits, $EY^2\to1$ and $Y^2$ is uniformly integrable under the uniform-output law in the following sense. For every deterministic $R_n\to\infty$, $E[Y^2 1_{|Y|>R_n}]\to0$ in probability by (12)--(13) with arbitrarily small fixed $\varepsilon$. For each real $\xi$ this implies
+\[
+ E e^{i\xi Y/\sqrt k}
+   =1-\frac{\xi^2}{2k}EY^2+o_{\Pr}(1/k),\qquad
+ E[Y e^{i\xi Y/\sqrt k}]
+   =\frac{i\xi}{\sqrt k}EY^2+o_{\Pr}(1/\sqrt k).
+\]
+Indeed the Taylor remainders after scaling are bounded by a constant times $Y^2\min(1,|Y|/\sqrt k)$, which vanishes in conditional expectation in probability by splitting at $k^{1/4}$. Under $q$, add $\sqrt w$ times the second expansion to the first. Raising to the $k$th power gives the conditional characteristic function of $k^{-1/2}\sum Y_j$ converging in probability to $\exp(-\xi^2/2+i\xi\sqrt t)$. Boundedness allows averaging over circuits. The threshold in this normalization tends to $(1-\delta)\sqrt t$. Continuity of the Gaussian law proves (11). The proof requires only the stated uniform integrability.
