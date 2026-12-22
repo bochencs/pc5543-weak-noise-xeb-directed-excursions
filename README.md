@@ -11,7 +11,7 @@ and let $\widehat{C}_k$ be the average of $2^n q(x_j) - 1$ over $k$ conditionall
 ## Four-Part Manuscript Suite (154 Pages Total)
 
 1. **Core Weak-Noise & Fluctuation Manuscript ([`output/pdf/PC5543.pdf`](output/pdf/PC5543.pdf), 23 pages; sources in [`paper/`](paper/), overview in [`REVIEW.md`](REVIEW.md))**:
-   - **Section 1**: Uniform exponential concentration $\mathbb{P}(|C/m - 1| \ge \varepsilon) \le e^{-\eta n}$ uniformly over $a_0 \le \gamma n L \le b_0$ (and whenever $\gamma n \to 0$).
+   - **Section 1**: Uniform exponential concentration $\mathbb{P}(|C/m - 1| \ge \varepsilon) \le e^{-\eta n}$ uniformly over bounded $\gamma n L \in [a_0, b_0]$; for positive $n\gamma \to 0$, the proved bound is $A_\varepsilon \exp[-a_\varepsilon \min(n, 1/(n\gamma))]$ (matching `paper/collision.tex` lines 50–55 and `paper/strips.tex` Eq. (2)).
    - **Section 2**: Sharp $k$-shot self-score threshold ($\mathbb{P}(\widehat{C}_k \ge (1-\delta)m) \to 1 \iff km \to \infty$ when $\gamma n \to 0$), with two-sided failure bounds and weak-signal limiting probability.
    - **Section 3**: Exact normalized limiting mean $D(a) = \exp(11a/6 + 8ca^2/15)$ (via Green sums $4/9$ and $32/45$), uniform relative variance bound, and sampling threshold for small bounded $\gamma n$.
    - **Section 4 & [`independent/BOUNDARY.md`](independent/BOUNDARY.md)**: Typical-scale Gaussian central limit theorem with explicit positive variance lower bound ($\sigma^2 \ge 8/525$, strengthened to $\sigma^2 \ge 77/675$).

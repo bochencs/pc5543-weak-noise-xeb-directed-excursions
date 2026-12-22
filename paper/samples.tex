@@ -10,7 +10,7 @@ For every fixed $0<\delta<1$ and $c$ sufficiently large, there exist $A,c_1,c_2>
  e^{-A(1+km)}\le F_k
       \le e^{-c_1km}+A\exp(-c_2\min(n,1/z)).                    \tag{10}
 \]
-Consequently in $\gamma=o(1/n)$ the joint success probability goes to one \textbf{if and only if} $km\to\infty$. For sufficiently small desired failure $\alpha$ above twice the second upper-bound term, the necessary and sufficient scale is $k=\Theta_{\delta,c}(m^{-1}\log(1/\alpha))$. In the bounded-total-noise window the upper range includes exponential confidence in $n$ with a sufficiently small exponent. We do not assert a sample bound when the requested confidence exceeds what the circuit itself permits.
+Consequently in $\gamma=o(1/n)$ the joint success probability goes to one \textbf{if and only if} $km\to\infty$. In the confidence range covered by (10)---that is, for sufficiently small desired failure $\alpha$ above twice the second upper-bound term---the necessary and sufficient scale is $k=\Theta_{\delta,c}(m^{-1}\log(1/\alpha))$. In the bounded-total-noise window this range includes exponential confidence in $n$ with a sufficiently small exponent. The second term in (10) is an upper-bound contribution from exceptional circuits, with no assertion of a nonzero lower floor on failure as $k$ increases.
 
 In addition, if $\gamma=o(1/n)$, $m\to0$, $k\to\infty$ and $km\to t\in[0,\infty)$, then
 \[

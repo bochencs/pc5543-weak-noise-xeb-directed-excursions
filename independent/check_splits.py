@@ -1,4 +1,4 @@
-"""Exact combinatorial and contraction tests for TAIL.md §2.
+"""Exact combinatorial and contraction tests for independent/AUDIT.md (lines 56-58).
 
 Use scalar/traceless binary coordinates per occupied site. Generic integer
 label maps mix these sectors. This tests the projection expansion independently
