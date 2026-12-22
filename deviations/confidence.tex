@@ -1,0 +1,1417 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=0.95in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{microtype,booktabs,graphicx,xcolor,fancyhdr,titlesec}
+\usepackage[bookmarksopen=true,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{122D44}
+\definecolor{teal}{HTML}{006861}
+\definecolor{muted}{HTML}{436375}
+\hypersetup{linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Exponential confidence for noisy circuit scores},pdfsubject={Noisy periodic Haar brickwork}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Exponential confidence for noisy circuit scores}
+\fancyhead[R]{\small\sffamily\color{muted}Sample complexity}
+\fancyfoot[L]{\small\sffamily\color{muted}Physics Commons PC-5543 \quad 21 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{teal}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\setlength{\parskip}{3.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\issue}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+
+\newcommand{\partnote}[1]{\hyperref[sec:#1]{Part~#1}}
+\newcommand{\transition}[1]{Transition~#1}
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\renewcommand{\theHsubsection}{\Alph{section}.\arabic{subsection}}
+\renewcommand{\contentsname}{Proofs and estimates}
+\begin{document}
+\thispagestyle{empty}
+{\small\bfseries\sffamily\color{teal}QUANTUM INFORMATION \hfill PC-5543 \ \ / \ \ SUPPLEMENT}\par
+\vspace{8pt}
+{\fontsize{23}{27}\selectfont\sffamily\bfseries\color{ink}\raggedright
+Exponential confidence for noisy\\random circuit scores\par}
+\vspace{7pt}
+{\large\sffamily\color{muted}A criterion at every noise level and the cost of moderate deviations\par}
+\vspace{9pt}
+
+For an even ring of $n$ qubits, take $L=\lceil cn\rceil$ alternating
+layers of independent two-qubit Haar gates starting from $|0^n\rangle$,
+with independent depolarization at rate $\gamma\in[0,1)$ on every
+site after every layer. The depth coefficient $c$ is sufficiently
+large and fixed. Sample the computational law $q$ of a single circuit.
+The score $2^n q(y)-1$ of a draw $y\sim q$ has conditional mean
+$C=2^n\sum_y q(y)^2-1$. Let $m$ be the mean of $C$ over the gates.
+
+\textbf{Which sample counts work?}
+For fixed $0<\delta<1$, the probability that the average of $k$
+draws falls short of $(1-\delta)m$ is at most $e^{-bn}$ for some
+$b>0$ and all sufficiently large $n$ precisely when
+\[
+   \liminf_n n(A_{n,\delta}-n\gamma)>0,\qquad
+   \liminf_n km/n>0.
+\]
+The threshold $A_{n,\delta}$ has an explicit expansion
+\[
+   \tfrac23\log(25/16)+\tfrac{2\Lambda}{3}n^{-2/3}
+             -\tfrac{8}{9c}(\log n)/n+\text{constant}/n .
+\]
+Part A gives both constants. This criterion holds even for the existence
+of a successful allocation with expected budget $k$ when the count can
+depend on the gates before the draws. It also identifies when the
+one-sided circuit event $C<(1-\delta)m$ has exponentially small probability.
+
+\textbf{How fast does failure fall near the typical score?}
+Write $a=n\gamma$, $w=[(1+3(1-\gamma)^2)/4]^{nL}$ and
+$\mu=w\exp(11a/6+8ca^2/15)$. On a compact interval from positive $a$
+through the transition, a relative shortfall $s\to0$ from $\mu$
+has log probability asymptotic to
+\[
+     -\frac{s^2}{2[(3a/2)^2\sigma^2/n+1/(k\mu)]}
+\]
+when its magnitude diverges. The variance $\sigma^2$ is the boundary
+covariance from the companion manuscript. We prove the same law for
+the upper deviation at polynomial speeds strictly below $\sqrt n$.
+
+\vfill
+{\small\sffamily\color{muted}21 December 2026 \hfill Mathematical review draft}
+\clearpage
+\section*{Reading guide}
+Part A gives the main criterion. The extra ingredient for its converse
+is a conditional estimate on both signs of a centered score, valid
+simultaneously for every sample count. Part B proves the weighted
+moment estimates it needs. Part C gives a log concentration argument
+and a normal approximation for smaller shot counts when
+the noise vanishes and $n\gamma\to\infty$.
+
+Part D proves exponential lower-tail estimates all the way down to
+zero noise. Part E derives two-sided bounds when $n\gamma$ stays
+away from zero. Its lower bound near the typical value is used in
+Part A. Part F identifies the coefficient in the exponent when the
+relative displacement tends to zero. Part G extends the range of
+the upper-tail calculation by tracking the purity at specified numbers
+of Pauli insertions.
+
+\textbf{Dependencies.}
+The letters in this manuscript identify parts with local section
+and equation numbers. The proofs also use three earlier manuscripts.
+\begin{itemize}
+\item \emph{Collision statistics under local noise in random quantum circuits}
+is called the companion. Its Sections 1 through 4 are respectively
+\textsc{Strips}, \textsc{Samples}, \textsc{Critical} and
+\textsc{Fluctuations}. Its original bounded-total-noise result is
+independent of this supplement.
+\item \emph{The noise transition of collision statistics in random
+quantum circuits} is cited by transition part. Parts A--D treat the
+mean and short active-time expansions. Parts F--G give separation
+and typical behavior. Parts L and O supply the calibration formula
+and its limit. Part B there develops the spatial factorization used here.
+\item \emph{Localization of noisy output scores in random quantum
+circuits} is called the localization paper. Its Section 4 gives
+the large-noise degree estimate. Its Appendices B and D treat
+vanishing noise and the corresponding separation.
+\end{itemize}
+\textbf{What is open.}
+A subexponential lower bound on failure at every count leaves open
+whether success at small counts can approach one slowly throughout
+the region above the transition. We do not obtain a matching
+upper-tail rate for fixed positive relative displacements at a fixed
+positive layer noise. The budget criterion excludes stopping rules
+based on scores already seen. These proofs have not been formalized.
+\vfill
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+\clearpage\section{Exponential sampling confidence at every noise level}\label{sec:A}
+
+Use the periodic two-qubit Haar circuit of PC-5543. The number \(n\) of sites is even, \(L=\lceil cn\rceil\), the input is the all-zero string, and each alternating perfect matching is followed by one-site depolarization with \(0\le\gamma<1\). The depth coefficient \(c\) is sufficiently large and fixed. Use
+\[
+ \begin{gathered}
+ a=n\gamma,\qquad \alpha=\tfrac23\log(25/16),\qquad
+ w=[(1+3(1-\gamma)^2)/4]^{nL},\qquad D(a)=e^{11a/6+8ca^2/15},\\
+ F(y)=2^nq(y)-1,\qquad C=\mathbb E_u F^2,\qquad m=\mathbb E_U C.
+ \end{gathered}
+\]
+Here \(q\) is the noisy output law, \(u\) uniform on strings, and \(U\) the collection of independent gates. Given \(U\), let \(\widehat C_k\) be the average of \(F\) on \(k\) independent draws from \(q\). Fix \(0<\delta<1\).
+
+Use the lowest Dirichlet eigenvalue \(\Lambda\) and any positive decaying ground state \(\phi\) for \(-\partial_x^2/4+3\alpha x\) on the positive half-line. Put
+\[
+ R_*=\frac9{50(16/25)}\exp(5c\alpha/2+3c\alpha^2/8)
+                 \frac{(\int_0^\infty\phi)^2}{\int_0^\infty\phi^2},
+\quad
+ A_{n,\delta}=\alpha+\frac{2\Lambda}{3}n^{-2/3}
+       -\frac8{9c}\frac{\log n}n
+       +\frac{2}{3cn}\log\frac{\delta D(\alpha)}{(1-\delta)R_*}.
+\]
+
+\textbf{Theorem.} Along any sequence of noise levels and deterministic integer counts \(k\ge1\), the joint failure probability is at most \(e^{-bn}\) for some fixed \(b>0\) and all sufficiently large \(n\) if and only if
+\[
+ \boxed{\qquad
+  \liminf_n n(A_{n,\delta}-a)>0,\qquad
+  \liminf_n km/n>0 .
+ \qquad}                                                         \tag{1}
+\]
+Failure means \(\widehat C_k<(1-\delta)m\). Under the first condition \(m\asymp w\), so one can equivalently use \(kw/n\) in the second. For the circuit event \(C<(1-\delta)m\) alone the first condition is necessary and sufficient. Both characterizations hold also with non-strict failure.
+
+For sampling, (1) also characterizes \textbf{existence} of a choice of count based on the gates alone subject to a deterministic bound \(k\) on the count. Such a choice is made before the draws. We make no claim for a stopping rule using the observed scores.
+
+We use \partnote{D}, \partnote{E}, \transition{L}, \transition{O}, \transition{D} and \transition{F}. The extra estimate needed for unrestricted counts is supplied below by the terminal mixing in \partnote{B} and \partnote{C} applied to a whole ring. This also gives an exponentially accurate conditional Gaussian estimate above an exponential shot count. No truncation to a short arc is used in this application.
+
+\subsection{An arbitrary input to a fixed number of fresh layers}
+
+Let \(X\) be a nonzero traceless Hermitian operator, with real Pauli expansion on the entire \(n\)-site ring. After \(H\) independent fresh layers including their noise, let \(f\) be the diagonal of the evolved operator and \(D_f=\mathbb E_u f^2\). For every \(\varepsilon>0\) there exist a fixed integer \(H\), \(b>0\), \(\gamma_0>0\) and \(n_0\) such that, uniformly over \(n\ge n_0\), \(0\le\gamma\le\gamma_0\), either initial matching, and all such inputs,
+\[
+ \Pr\{D_f=0\ \text{or}\ \mathbb E_u f^4>e^{\varepsilon n}D_f^2\}
+                                               \le e^{-bn}.        \tag{2}
+\]
+In particular this applies after conditioning on all earlier gates of the experiment, with input \(2^n\rho-I\). It is nonzero because each layer with \(\gamma<1\) is invertible as a linear map on operators and fixes the identity.
+
+Here are details of the uniformity and the constants. Use the cycle weights \(V_b,B_b\) of \partnote{B}, changing the letter \(b\) here to mean the cap on cyclic gaps. Work with \(0<e<\min(1,\varepsilon/4)\). Choose a large fixed \(R\), and \(q_R=C_0\exp(-b_0\sqrt R)\) as in \partnote{C} (5). That bound holds on the whole ring with \(W=n\). Indeed every original support has \(V_{2R+4}\le n\). Shortening its long gaps preserves parity and leaves a ring of size at most \(V_{2R+4}\) and larger than \(2R+2\) for large $n$. The association argument and the one-site vacancy bound apply on that ring. Damping costs at worst \((1-\gamma)^{2Rn}\). By increasing \(C_0\) and taking \(\gamma_0\) sufficiently small for the fixed \(R\), this gives
+\[
+                  \mathbb E_R D_f\ge e^{-q_R n} B_{2R+4}(v(R)),  \tag{3}
+\]
+where \(v(h)\) is the vector with \(h\) layers remaining. Similarly (3)--(4) of \partnote{C} hold for the full ring, with damping factor \((1-\gamma)^{2ln}\) over any \(l\) intervening layers. Neither statement uses sparsity of the initial vector.
+
+Let \(c_1>0\) be sufficiently small in the concentration bound (6) of \partnote{C} for the final \(Rn/2\) gates, with deviation \(en/4\). Choose \(R\) so that
+\[
+                  20q_R<c_1 e^2/R,\qquad 10q_R<e,
+\]
+and \(0<\eta<q_R/1000\). Use the estimates (S1) of \partnote{B} with tolerance \(\eta\) on the ring itself. Their large-size and small-noise thresholds can be taken uniform at any fixed finite list of sufficiently large layer counts, by the estimates there. Equivalently a violation along \(n\to\infty,\gamma\to0\) would contradict (S1) applied with a smaller tolerance.
+
+Choose \(b\) large enough for (S1), \(h_0>\max(100b,R)\) large enough for its layer condition and \(h_i=2^i h_0\) for \(1\le i\le J\), where \(J>2/\eta\) is fixed. Set \(H=h_J\). Reduce \(\gamma_0\) further so \((1-\gamma)^{2Hn}\ge e^{-\eta n}\). Put \(G_i=B_b(v(h_i))>0\). By (S1) applied over \(h_i/2\) layers and Markov's inequality, outside probability \(J e^{-\eta n}\), for all \(i\ge1\)
+\[
+ G_{i-1}\le e^{2\eta n}B_{b_i}(v(h_i)),\qquad
+ b_i=(b+1)/2+\log_2(25/16)(h_i/2-1).
+\]
+Also \(G_0\ge 2^{-n}e^{-\eta n} G_J\) deterministically by preservation of the full norm before damping. Thus at least one \(i\) has \(B_{b_i}(v(h_i))\ge e^{-4\eta n}G_i\). Convexity of the log of the weighted squared norm in its cap and \((2h_i+4-b)/(b_i-b)<10\) give
+\[
+                B_{2h_i+4}(v(h_i))\ge e^{-40\eta n}G_i.          \tag{4}
+\]
+
+For each fixed \(i\), condition up to \(v(h_i)\) on a prefix satisfying (4). Its remaining gates are fresh. By deterministic propagation and (3), for every subsequent prefix up to the start of the last \(R\) layers,
+\[
+                   M:=\mathbb E_R D_f\ge e^{-2q_R n}G_i.
+\]
+By (S1), \(\mathbb E[\mathbb E_u f^4\mid v(h_i)]\le e^{\eta n}G_i^2\). Thus each of \(\mathbb E_u f^4\) and \(\mathbb E_R D_f^2\) is at most \(e^{2\eta n}G_i^2\) outside conditional probability at most \(e^{-\eta n}\), by Markov and Jensen. Use only the latter, prefix-measurable, condition when analyzing the last \(R\) layers. Paley--Zygmund gives
+\[
+                     \Pr_R(D_f\ge M/2)\ge e^{-5q_Rn}/4 .
+\]
+The polynomial \(D_f\) has degree at most four in each fresh gate and its conjugate jointly. By \partnote{C} (6), its log deviates from its conditional log mean by more than \(en/4\) with probability at most \(2e^{-c_1e^2n/R}\). The preceding lower bound forces that log mean to be at least \(\log(M/2)-en/4\). A second application gives \(D_f\ge e^{-en}G_i\) outside the same exponential bound for large $n$. Together with the fourth moment bound this gives (2), by a union over the fixed list and existence of an index in (4). No conditioning on a choice made after seeing the suffix is needed.
+
+\subsection{Conditional signs and a normal approximation}
+
+Here and throughout, a conditional assertion uniform in all counts on one event is evaluated separately at each count. It does not require all the empirical means to satisfy the event simultaneously.
+
+Fix \(a_*>0\). Uniformly over \(a\ge a_*\), for every \(\varepsilon>0\) there exists \(b>0\) such that outside a circuit event of probability \(e^{-bn}\),
+\[
+ \inf_{j\ge1}\min\big\{\Pr_q(\widehat C_j<C\mid U),
+                       \Pr_q(\widehat C_j>C\mid U)\big\}
+                                                \ge e^{-\varepsilon n}.  \tag{5}
+\]
+Also for every \(d_0>0\), outside a circuit event of probability \(e^{-b'n}\),
+\[
+ \sup_{j\ge e^{d_0 n}}\sup_x
+ \left|\Pr_q\!\left(\left.\sqrt{j/C}\,(\widehat C_j-C)\le x\right|U\right)
+                                             -\Phi(x)\right|
+                                                  \le e^{-b'n}.   \tag{6}
+\]
+The constants in these two estimates need not agree. The condition \(a\ge a_*\) ensures exponentially small \(C\) with overwhelming probability. In fact \(m\) is nonincreasing in \(\gamma\) by its positive squared Pauli transfer. Apply \transition{A} (1) at \(a=a_*\) and use Markov to obtain \(C\le e^{-b_*n}\) except with exponentially small probability. When \(a\ge\alpha\) we can also require
+\[
+                         \|F\|_\infty\le(2^n C)^{1/2}\le e^{-b_*n}   \tag{7}
+\]
+with a possibly smaller \(b_*\), since we may take \(c\log(25/16)>\log 2\). The case \(C=0\) is null by analyticity and the identity gates as a nonzero example.
+
+Set \(T=F/\sqrt C\), so \(\mathbb E_u T=0\), \(\mathbb E_u T^2=1\) and \(\mathbb E_q T=\sqrt C\). Put \(Y=T-\sqrt C\). We use the following sign estimate for independent copies of any centered real variable $Y$ with finite variance \(s^2>0\). For \(V=j^{-1/2}\sum_{\ell=1}^jY_\ell\),
+\[
+ \mathbb E|V|\ge(2\sqrt3)^{-1}\mathbb E|Y|,\qquad
+ \min\{\Pr(V>0),\Pr(V<0)\}\ge (\mathbb E|V|)^2/(4s^2).
+\]
+Indeed subtract independent copies and introduce signs on their symmetric differences. The second and fourth sign moments and Hölder lower bound the expected absolute value by \(1/\sqrt3\) times the root mean square of the differences. That dominates \(1/\sqrt3\) times their mean absolute value. Jensen removes the independent copies on the right, and the triangle inequality costs two on the left. The second inequality uses centering and Cauchy--Schwarz.
+
+\textbf{Small local noise.} In (2) choose \(\theta>0\) in place of \(\varepsilon\) sufficiently small compared to \(b_*,d_0,\varepsilon\). Use it for \(0\le\gamma\le\gamma_0(\theta)\). Then
+\[
+ \mathbb E_u|T|\ge e^{-\theta n/2},\quad
+ \mathbb E_q|Y|\ge e^{-\theta n/2}-2\sqrt C,
+\]\[
+ |\mathbb E_q Y^2-1|\le \sqrt C\,e^{\theta n/2}+C,\quad
+ \mathbb E_q|Y|^3\le 4(e^{\theta n/2}+\sqrt C e^{\theta n}+C^{3/2}).
+\]
+These follow by Hölder and the density \(1+\sqrt C T\). The sign estimate and Berry--Esseen yield (5) and (6), with exponentially small variance correction.
+
+\textbf{Remaining local noise.} Take \(\gamma\ge\gamma_0(\theta)>0\) and \(n\) sufficiently large that (7) applies. Use the localization paper (9) with \(M=\lfloor\zeta n\rfloor\) for a small fixed \(\zeta>0\), and let \(W\) be the Walsh degree at most \(M\) projection of \(T\). By Markov, outside exponentially small probability,
+\[
+        \|T-W\|_{L^2(u)}^2\le e^{-b_2n},\qquad
+        \mathbb E_u W^4\le 9^M,\qquad \mathbb E_u TW\ge3/4 .
+\]
+Here \(b_2>0\) may depend on \(\zeta,\gamma_0\). Take \(R=4\cdot 3^M\). The part of \(\mathbb E_u TW\) from \(|W|>R\) has magnitude at most \(3^M/R\). Thus \(\mathbb E_u|T|\ge1/(2R)\), giving (5) as before by taking \(\zeta\) small compared to \(b_*,\varepsilon\), since \(\mathbb E_q Y^2\le2\) by (7). Under $q$, the centered version of $W$ has variance \(1+O(e^{-b_3n})\) for some \(b_3>0\) by (7) and the squared error bound, and third absolute moment \(O(3^M)\) by Cauchy--Schwarz. Berry--Esseen applies with exponentially small error on reducing \(\zeta\) compared to \(d_0\). Replacing centered $W$ by $Y$ in a normalized sum has squared error at most \(2e^{-b_2n}\) under $q$, uniformly in the number of draws. Apply Chebyshev at \(e^{-b_2n/3}\) and normal continuity to obtain (6). This argument uses the low-degree approximation only for local noise bounded away from zero.
+
+For example, when \(a\ge\alpha+\eta_0\) with fixed \(\eta_0>0\), \transition{F} (1) gives \(C/m\le e^{-b_4 n}\) outside an exponentially small exception. On those circuits, for every count failure is bounded below by (5) on the common event of that estimate. In particular
+\[
+               -n^{-1}\log\inf_{j\ge1}
+                  \Pr(\widehat C_j<(1-\delta)m)\longrightarrow0 . \tag{8}
+\]
+The same conclusion holds for the infimum over count choices depending on $U$. Under \(j\ge e^{d_0 n}\), (6) also gives success at most \(1/2+e^{-b_5 n}\), changing the exponent to absorb the exceptional probability. Equation (8) does not rule out success tending to one at smaller counts with a subexponential rate.
+
+\subsection{The two thresholds}
+
+By \partnote{D} (L8), for every fixed \(\epsilon>0\) throughout \(a\le A_{n,\delta}-\epsilon/n\),
+\[
+ \Pr(C\le (1-\delta)m)\le e^{-bn},\qquad
+ e^{-B(1+km)}\le\Pr(\widehat C_k<(1-\delta)m)\le e^{-bkm}+e^{-bn}.
+                                                                  \tag{9}
+\]
+The upper bounds hold for non-strict failure by (L1). The same argument there gives \(m\asymp w\). This uses \(R_n=R_*+o(1)\) from \transition{O}, for which a shift \(o(1/n)\) in the threshold is harmless. It proves sufficiency, and necessity of the count condition for deterministic counts once the noise condition holds.
+
+For the converse in noise, suppose along a subsequence that \(n(A_{n,\delta}-a)\) tends to a nonpositive finite number or to \(-\infty\). We show
+\[
+                         \Pr(C<(1-\delta)m)\ge e^{-o(n)}         \tag{10}
+\]
+on a further subsequence. We can assume \(a\ge\alpha/2\). For \(a\ge\alpha+\Delta\) with a fixed sufficiently small \(\Delta>0\), use \transition{F} (1). Within the remaining neighborhood, \(a\ge\alpha+\kappa_2 n^{-2/3}\) with \(\kappa_2\) sufficiently large gives \(m/w\to\infty\) by \transition{D} (1). On any remaining subsequence we have \(|a-\alpha|\le C_0 n^{-2/3}\). Use the uniform wider-window version of \transition{L} (1) and \transition{O} to obtain
+\[
+ \frac{(1-\delta)m}{D(a)w}
+         =1-\delta+o(1)
+             +\delta\, e^{(3c/2)n(a-A_{n,\delta})}(1+o(1)).
+\]
+In either case in the neighborhood this ratio has lower limit at least one. Choose \(s_n>0\) tending to zero with \(1-s_n\) below that ratio. By \partnote{E} (1) with the negative sign, \(\Pr(C<(1-s_n)D(a)w)\ge e^{-B(1+ns_n^2)}\), proving (10). This use of a lower bound on strict deviations avoids any comparison of limiting point masses exactly at a threshold.
+
+Apply (5) on the circuits in (10), losing at most an exponentially small set before multiplying by \(e^{-\varepsilon n}\). Since \(\varepsilon>0\) is arbitrary, no positive failure exponent is possible. The same proof applies to a gate-dependent choice of count. This proves necessity of the noise condition and the circuit characterization.
+
+For completeness the count condition remains necessary even if \(j\) is a positive integer chosen from the gates and external randomness with only \(\mathbb E j\le k\), before drawing samples. In the region of (9), the proof of its lower bound gives constants \(p,B'>0\) and a set of circuits of probability at least \(p\) on which
+\[
+          \Pr_q(\widehat C_l<(1-\delta)m\mid U)
+                            \ge e^{-B'(1+lm)}\quad(l\ge1) .        \tag{11}
+\]
+Indeed \partnote{D} Section 4 and \transition{C} Section 4 choose the circuit set by moment and truncation tests independent of \(l\). Companion Section~2.4 does the same when \(a\) is small and \(w\) is small. On those sets the auxiliary conditional law has relative entropy \(O(m)\) per draw and a fixed positive chance of strict failure for every count. The threshold in \partnote{D} can be decreased by a fixed factor as in its Section 5 since \((1-\delta)m/(D(a)w)\) stays bounded away from zero. In the remaining case, \(a\) small and \(w\) bounded below, companion Section~2.5 gives a fixed positive averaged probability of a strictly negative score. Hence on a set of fixed positive probability its conditional probability exceeds some fixed \(p'>0\). Use the event of all \(l\) scores negative and \(m\) bounded below. This proves (11) in all cases. By Markov at least \(p/2\) of joint circuit and external randomness lies in that set with \(j\le 2k/p\), giving the necessary lower bound. Taking \(j=k\) proves sufficiency under the same budget.
+
+The expected-budget statement concerns existence under a budget. It makes no assertion that every allocation with that expected count succeeds.
+
+
+
+\section{Terminal mixing and a subexponential obstruction}\label{sec:B}
+
+Work under localization Appendix~B. Let \(P_k\) denote the joint probability of \(\widehat C_k\ge(1-\delta)m\) and \(C_U=C\) the conditional mean. The conclusions as \(\gamma\to0\) and \(n\gamma\to\infty\) are
+\[
+ -\gamma\log\inf_{k\ge1}(1-P_k)\longrightarrow 0,\qquad
+ P_k=\mathbb E_U\overline\Phi((1-\delta)m\sqrt{k/C_U})+o(1)
+       \quad\text{if }\liminf\gamma\log k>0 .
+\]
+The argument below proves the first assertion. \partnote{C} proves the second using the first three sections below.
+
+\subsection{A family of squared norms}
+
+On an even ring of \(N\) sites, let \(X=\sum_{P\ne I} v_P P\), \(v_P\) real. For the cyclic distances \(g\) between successive sites in the support of \(P\), including \(g=N\) at a singleton, put
+\[
+ V_b(P)=\sum_g \min(g,b),\qquad B_b(v)=\sum_P 2^{-V_b(P)}v_P^2,\qquad b\ge1 .
+\]
+On the line cap both ends by charging \(b\) for the exterior gap and counting ordinary successive distances inside. For \(h\) fresh layers let \(v_h\) denote the unnormalized evolution. Let \(F_h(y)\) be the final diagonal of the evolved operator and \(X_h(v)=\mathbb E_{U,y}F_h(y)^2\) with \(y\) uniform. For every \(\eta>0\), sufficiently large fixed \(b\), every sufficiently large fixed \(h\) depending on \(b,\eta\), as \(N\to\infty,\gamma\to0\), we have
+\[
+ \begin{split}
+ \mathbb E B_b(v_h)&\le e^{\eta N} B_{(b+1)/2+\kappa(h-1)}(v),\\
+ X_h(v)&\ge e^{-\eta N} B_{2h+4}(v),\\
+ \mathbb E_{U,y}F_h(y)^4&\le e^{\eta N} B_b(v)^2 ,
+ \end{split}                                                     \tag{S1}
+\]
+where \(\kappa=\log_2(25/16)\). All three estimates hold for an operator initially confined to a short interval on a larger ring by cutting outside the cone, with \(N\) the length of that short ring, including spare margins of at least \(3h+2b+10\) at both ends. Take \(N\) large enough to fit the largest fixed block length in Section 2. This is automatic in the indicated limit.
+
+For the first estimate write \(G_A(v)=2^{-|A|}\sum_{\mathrm{supp}P\subset A}v_P^2\) for containment allowing equality. The minimum of \(|A|+(b-1)q(A)\) over covers of a support is \(V_b(P)\), where \(q(A)\) is the number of occupied runs, zero at full and empty. Indeed each gap can be filled or left empty independently. Thus \(B_b\le\sum_A 2^{-(b-1)q(A)}G_A\). Discard damping by positivity of the squared Haar transfer. As \(G_A=\operatorname{Tr}[(X/2^N)^{\otimes 2} S_A]\), average each term backwards using the positive partial swaps of \transition{A}. The number of runs cannot increase, since a crossing edge copies one of its two letters onto both sites. After the first matching, every wall crosses the next matching. The normalized path law incurs a factor \((16/25)^{q(A_i)}\) per subsequent step. For the final mask \(A_h\), these costs and half of the initial run penalty pay at least \(((b-1)/2+\kappa(h-1))q(A_h)\) in base-two logarithms. The other half pays for the sum of masks, since
+\[
+ \sum_A 2^{-(b-1)q(A)/2}\le 2(1+2^{-(b-1)/4})^N .
+\]
+This proves the first inequality.
+
+For the second inequality first omit noise. The output second moment for any Pauli has the backwards swap expansion of \transition{A} Section 1 from a pure product. Its all-swap term is \(2^{-N}x_h([N])\). The weights \(2^{|A|-N}x_h(A)\) form a probability law by purity. After the first matching this law gives independent pairs with swap probability \(4/5\), and each subsequent crossing updates both sites to swap with probability \(4/5\), to identity otherwise. Equal letters stay equal. Each indicator of swap is increasing in all independent Bernoulli choices. Hence the probability of all swaps is at least the product of one-site probabilities by positive association. Each one-site identity probability at time \(h\) has a common value \(p_h\) by induction on the matching symmetries. It tends to zero uniformly in \(N\to\infty\) followed by \(h\to\infty\). Indeed the mass of masks with \(\ge\varepsilon N\) identity sites is at most \(2^{-\varepsilon N}\sum_A x_h(A)\), and \transition{A} (5), including the empty word of weight at most one, applies. For fixed \(h\) the one-site law agrees exactly on all rings of size \(>2h+2\) by finite propagation.
+
+For an individual input string shorten every gap larger than \(2h+3\) to \(2h+3\) or \(2h+4\) preserving parity. Its squared transfer has the same diagonal terminal probability since no cone reaches the changed seams. The shortened ring has size at most \(V_{2h+4}(P)\), and size \(>2h+2\) for large \(N\). Apply the all-swap bound on that ring. Restore damping at cost at most \((1-\gamma)^{2hN}\) as a lower factor, and sum by Haar signs. This proves the second inequality.
+
+\subsection{A fourth moment without a fixed entropy cost per site}
+
+Use four-copy operators with the ordinary Hilbert--Schmidt norm. Let \(D=2^N\). Group layers in pairs starting at the input end. Write \(T_i\) for a four-copy averaged physical step of two layers. Each has norm at most one. All block partitions below are into disjoint even lengths between \(B\) and \(2B\), aligned with the first matching of each step.
+
+On a block, project onto global Haar invariants, the span of the 24 permutations of the four copies. Call the orthogonal complement a defect. Write \(L_B\) for the orthogonal projection onto tensors with at most \(\lfloor \tau N/B\rfloor\) defective blocks, and \(H_B=1-L_B\), with small \(\tau>0\). For a uniform \(a>0\) and each fixed sufficiently large \(B\), as \(\gamma\to0\) and \(N\to\infty\),
+\[
+                  \|T_i H_B\|\le \exp(-a\tau N/B).              \tag{S2}
+\]
+In fact the final noise and all second-matching twirls crossing block boundaries may be omitted in this norm upper bound. The remaining map is a tensor product over blocks. At zero noise each block map preserves the two summands and contracts the defect by a uniform factor \(r_4<1\), by the open-chain proof of companion Section~1.2. At positive noise each block map differs in norm by at most \(8B\gamma\) by telescoping the one-site channels. Expand over the blocks using this difference. If the difference is used on \(m\) blocks, the defect contraction on the remaining blocks still pays \(r_4^{\tau N/B-m}\), since their defect patterns are orthogonal on input and output and the untouched zero-noise maps preserve them. Thus the whole bound is \(r_4^{\tau N/B}(1+8B\gamma/r_4)^{N/B}\). Take a fixed \(r_4\in(0,1)\) and then sufficiently small noise. The same proof applies to two adjoint steps in reverse order, with blocks aligned with their first matching. The initial rather than the final single-site damping in that orientation can instead be included as another block error before the block twirls. More directly, in an adjoint pair the full map after omitting the second crossing twirls is a tensor product with at most \(16B\gamma\) error per block.
+
+For any density matrix \(M\) on four copies,
+\[
+                       \|L_B M\|_2\le D^{-2}e^{C(\tau+1/B)N}.   \tag{S3}
+\]
+Use normalized permutations on good blocks, and an orthonormal basis of the defect space on the others. A normalized block permutation has operator norm \(2^{-2|I|}\) on a block \(I\), whereas the defect basis vectors have operator norm at most one. At most \(2\tau N\) sites are defective. There are at most \(48^{N/B}2^{16\tau N}\) terms, and the inverse Gram norm is at most \(2^{N/B}\) because the normalized permutation Gram matrix on each sufficiently large block has least eigenvalue at least \(1/2\). Different defect sets are orthogonal. This proves (S3).
+
+Fix \(\eta>0\) and choose \(\tau\) sufficiently small, then fixed even \(B\) sufficiently large. Iterate adjoint matching pairs from the final product state \((|y\rangle\langle y|)^{\otimes4}\). Its evolved physical moment \(M\) is always a density matrix. By (S2) and (S3), its norm after a sufficiently large fixed number of final pairs is at most \(D^{-2}e^{\eta N/10}\), by the recursion \(\|M'\|_2\le D^{-2}e^{C(\tau+1/B)N}+e^{-a\tau N/B}\|M\|_2\). This bound persists for any additional pairs, and single steps are contractions.
+
+For \(j\ge0\), let \(B_j\) be the least even integer at least \(K(b+j+1)\), with \(K\) large depending on \(\eta\). For every realization of the first \(2j\) layers, let \(X'\) be the evolved operator. We claim
+\[
+       \|L_{B_j}(X')^{\otimes4}\|_2
+                   \le D^2 e^{C(\tau+1/K)N} B_b(v)^2.            \tag{S4}
+\]
+Consider one of the basis elements used in (S3). For copy \(\ell\), define \(A_\ell\) to be all defective blocks and all good blocks on which its label is moved by the permutation. On the other blocks this copy is contracted against identity. Thus restrict \(X'\) in copy \(\ell\) to strings supported inside \(A_\ell\). The Euclidean length of the restricted coefficient vector is at most
+\[
+     2^{(|A_\ell|+(4j+b+2)N/B_j)/2}\sqrt{B_b(v)} .
+\]
+Indeed only strings initially inside the \(2j\)-neighborhood can enter, by backwards propagation. Every such support has \(V_b\le |A_\ell|+(4j+b+2)N/B_j\) by using that neighborhood as a cover. The coefficient norm is contractive.
+
+For clarity, normalize \(X'\) by \(D\) on every copy and omit the good permutation normalizations for a moment. The fixed labels trace out exactly the complement of \(A_\ell\), giving on \(A_\ell\) the restricted Pauli expansion divided by \(2^{|A_\ell|}\). Its Hilbert--Schmidt norm is the coefficient length times \(2^{-|A_\ell|/2}\), cancelling the displayed size factor. All remaining row and column indices are identified in pairs across distinct matrices, or paired with a defect basis tensor of Hilbert--Schmidt norm one. The resulting complete contraction is at most the product of Hilbert--Schmidt norms. To verify this, contract any two connected tensors along all common indices and apply matrix Cauchy--Schwarz, iterating over connected components. There are no self-contractions after the fixed labels are removed. Restoring the four factors \(D\) and the good permutation normalizations costs at most \(D^2 2^{4\tau N}\). The same dimension and Gram estimates as in (S3) prove (S4). Convexity also gives (S4) on the averaged physical four-copy vector.
+
+Take a fixed \(J\) so large that
+\[
+                 a\tau\sum_{j=0}^{J-1}B_j^{-1}>5\log 2 .
+\]
+Allow enough additional layers for the preceding final-state norm estimate. Expand the first \(J\) pairs by inserting \(L_{B_j}+H_{B_j}\) before each pair. Group terms by the \textbf{last} occurrence of \(L\), leaving all earlier steps unrestricted. For a last low projection at step \(j\), apply (S4) to its input, contract all later operators in norm, and use \(D^{-2}e^{\eta N/10}\) at the final end. The remaining all-high term has norm at most \(e^{-5N\log2}\|X\|_2^4\) on the input side by (S2). Since \(V_b\le N\), \(\|X\|_2^4=D^2\|v\|^4\le D^4 B_b(v)^2\). All constants and block lengths are chosen before \(N\) and \(\gamma\), so (S2) applies simultaneously. Choosing \(\tau,1/K\) small and absorbing the fixed number of summands proves the third estimate of (S1), also for fixed \(y\).
+
+\subsection{Choosing a cut}
+
+Take a fixed sufficiently large constant \(K_0\), and \(W=\lceil K_0/\gamma\rceil\). Choose any finite list \(h_0<\cdots<h_J\) of fixed counts before \(n,\gamma\), to be specified. At time \(L-h_J\) retain all Pauli coordinates whose support fits in a \(W\)-site arc. Take the union over all such arcs and count each coordinate once. Evolve this one truncated vector through the suffix. Use ordinary unnormalized coefficients throughout. The omitted contribution to the terminal diagonal has expected relative squared error \textbf{after capping at one} at most \(e^{-a W}\) for some \(a>0\). Indeed localization Appendix~B Sections 3--4 work unchanged with the extra restriction at time \(L-h_J\) in each last-visit term. A support outside a \(W\)-arc there cannot visit a compact support from that time onwards, by backwards propagation and \(R+2h_J<W\) for small noise. The last earlier compact visit must lie more than \((W-R)/2\) layers before that cut. Sum (V4) and the no-visit estimate exactly as in localization Appendix~B. The fractional power bound suffices for the capped statement. The common factor between ordinary and normalized coefficients cancels.
+
+Write \(v(h)\) for the truncated process just before its final \(h\) layers. Each support has arc length at most \(W+2h_J\le2W\). Thus (S1) holds globally for this process with \(e^{\pm\eta N}\) replaced by \(e^{\pm\epsilon W}\), for any chosen \(\epsilon>0\) by taking \(\eta\) small. To see this, assign each string to a consecutive box of length between \(2W\) and \(4W\) meeting its support, using a fixed partition. Each box's cone lies inside an arc of at most \(10W\) sites. Apply the local estimates on a ring of at most \(12W\) sites with ample margins, independently of the size of the original ring. The weighted squared norms add at the input. The averaged second moments and expected future weighted squared norms add exactly by independent Haar signs on the first matching. For the fourth moment use finitely many colors so that cones in each color are disjoint. For fixed output, the box scores in a color are independent and centered by the first matching. The fourth moment of their sum is at most three times the square of the sum of square roots of fourth moments. Sum colors by the \(L^4\) triangle inequality. The same bound holds for the normalized sum over \(k\) uniform outputs on common gates, by conditioning on the gates and using centering over each uniform output, then Cauchy--Schwarz for its conditional second moment squared.
+
+Take \(h_0\) sufficiently large for (S1), also \(h_0>100b\), and \(h_i=2^i h_0\). Let \(B_i=B_b(v(h_i))\). By the first bound and Markov, outside probability \(Je^{-\epsilon W}\), simultaneously for \(i\ge1\),
+\[
+ B_{i-1}\le e^{2\epsilon W} B_{b_i}(v(h_i))\le e^{2\epsilon W} B_i,\qquad
+ b_i=(b+1)/2+\kappa(h_i/2-1).
+\]
+Deterministically \(B_0\ge2^{-2W-O(b)}(1-\gamma)^{4Wh_J} B_J\) by minimal damping on the indicated spans and norm preservation before damping. Thus some \(i\ge1\) satisfies \(B_{b_i}(v(h_i))\ge e^{-4\epsilon W}B_i\) for fixed \(J>2/\epsilon\) and small \(\gamma\). The truncated vector is nonzero almost surely by the compact singleton estimate. Since \(u\mapsto\log B_u(v)\) is convex by concavity of \(V_u\) and Hölder, and \((2h_i+4-b)/(b_i-b)<10\), at that cut
+\[
+                       B_{2h_i+4}(v(h_i))\ge e^{-40\epsilon W}B_i.
+\]
+In particular some deterministic \(i\) has this last property with probability at least \(1/(2J)\). It is measurable before the last \(h_i\) layers, which are still fresh. No selection on the outcome of these layers is required.
+
+\subsection{Sign and stability}
+
+At that cut, let \(S\) be the truncated score averaged over \(k\) uniform strings and multiplied by \(\sqrt k\), and \(D'\) the truncated final diagonal squared norm in uniform measure. Conditional on the prefix, \(S\) is centered. Write \(Q=\mathbb E S^2=\mathbb E D'>0\) conditionally. On the event from Section 3, (S1) gives \(\mathbb E S^4\le e^{84\epsilon W}Q^2\). Hölder and centering give \(\mathbb E S_-\ge\frac12 e^{-42\epsilon W}\sqrt Q\). Cauchy--Schwarz now gives
+\[
+             \Pr\{S<-\tfrac14 e^{-42\epsilon W}\sqrt Q\}
+                         \ge \tfrac1{16}e^{-84\epsilon W}.
+\]
+By Markov we may additionally require \(D'\le e^{90\epsilon W}Q\) at negligible cost. Hence \(S<-\tfrac14 e^{-87\epsilon W}\sqrt{D'}\) on an event of unconditional probability at least \(e^{-86\epsilon W}\) for sufficiently small noise.
+
+By Section 3 and Markov the error diagonal has squared norm at most \(e^{-aW/2}\) times the full one outside probability \(e^{-aW/2}\). Then \(D'\) is comparable to the full norm by triangle inequality. Conditional centering for the uniform draws gives the same error variance for their normalized sum. Chebyshev therefore retains strict negativity for the full score with probability at least \(e^{-87\epsilon W}\), on taking \(\epsilon\) sufficiently small relative to \(a\). For \(km\le1\) the replacement by actual draws costs \(e^{-\Omega(n)}\) by localization Appendix~D. For \(km\ge1\) actual success is exponentially small there as in localization Appendix~B. This proves the first assertion by arbitrary fixed \(\epsilon\), since \(W\gamma\to K_0\). The constants in all suffix estimates and all the cuts may depend on \(\epsilon\).
+
+
+
+\section{Conditional variance and a normal limit for the draws}\label{sec:C}
+
+Use the ensemble of the localization paper, localization Appendix~B and \partnote{B}. The depth coefficient $c$ is any fixed positive number. Suppose
+\[
+              \gamma\to0,\qquad n\gamma\to\infty .
+\]
+This note uses (S1) and the compact truncation and cut argument in \partnote{B} Section 3. Here and below \(D=C_U\) denotes the actual squared diagonal score in uniform probability measure. The score is \(F(y)=2^n q(y)-1\).
+
+\textbf{Theorem.} Let $k$ be a deterministic positive integer count with
+\(\liminf\gamma\log k>0\). Given the gates, let \(Y_i\) be independent uniform strings. If \(\Phi\) denotes the standard normal distribution function, then
+\[
+ \mathbb E_U\sup_x
+ \left|\Pr\left\{\left.\frac{\sum_{i=1}^k F(Y_i)}{\sqrt{kD}}
+                                      \le x\,\right|\, U\right\}
+                                 -\Phi(x)\right|\longrightarrow0.   \tag{1}
+\]
+For the original samples drawn conditionally from $q$, \(m=\mathbb E D\) and fixed \(0<\delta<1\),
+\[
+ P_k=\mathbb E_U\overline\Phi\left((1-\delta)m\sqrt{k/D}\right)+o(1).
+                                                                    \tag{2}
+\]
+In particular \(\limsup P_k\le 1/2\). This leaves open the smaller counts with \(\gamma\log k\to0\).
+
+The issue is a lower tail of the observed conditional variance. A fourth moment estimate on a long random segment permits an exponentially small success probability in a Paley--Zygmund estimate, with an arbitrarily small fixed rate. To use log concentration, we need only \textbf{a shorter final segment of $R$ layers}. All earlier layers have a deterministic propagation bound for the weighted second norm. The rate loss for the short segment goes to zero faster than \(1/R\).
+
+\subsection{Two elementary estimates}
+
+Use the cyclic weights \(V_b\) and \(B_b\) in \partnote{B}. A single matching sends a string $P$ only to strings $Q$ with
+\[
+                         V_b(Q)\le V_{b+2}(P) .                    \tag{3}
+\]
+Indeed enlarge an optimal cover of the support by one site at each end of each run. The number of runs cannot increase, and the added length is at most twice the original run count. A full cover needs no enlargement. Equivalently use the minimum formula \(\min_A[|A|+(b-1)q(A)]\) there.
+
+A clean gate layer acts orthogonally on all Pauli coefficients. For each threshold $x$ it maps the coordinate subspace \(V_{b+2}\le x\) into \(V_b\le x\). Thus the norm of the updated projection onto \(V_b\le x\) is at least the original norm on \(V_{b+2}\le x\). This follows by projecting first onto the image of the smaller subspace. Integrating the squared inequalities against \((\log 2)2^{-x}\,dx\) gives \(B_b(v_{\rm out})\ge B_{b+2}(v_{\rm in})\). If every output support lies in some arc of \(2W\) sites, the local depolarization which follows costs at most a factor \((1-\gamma)^{4W}\) as a lower bound on the squared weight. Consequently for fixed \(l\) layers in this setting
+\[
+                     B_b(v_{\rm out})\ge
+                          e^{-o(W)}B_{b+2l}(v_{\rm in}).           \tag{4}
+\]
+There is no probability qualification here. Arc location may depend on the string.
+
+For the next estimate let \(v\) be any traceless vector whose strings are each contained in some arc of \(2W\) sites, where \(W\to\infty\), \(W=o(n)\). For fixed sufficiently large $R$ let \(D_R\) be the random squared diagonal norm after $R$ fresh final layers. There are constants \(C,b_0>0\) independent of $R$ such that
+\[
+          \mathbb E_R D_R\ \ge\
+           e^{-q_R W} B_{2R+4}(v),\qquad q_R=C e^{-b_0\sqrt R},   \tag{5}
+\]
+for all sufficiently large $n$ and small \(\gamma\) depending on $R$. To see the quantitative rate in the second bound of (S1), put the probability law \(2^{|A|-N}x_R(A)\) on clean swap masks on a ring of $N$ sites, as in its proof. Then
+\[
+           \mathbb E 2^{N-|A|}=\sum_A x_R(A)
+                        \le 1+C\exp(C N e^{-b_0\sqrt R})
+\]
+by \transition{A} (5). By symmetry and Jensen the one-site vacancy probability is at most \(C e^{-b_0\sqrt R}+O(1/N)\). That probability is independent of $N$ for \(N>2R+2\) by the matching cone, so one can send $N$ to infinity at fixed $R$ to remove the last term. Positive association now gives all swaps with probability at least \(\exp(-C N e^{-b_0\sqrt R})\). For each input string shorten the long gaps preserving parity as in \partnote{B} Section 1. The resulting ring size $N$ is at most \(V_{2R+4}(P)\le2W+2R+4\), and the no-wrap condition \(N>2R+2\) still holds. The all-swap term gives \(2^{-N}\exp(-C N e^{-b_0\sqrt R})\). Restoring damping costs at most the reciprocal of \((1-\gamma)^{2RN}\), with log cost \(o(W)\) for fixed $R$. The middle expansion is a sum over strings without cross terms after the first matching average. This proves (5).
+
+\subsection{A log concentration estimate with a fixed number of fresh gates}
+
+Let $Z$ be a nonnegative, nonzero polynomial of independent two-qubit Haar gates, with bounded polynomial degree in the entries and their conjugates of \textbf{each} gate (a fixed constant). Write $m$ here just for the number of gates. There is a constant \(c_0>0\) depending only on this degree such that
+\[
+       \Pr\{|\log Z-\mathbb E\log Z|>t\}
+          \le 2\exp[-c_0\min(t^2/m,t)] .                          \tag{6}
+\]
+If \(m=0\) the assertion is interpreted for a constant.
+
+Here are details to ensure uniformity in the other coefficients, including the other gates. The restriction of such a polynomial to one copy of \(U(4)\), if nonzero there, satisfies
+\[
+ \Pr\{|f|\le u\|f\|_\infty\}\le C u^\alpha,\qquad 0<u<1            \tag{7}
+\]
+for fixed positive $C$ and \(\alpha\). Cover the compact group by finitely many left translates of the Cayley coordinate chart \(H\mapsto(I+iH)(I-iH)^{-1}\), $H$ Hermitian in a fixed compact cube about zero. Haar density is bounded on each such cube. Clearing denominators gives an ordinary real-coordinate polynomial of fixed degree, with denominators uniformly bounded and bounded away from zero. On every cube the supremum after clearing denominators controls the group supremum by finite-dimensional norm equivalence, since a function vanishing on the cube vanishes on the connected group by analyticity. For completeness, the sublevel bound for polynomials on cubes follows by induction on dimension. In one dimension, if an order-d polynomial is at most $u$ on a set of relative measure $s$, one can choose \(d+1\) points there separated by at least \(s/[4(d+1)]\) in unit-length coordinates. Lagrange interpolation bounds its supremum by \(C_d u s^{-d}\). In several dimensions normalize the supremum to one and choose a first-coordinate power coefficient with supremum on the remaining cube at least \(1/(d+1)\) in unit coordinates. Outside a set of size \(O(u^{\alpha'/2})\) by induction, its modulus is at least \(u^{1/2}\). Norm equivalence in one variable gives a first-coordinate supremum at least \(c_d u^{1/2}\) there, so the one-variable sublevel area is \(O_d(u^{1/(2d)})\). Constants handle the remaining $u$ and degree zero. This also shows integrability of the log for nonzero polynomials on each finite product, and exceptional identically zero slices have measure zero.
+
+In the Doob martingale obtained by revealing the gates in order, a difference is the average over unseen gates of the current log as a function of one gate minus its one-gate expectation. At fixed other gates, (7) bounds an exponential moment of the absolute value of that centered difference by a universal constant, by subtracting the log supremum. Jensen over the unseen variables gives the same bound conditionally for the actual martingale difference. Taylor expansion of the centered exponential thus gives a conditional generating function at most \(e^{C\lambda^2}\) for \(|\lambda|\le c\). Iteration and optimization prove (6).
+
+\subsection{A long fresh segment followed by the short test}
+
+Fix \(K_0\) sufficiently large for the truncation in \partnote{B} and \(W=\lceil K_0/\gamma\rceil\). In particular \(W=o(n)\). Fix \(0<\varepsilon<1\) for a desired final exponent. We first choose $R$ sufficiently large that
+\[
+                     20q_R<c_1\varepsilon^2/R,\qquad
+                           10q_R<\varepsilon,                    \tag{8}
+\]
+where \(c_1>0\) is an absolute constant sufficiently small for the use of (6) below. Take \(\eta>0\) sufficiently small compared with \(q_R\), for example \(1000\eta<q_R\).
+
+Use the finite list of \partnote{B} Section 3 with its small error parameter set to \(\eta\), increasing \(h_0>R\) as necessary. All its constants are fixed before taking $n$ large and \(\gamma\) small. At \(L-h_J\) keep all coordinates whose support fits in some arc of $W$ sites, using the union of all such coordinate sets. Evolve this single truncated vector through the entire suffix and write \(v(h)\) for the vector with $h$ layers to go. Every nonzero support stays within some \(2W\)-site arc. Let
+\[
+               F'(y)=\text{its final diagonal score},\qquad
+               D'=\mathbb E_y F'(y)^2
+\]
+in uniform measure, without normalizing the coefficients. By the high-probability telescoping argument there, outside probability tending to zero there is \textbf{at least one} index \(1\le i\le J\) satisfying
+\[
+        B_{2h_i+4}(v(h_i))\ge e^{-40\eta W}G_i,
+              \qquad G_i=B_b(v(h_i))>0 .                         \tag{9}
+\]
+Indeed failure of each of the $J$ Markov comparisons has probability at most \(e^{-\eta W}\). We will use estimates valid simultaneously on every qualifying cut, so that no conditioning on a future-dependent choice of index is made.
+
+Fix $i$ and condition on the prefix up to \(v(h_i)\). Suppose (9) holds there. For every ensuing realization up to the start of the last $R$ layers, (4)--(5) imply
+\[
+              M:=\mathbb E_R D'
+                    \ge e^{-2q_R W}G_i .                         \tag{10}
+\]
+The fourth moment estimate of \partnote{B} (S1) and its box extension give
+\[
+             \mathbb E[\mathbb E_y F'(y)^4\mid v(h_i)]
+                             \le e^{\eta W}G_i^2,                \tag{11}
+\]
+using sufficiently small input tolerance in (S1). We also need the following local version, since the number of ring sites can be much larger than $W$.
+
+Partition the ring into contiguous boxes of lengths between \(2W\) and \(4W\). Assign every nonidentity diagonal Pauli at the output to one box containing an occupied site, by any fixed rule. Write \(D_j\) for the sum of its assigned squared final coefficients, so \(\sum_jD_j=D'\). Only strings of arc length at most \(2W\) need be considered. A contributing string assigned to box $j$ lies within distance \(2W\) of it. All input coordinates at \(v(h_i)\) that can affect it lie within distance \(2W+h_J\) of that box. Let \(u_j\) denote the restriction of \(v(h_i)\) to this enlarged arc, with \(G_{ij}=B_b(u_j)\). Every coordinate is counted at most a constant number of times, so
+\[
+                          \sum_j G_{ij}\le C G_i.
+\]
+The \(D_j\) are unchanged on replacing the input vector by \(u_j\), and bounded by the full final diagonal squared norm of this local vector. Apply (S1) on an even ring of size at most \(12W\) containing the cone and matching margins. The cyclic weights agree by the long exterior gap. Jensen over $y$ and the fourth moment yield
+\[
+       \mathbb E[D_j^2\mid v(h_i)]\le e^{\eta W}G_{ij}^2 .
+\]
+Thus, except with conditional probability tending to zero over the steps between \(h_i\) and $R$ remaining layers,
+\[
+       \sum_j(\mathbb E_R D_j^2)^{1/2}\le e^{\eta W}G_i .          \tag{12}
+\]
+Indeed its expected left side is at most \(C e^{\eta W/2}G_i\). This proof incurs no factor growing with the number of boxes.
+
+Now fix the prefix through the start of the final $R$ layers, with (10) and (12). Write \(M_j=\mathbb E_R D_j\), and keep boxes with \(M_j>0\) and
+\[
+                   M_j\ge e^{-4q_R W}(\mathbb E_R D_j^2)^{1/2}.
+\]
+Their total \(M_j\) is at least \((1-o(1))M\). On each kept box
+\[
+                    \Pr_R(D_j\ge M_j/2)\ge e^{-8q_R W}/4 .        \tag{13}
+\]
+The polynomial \(D_j\) has bounded degree per gate and depends on at most \(C W R\) final gates. Indeed backward propagation of a specified Pauli through conjugations uses only its R-layer cone, and squaring the coefficients costs at most four in polynomial degree per gate. By (6) the log deviates from its mean by more than \(\varepsilon W/4\) with probability at most \(2e^{-c_1\varepsilon^2 W/R}\). In light of (8) and (13), its log mean \(\mathbb E_R\log D_j\) is at least \(\log(M_j/2)-\varepsilon W/4\). Applying (6) again gives
+\[
+        \Pr_R(D_j<\tfrac12 M_j e^{-\varepsilon W/2})
+                         \le 2e^{-c_1\varepsilon^2 W/R}.
+\]
+By weighting with \(M_j/M\) and using Markov, the failed boxes carry at most one quarter of $M$ with probability tending to one. Independence between these tests is unnecessary. It follows from (10) that \(D'\ge e^{-\varepsilon W}G_i\) with conditional probability tending to one.
+
+The bounds are uniform over prefixes satisfying (9). By (11) and Markov, \(\mathbb E_y F'(y)^4\le e^{2\eta W}G_i^2\) also holds except with conditional probability tending to zero. Taking a union bound over the fixed finite list, then using existence in (9), proves
+\[
+             \Pr_U\{\mathbb E_y F'(y)^4
+                                 \le e^{3\varepsilon W}(D')^2,\quad
+                                D'>0\}\longrightarrow1 .          \tag{14}
+\]
+The truncated vector can depend on \(\varepsilon\) through the chosen finite list.
+
+\subsection{Transfer to the score and the actual draws}
+
+Choose \(\varepsilon>0\) small enough that \(4\varepsilon<\liminf(\log k)/W\). The truncated diagonal has uniform mean zero by preservation of tracelessness. On (14), Cauchy--Schwarz gives third absolute moment at most \(e^{3\varepsilon W/2}(D')^{3/2}\). The conditional Berry--Esseen bound gives error \(O(e^{3\varepsilon W/2}/\sqrt k)=o(1)\). Taking the expectation over the circuits preserves convergence to zero.
+
+By the compact truncation estimate in \partnote{B} Section 3, with probability tending to one,
+\(\mathbb E_y|F(y)-F'(y)|^2\le e^{-aW}D\) for some \(a>0\). Thus \(D'/D=1+o(1)\) there. The normalized uniform sum of the errors has this same variance bound after division by \(\sqrt{kD}\), since the errors have mean zero. Conditional Chebyshev and continuity of the normal law transfer the uniform distribution-function bound, proving (1).
+
+For \(km\le1\) the total variation cost of replacing actual draws by uniform draws, averaged over gates, is at most \(\mathbb E\sqrt{C_U/m}=e^{-\Omega(n)}\) by localization Appendix~D. For \(km\ge1\), both actual success and the averaged upper normal tail are exponentially small by localization Appendix~B and the same separation estimate. This proves (2). Neither a fourth moment of the untruncated score relative to its actual variance nor any small-noise fixed-count limit is assumed.
+
+\clearpage\section{Exponential lower deviations through the transition}\label{sec:D}
+
+Use the periodic circuit in \textsc{Strips}, with sufficiently large fixed depth coefficient \(c\). Write \(L=\lceil cn\rceil\), \(d=2^n\), \(a=n\gamma\), \(\alpha_c=(2/3)\log(25/16)\),
+\[
+ w=\left((1+3(1-\gamma)^2)/4\right)^{nL},\qquad
+ D(a)=\exp(11a/6+8ca^2/15).
+\]
+As in \transition{G}, \(C=\mathbb E_u Z^2\) for \(Z=dq_i-1\), where \(u\) is uniform on the output strings of a fixed circuit. Put \(m=\mathbb E_U C\). Let \(\widehat C_k\) be the average of \(Z\) on \(k\) conditionally independent draws from \(q\). The count is chosen before the gates.
+
+\textbf{Theorem.} There is a constant \(\Delta>0\) such that, uniformly for \(0\le a\le\alpha_c+\Delta\), every fixed \(0<\delta<1\), all sufficiently large even \(n\) and every integer \(k\ge1\),
+\[
+ \begin{aligned}
+ \Pr(C\le (1-\delta)D(a)w)&\le e^{-b n},\\
+ e^{-B(1+kw)}\le
+ \Pr(\widehat C_k<(1-\delta)D(a)w)
+       &\le e^{-b k w}+e^{-b n}.
+ \end{aligned}                                                     \tag{L1}
+\]
+Here \(b,B>0\) can depend on \(c,\delta\). The upper bound on sampling failure still holds with a non-strict inequality. No improvement of the upper deviation of \(C\) is asserted.
+
+In particular both upper bounds apply with \(m\) in place of \(D(a)w\) and adjusted constants throughout the range \(0\le a\le\alpha_c+\kappa_1 n^{-2/3}\) of \transition{D}. The lower bound on failure there becomes \(e^{-B'(1+km)}\). More generally the original sampling threshold \((1-\delta)m\) has the upper failure bound in (L1) wherever \((1-\delta)m\le(1-\epsilon)D(a)w\) for a fixed \(\epsilon>0\), with constants for \(\epsilon\). Thus exponential confidence is available up to a fixed positive rate in \(n\) with \(k=O(n/w)\) in this region.
+
+\subsection{Retaining complete patterns}
+
+Use \(Q=Q_{\mathcal A_0}\) in \transition{C} with the extension in \transition{D} and \transition{G}. In each of finitely many overlapping parameter ranges we may use its own fixed cut constant \(\epsilon_0>0\). The assertions needed here are
+\[
+ \begin{split}
+ &\mathbb E_U |C/w-Q|^{1/2}\le K e^{-b_0 n},\qquad
+                       \mathbb E_U Q=D(a)+o(1),\\
+ &\sum_E r_n^H\sum_{S\in\mathcal A_0(E)}
+     e^{b_0(H+T_S)}\,\mathbb E_{U,x}|a_S(x)|^2\le K.              \end{split}\tag{L2}
+\]
+For the initial parameter range these follow from \transition{C} (1), (4), (5) and Jensen. For a compact interval from a small positive constant through \(\alpha_c+\Delta\) they follow from \transition{G} (7)--(8) and the extension of \transition{C} (4). Shrink \(\Delta>0\) if necessary. All constants in (L2) can be uniform. The notation for the second line uses the first-path absorption convention of \transition{C} (2).
+
+Here \(E\) records all \(H\) differing site-time labels with axes. The gap lengths are the lengths of its strips, including the first and last strips and allowing a last strip of length zero. For each pattern \(S\) records the idle strips, and \(T_S\) is the total length of the remaining strips. The sum defining \(Q\) includes the nonempty \(S\) with \(T_S\le\epsilon_0 n\). It squares the modulus of the sum of their amplitudes for each pattern before averaging over the conditional first history and uniform output. In particular the contribution of any set of \textbf{complete} patterns is bounded above by \(Q\) pointwise. For any deterministically chosen subfamilies of terms, their squared norm averaged over the gates is the sum of individual expected squares with weights \(r_n^H\), by \transition{C} (2). These two facts are used at separate steps.
+
+Fix an integer \(H_0\ge1\), then \(0<\eta<\min(\epsilon_0,c/4)\). Retain a pattern if \(H\le H_0\) and each gap is either at most \(H_0\) or at least \(\eta n\). Write \(Q_{\rm ret}\) for its contribution summed over all retained patterns. In each retained pattern force every gap at least \(\eta n\) to be idle. Write \(Q_{\rm short}\) for the squared norm with this additional restriction. There is at least one forced gap on each retained pattern for all large \(n\). The other gaps together have length at most \(H_0(H_0+1)\). Thus the extra restriction amounts to a fixed duration cutoff, and it leaves the projections on all short gaps free.
+
+Let \(Q_{\rm long}\) be the squared norm of the omitted amplitude sum on the retained patterns. By (L2) and orthogonality its mean is at most \(K e^{-b_0\eta n}\). At fixed gates the triangle inequality gives
+\[
+              \sqrt Q\ge\sqrt{Q_{\rm ret}}
+                            \ge\sqrt{Q_{\rm short}}-\sqrt{Q_{\rm long}}.
+                                                                    \tag{L3}
+\]
+
+We claim that
+\[
+    0\le\mathbb E_U(Q-Q_{\rm short})
+         \le K e^{-b_0H_0}+K_{H_0}(\eta+n^{-1}).                 \tag{L4}
+\]
+By orthogonality and (L2), only terms with \(H\le H_0\) and \(T_S\le H_0\) require counting. A discarded pattern of this type must have a gap strictly between \(H_0\) and \(\eta n\), necessarily idle. Use the input, output and closed blocks associated to \(S\) in \textsc{Critical} Sections 3--4. On either boundary the times have boundedly many choices and each site has at most \(n\) choices. For a closed block with \(j\) labels there are at most \(O_{H_0}(n)\) time choices, with just one free start time. Its spatial components under the distance threshold \(2(H_0+1)\) each contain at least two labels for nonvanishing amplitude. Otherwise a single nonidentity Pauli in an isolated component cannot return to the identity. Thus there are \(O_{H_0}(n^{\lfloor j/2\rfloor})\) spatial choices. In particular \(j\ge2\), and \(1+\lfloor j/2\rfloor\le j\).
+
+A gap of the excluded size separates consecutive blocks or is next to the initial or final boundary. At least one adjacent block must be closed. Indeed an input and output block alone lie within bounded distance of opposite ends, and a single boundary block at the far end also leaves a gap of order \(L\). A gap wholly inside a block is active and cannot be this long. Fix all other blocks and the internal time differences of that adjacent closed block. Its start then has at most \(O_{H_0}(\eta n+1)\) choices. This also covers an empty boundary block. Since the number of patterns of block types, assignments and axes at bounded \(H\) is bounded, the count at total size \(H\) is \(O_{H_0}((\eta+n^{-1})n^H)\). The amplitudes are bounded by a constant depending on \(H_0\), and \(r_n=O(1/n)\). This proves (L4).
+
+For fixed \(H_0,\eta\), \(Q_{\rm short}\) has exponentially small tails at every fixed positive accuracy about its expectation. To check this directly, expand the squared norm over pairs of assignments \(S,S'\). The preceding total placement count without the gap saving applies to each nonzero first amplitude with the enlarged fixed cutoff \(H_0(H_0+1)\). There are at most \(2^{H_0+1}\) second assignments per pattern. The sum of the weighted uniform bounds is therefore \(O_{H_0}(1)\). Every such term depends on a bounded number of gates by \textsc{Critical} (18), also after averaging the first history. Bound each gate difference by twice the sum of these bounds for terms whose cones contain it. The bounds sum to \(O_{H_0}(1)\) and are invariant under cyclic translation by two sites in each layer. Their maximum is \(O_{H_0}(1/n)\), so the sum of their squares is \(O_{H_0}(1/n)\). Apply bounded differences for the independent gates.
+
+Choose \(H_0\) sufficiently large and then \(\eta\) sufficiently small. Equations (L2) and (L4) make \(\mathbb E_U Q_{\rm short}\ge D(a)-\tau\) for any prescribed fixed \(\tau>0\) and all large \(n\). By concentration, (L3) and Markov's inequality applied to \(Q_{\rm long}\), we have \(Q\ge D(a)-O(\tau)\) outside probability \(K_\tau e^{-b_\tau n}\). Here use \(Q_{\rm long}\le\tau^2\) and the boundedness of \(D(a)\). Apply Markov once more to the first line of (L2). Since \(D(a)\ge1\), this proves the circuit assertion in (L1).
+
+\subsection{A one-sided exponential moment}
+
+For \(0<\lambda<1\) and \(z\ge-1\), the inequality \(e^{\lambda z}\ge1+\lambda z>0\) gives
+\[
+ 1+(1-\lambda)z-(1+z)e^{-\lambda z}
+       \ge \lambda(1-\lambda)\frac{z^2}{1+\lambda z}.
+\]
+Consequently
+\[
+ \mathbb E_q e^{-\lambda Z}
+     \le 1-\lambda(1-\lambda)J_\lambda,\qquad
+              J_\lambda=\mathbb E_u\frac{Z^2}{1+\lambda Z}.       \tag{L5}
+\]
+It suffices to prove for a sufficiently small fixed \(\lambda>0\) that
+\[
+            (1-\lambda)J_\lambda\ge(1-\delta/2)D(a)w              \tag{L6}
+\]
+outside a circuit event of exponentially small probability. Indeed conditional independence and the exponential Markov bound then give probability at most \(\exp(-k\lambda\delta D(a)w/2)\) of a sample mean at most \((1-\delta)D(a)w\).
+
+For any fixed positive lower endpoint of the \(a\) interval, \transition{G} (12) bounds \(\mathbb E_u Z^2{\bf1}_{Z>1}\) by \(w e^{-b_1 n}\) except with exponentially small probability. Thus \(J_\lambda\ge(C-w e^{-b_1n})/(1+\lambda)\) there. Apply Section 1 at accuracy \(\delta/8\) and choose \(\lambda\) small. This proves (L6) away from zero without requiring an upper deviation bound for \(C\).
+
+\subsection{The interval down to zero}
+
+Let \(X=dp_i-1\) for the ideal circuit with the same gates and \(\beta=(1-3\gamma/4)^{nL}\). For every fixed \(\tau>0\) we claim that outside probability \(K_\tau e^{-b_\tau n}\), uniformly on a sufficiently small fixed interval \(0\le a\le a_0\),
+\[
+ \mathbb E_u XZ\ge(1-\tau)\beta,\quad
+ \mathbb E_u X^2\le1+\tau,\quad
+ \mathbb E_u|X|^3+\mathbb E_u|Z|^3\le K.                         \tag{L7}
+\]
+For the first assertion take the first path ideal in \textsc{Critical} (16) and the other the noise history \(g\). Its number \(K_g\) of occupied layers is bounded by the number of nonidentity site labels. Thus averaging that estimate by Minkowski costs at most
+\[
+       A e^{-b_2 n}\,\mathbb E_g A^{K_g}
+           \le A e^{-b_2 n}(1+3\gamma(A-1)/4)^{nL},
+\]
+where \(A\ge1\). The nonnegative term \(F\) there is one on the empty history, whose probability is \(\beta\). Therefore \(\mathbb E_u XZ=\mathbb E_g(Y-1)\) is bounded below by \(\beta\) minus the absolute error just estimated in \(L^2(U)\). Choose \(a_0>0\) so small that the bound is at most \(\beta e^{-b_2 n/2}\) for large \(n\), then use Markov's inequality.
+
+The ideal second and third moment bounds follow from \textsc{Strips} and companion Section~2.2. For the noisy third moment use the ideal-path quantity \(T_g=\mathbb E_u (dp_g)^3\). By Haar absorption its mean and variance over the gates equal the corresponding ideal quantities for every fixed \(g\). The mean tends to 6 and the variance is exponentially small by the order-six comparison. Jensen gives \(\operatorname{Var}_U(\mathbb E_g T_g)\le\mathbb E_g\operatorname{Var}_U T_g\), and \(\mathbb E_u|Z|^3\le1+\mathbb E_g T_g\). This proves (L7).
+
+Weighted Cauchy--Schwarz and Hölder now give
+\[
+   J_\lambda\ge\frac{(\mathbb E_u XZ)^2}{\mathbb E_u[X^2(1+\lambda Z)]}
+       \ge \frac{(1-\tau)^2\beta^2}{1+\tau+\lambda K}.
+\]
+The denominator is positive on (L7) for \(\tau<1\). Since
+\[
+       \frac{\beta^2}{w}
+       =\left(1-\frac{3\gamma^2}{16(1-3\gamma/2+3\gamma^2/4)}\right)^{nL}
+       \ge 1-O_c(a^2),\qquad D(a)=1+O_c(a),
+\]
+we can first choose \(\tau\) small, then reduce \(a_0\) and choose \(\lambda\) sufficiently small. This proves (L6) including \(\gamma=0\). Section 2 applies on the remaining compact interval using this \(a_0\). Reducing \(\lambda\) in both estimates is harmless. This proves the sample upper bound.
+
+\subsection{Lower bound and the original threshold}
+
+On a small initial interval, \(m/w=D(a)+o(1)\) uniformly. The lower bound in \transition{C} (1) with threshold \((1-\delta')m\), where \(\delta'=(1+\delta)/2\), gives the lower bound of (L1) for large \(n\).
+
+On the remaining compact interval the circuit convergence in \transition{G} (1) and the tail bound (11) there give a set of circuits of probability at least \(1/2\) with
+\[
+ \tfrac12\le C/w\le K,\qquad
+ \mathbb E_u[Z^2{\bf1}_{|Z|>R\sqrt w}]\le w/16,\qquad
+ \mathbb E_u[Z^2{\bf1}_{Z<-1/2}]=o(w)
+\]
+for a fixed large \(R\). For the last estimate take \(R_n=1/(2\sqrt w)\) in \transition{G} (11) and apply Markov. Let \(\nu\) be uniform conditioned on \(Z\ge-1/2\). Then \(0\le\mathbb E_\nu Z=o(w)\) and \(D_{\rm KL}(\nu\|q)=O(w)\) by companion Section~2.4. The centered variable \(W=(Z-\mathbb E_\nu Z)/\sqrt w\) under \(\nu\) has variance bounded above and bounded away from zero, with \(\mathbb E_\nu W^2{\bf1}_{|W|\le 2R}\) bounded away from zero. In particular \(\mathbb E_\nu|W|\) is bounded below by a positive constant. As in \transition{C} Section 4, symmetrizing with independent copies and applying the second and fourth random-sign moment estimates gives
+\[
+ \mathbb E_{\nu^{\otimes k}}\left|k^{-1/2}\sum_j W_j\right|
+                 \ge (2\sqrt3)^{-1}\mathbb E_\nu |W|.
+\]
+Centering and Cauchy--Schwarz imply a fixed positive probability that this sum is strictly negative. For large \(n\) this implies strict failure under \(\nu^{\otimes k}\). Binary relative entropy for the failure event gives the desired \(e^{-B(1+kw)}\) lower bound after averaging the good circuits.
+
+Finally \transition{D} and \transition{C} give \(m/w=D(a)+o(1)\) uniformly up to the moving endpoint in the theorem. Apply (L1) at a smaller and a larger fixed accuracy to bound the failure probability at the original threshold. Since \(m\asymp w\) there, the sample exponent can be written using \(km\). All bounds concern fixed accuracy and do not identify a shrinking-accuracy rate.
+
+\subsection{Position of the original confidence threshold}
+
+The calibration in \transition{L} sharpens the parameter range of the preceding consequence. Write
+\[
+ a_n^\circ=\alpha_c+\tfrac{2\Lambda}{3}n^{-2/3}
+                 -\tfrac{8}{9c}\tfrac{\log n}{n},\quad
+ R_n=m(a_n^\circ)/w(a_n^\circ)-D(a_n^\circ),\]\[
+ a_{n,\delta}=a_n^\circ+\tfrac{2}{3cn}
+                 \log\frac{\delta D(\alpha_c)}{(1-\delta)R_n}
+\]
+as there. For every fixed \(\epsilon>0\), uniformly on \(0\le a\le a_{n,\delta}-\epsilon/n\),
+\[
+ \begin{aligned}
+ \Pr(C\le(1-\delta)m)&\le e^{-b n},\\
+ e^{-B(1+km)}\le\Pr(\widehat C_k<(1-\delta)m)
+                      &\le e^{-bkm}+e^{-bn}.                     \end{aligned}\tag{L8}
+\]
+The constants may now also depend on \(\epsilon\). Indeed the part not covered by \transition{D} has \(|a-\alpha_c|\le C_0 n^{-2/3}\) for a fixed \(C_0\) since \(R_n\) stays bounded above and away from zero. On that part \transition{L} (1) gives
+\[
+ 1-\delta-o(1)\le\frac{(1-\delta)m}{D(a)w}
+     \le 1-\delta+\delta e^{-3c\epsilon/2}+o(1).
+\]
+This ratio lies between two constants in \((0,1)\) and \(m\asymp w\), so (L1) gives (L8). The same statement holds if \(R_n\) in the threshold formula is replaced by its positive limit from \transition{O}. This replacement moves the edge by \(o(1/n)\), absorbed by using \(\epsilon/2\) in the preceding estimate.
+
+Thus below this threshold the count needed for failure at most \(\zeta\) is of order \(m^{-1}\log(1/\zeta)\) for \(2e^{-bn}\le\zeta\le\zeta_0\), where \(\zeta_0>0\) is sufficiently small and fixed. Indeed the upper estimate of (L8) suffices with \(km\ge b^{-1}\log(2/\zeta)\). The lower estimate requires \(km\ge B^{-1}\log(1/\zeta)-1\). These comparisons do not cover the finer window of width \(n^{-3/2}\) in \transition{L}.
+
+
+
+\section{Two-sided bounds for the circuit and the draws}\label{sec:E}
+
+Use the ensemble and depth convention of \partnote{D} and \transition{G}. Fix a sufficiently large depth coefficient \(c\) and a constant \(0<a_*<\alpha_c\). Write
+\[
+  a=n\gamma,\qquad
+  w=[(1+3(1-\gamma)^2)/4]^{nL},\qquad
+  D(a)=\exp(11a/6+8ca^2/15),\qquad \mu=D(a)w .
+\]
+The circuit observable is \(C=\mathbb E_u Z^2\), where \(Z=dq_i-1\), \(d=2^n\), and \(u\) is uniform on the output strings. The sample observable \(\widehat C_k\) is the mean of \(Z\) for \(k\) independent draws from \(q\) conditional on that circuit. The count is chosen before the circuit.
+
+\textbf{Theorem.} There exist \(\Delta,\delta_0,b,B>0\) such that the following bounds hold uniformly over
+\[
+  a_*\le a\le\alpha_c+\Delta,\qquad
+  0<\delta\le\delta_0,\qquad k\ge1
+\]
+for all sufficiently large even \(n\). Use either sign \(s\in\{-1,1\}\) and put
+\[
+          R_-=n\delta^2,\qquad
+          R_+=\min(n\delta^2,\sqrt{n\delta}).
+\]
+Then
+\[
+\begin{split}
+ e^{-B(1+n\delta^2)}
+   &\le\Pr\{s(C/\mu-1)>\delta\}
+                  \le B e^{-b R_s},\\
+ e^{-B(1+\delta^2\min(n,kw))}
+   &\le\Pr\{s(\widehat C_k/\mu-1)>\delta\}
+                  \le B e^{-b\min(R_s,kw\delta^2)}.                 \end{split}\tag{1}
+\]
+The upper bounds also allow equality. In particular the left tail and the one-sided sample failure have matching exponential orders for all such \(\delta\). This includes fixed sufficiently small deviations. The right-tail exponents match for \(\delta\le n^{-1/3}\). At larger deviations (1) leaves a gap for the right tail.
+
+Wherever \(m/\mu=1+O(n^{-1/2})\) uniformly, one can replace \(\mu\) by \(m=\mathbb E_U C\) and \(kw\) by \(km\) throughout (1), adjusting the constants and shrinking \(\delta_0\). This includes \(a_*\le a\le\alpha_c+\kappa_1 n^{-2/3}\) by \transition{C} and \transition{D}. The restriction to positive \(a_*\) matters for these matching bounds.
+
+\subsection{Concentration of the short factors}
+
+Use \(Q=Q_{\mathcal A_0}\) and the estimates (L2) in \partnote{D}. A pattern \(E\) of \(H\) relative Pauli site labels has weight \(r_n^H\) after first-history absorption and division by \(w\). Each projection assignment \(S\) specifies the idle strips. In \(Q\) only nonempty \(S\) with total active duration \(T_S\le\epsilon_0 n\) occur. Amplitudes for a common pattern are added before squaring and averaging over the conditional first history and the uniform output. At fixed gates all complete pattern contributions are nonnegative. Distinct assignments in one pattern are orthogonal after gate integration by \transition{C} (2). These two operations will be used separately.
+
+For a cutoff \(M\) let \(P_M\) be the \textbf{exponent} in \transition{C} (7). It is the weighted sum of the input single-site means \(A_t^-\), output single-site means \(A_t^+\), and closed-pair means \(B_t\) in \textsc{Fluctuations}. Their coefficients are respectively \(\xi_n,\xi_n,\eta_n\), all bounded here. For
+\[
+             n^{-1/2}\le\delta\le\delta_0,\qquad
+             M=\lceil K\log(1/\delta)\rceil                         \tag{2}
+\]
+we have, for any fixed \(\tau>0\), on choosing \(K\) sufficiently large and then reducing \(\delta_0\),
+\[
+            \Pr\{|P_M-\log D(a)|>\tau\delta\}
+                                    \le C_\tau e^{-b_\tau n\delta^2}.   \tag{3}
+\]
+Indeed the expectation error is \(O(1/n+e^{-b_0 M})\) by companion Section~3.5. Each time-\(t\) mean is an average over \(n\) boundary or \(nL\) bulk starts, counting missing terms as zero. The summands lie in \([0,1]\) by Parseval. Their means are \(O(e^{-b_0 t})\). The deterministic \(t=0\) term needs no estimate. Spatial and temporal cones give a dependence graph of degree at most \(C(1+t)^2\). Color the graph with \(d_t\le C(1+t)^2\) colors. The usual Bernstein bound for a sum of independent bounded variables applies with a factor \(d_t\) in the denominator of the exponent, by Hölder over the colors applied to the moment generating function. Explicitly, for \(N\) starts the log generating function at parameter \(0\le\lambda<3/d_t\) for either sign of the centered sum is at most
+\[
+         \frac{C N e^{-b_0t}d_t\lambda^2}{2(1-d_t\lambda/3)}.
+\]
+At accuracy \(c_\tau\delta/(1+t)^2\) the tail exponent in absolute value is therefore at least
+\[
+ \frac{b_\tau n\delta^2}{(1+t)^6(e^{-b_0t}+\delta)}
+                                    \ \ge\ b'_\tau n\delta^2(1+t)^2.
+\]
+For the last inequality use \(\delta(1+M)^8=O_K(1)\). The two series over times and the finitely many types give (3) since \(n\delta^2\ge1\).
+
+We will also use (3) with \(M=\lceil C_0\log n\rceil\) when \(1\le n\delta^2\le A\log n\) for any fixed \(A\). The same proof works since \(\delta(1+M)^8\) stays bounded there. In this range \transition{C} (8) inside \(Q\), as stated in \transition{G} (8), has expected absolute error \(O((1+\log n)^J/n)\) for a fixed \(J\). Markov at accuracy \(\tau\delta\) costs at most \(O((1+\log n)^J/\sqrt n)\), bounded by \(C e^{-b n\delta^2}\) on taking \(b\) small depending on \(A\). The \(C/w-Q\) error is exponentially small in probability at this accuracy by (L2). Thus both circuit upper bounds hold for \(n\delta^2\le A\log n\), using the trivial bound below one. It remains to treat the larger scales.
+
+\subsection{Retaining separated patterns}
+
+Take \(M\) as in (2), \(J_0>0\) a sufficiently large fixed constant and \(R\) a positive integer with
+\[
+ J_0\log n\le R\le n\delta^2,\qquad 10M<R,\qquad M^2<\epsilon_0 n/10.
+\]
+Choose \(J_0\) to ensure \(10M<R\) at the logarithmic lower endpoint. Reduce \(\delta_0\) so \(R<\min(\epsilon_0,c/10)n\).
+
+Call the following objects atoms. A boundary atom is one site label with specified axis at distance at most \(M\) from the corresponding boundary. The distances start at one for the input and zero for the output. A bulk atom is an ordered pair of site labels at distinct increasing times separated by at most \(M\), with distance between the sites at most the time separation. Each atom has the ideal squared factor of \transition{C} Section 6 with weight \(r_n\) for a boundary and \(r_n^2\) for a pair. Their sum is \(P_M\).
+
+A good pattern is a collection of atoms satisfying the following conditions.
+
+
+\noindent\hangindent=1.2em\makebox[1.2em][l]{\textbullet}The total number of labels is at most \(M\).
+
+\noindent\hangindent=1.2em\makebox[1.2em][l]{\textbullet}The boundary labels at each end have pairwise spatial distances greater than \(4(M+1)\).
+
+\noindent\hangindent=1.2em\makebox[1.2em][l]{\textbullet}The temporal intervals of the bulk atoms have distance greater than \(2R\) from both boundaries and from one another.
+
+The atoms are uniquely recovered from such a pattern. Boundary atoms are recognized by their times, and the remaining labels form clearly separated consecutive pairs. The empty pattern is included.
+
+In each good pattern first require all gaps longer than \(R\) to be idle. There is at least one such gap since \(L>(M+1)M\) and every gap in a good pattern is either at most \(M\) or longer than \(R\). All remaining projections are free, since even activating all the short gaps uses at most \((M+1)M<\epsilon_0n\) layers. Thus the resulting contribution \(Q_g\) to the squared norm is precisely the sum of products of the conditional first-history averaged squared factors of these atoms. Indeed the free projections sum to identity. The forced scalar projections separate the closed pairs and the two boundary blocks. Within each boundary block the cones are disjoint, so its ordinary overlap separates over the labels. This remains true at an empty terminal strip after summing both projections. Only histories in the individual cones occur and the common Pauli at a differing site can at most change the phase of its own test, which disappears upon squaring. The common errors at all other sites are independent with probabilities \(O(n^{-2})\). This is the factorization in \transition{C} Sections 5--6 applied to the stated separations.
+
+Write \(\widetilde P_M\) for the sum of these first-history averaged individual activities. The deterministic estimate there gives
+\[
+             |\widetilde P_M-P_M|\le C(1+M)^J/n^2 .                 \tag{4}
+\]
+Consider independent Poisson variables for the atoms with means their individual averaged activities. Since the good counts have no repetitions, \(Q_g e^{-\widetilde P_M}\) is exactly their probability of being good. On the event in (3) of small deviation the total intensity is bounded. The probability of more than \(M\) labels is then at most the tail above \(M/2\) of a Poisson law with fixed bounded mean. The other forbidden incidences cost at most
+\[
+                        C (1+M)^J (R+1)/n .                       \tag{5}
+\]
+For this count each boundary label has activity \(O(1/n)\) with \(O(n(M+1))\) choices. A nearby boundary label has \(O((M+1)^2)\) choices. Each pair has activity \(O(1/n^2)\) with \(O(nL(M+1)^2)\) choices, reduced to \(O(n(R+1)(M+1)^2)\) near a boundary or a specified other pair. Use Poisson factorial moments, including repeated choices. These estimates imply (5) with a fixed finite power \(J\), which may change between bounds. Since \(R/n\le\delta^2\), both losses are \(o_{\delta_0\downarrow0}(\delta)\) uniformly in this range. By choosing \(\tau\) small in (3) and \(\delta_0\) small we conclude
+\[
+                      |Q_g-D(a)|\le \delta/8                       \tag{6}
+\]
+outside probability \(C e^{-b n\delta^2}\). Constants in the accuracy can be decreased arbitrarily.
+
+In the good patterns the omitted assignments have \(T_S>R\). Over all patterns the omitted amplitude sum for \(T_S>R\) has squared norm of mean at most \(Ce^{-b_0R}\) by (L2) and orthogonality. Except on probability \(C e^{-b_0 R/2}\), its norm is at most \(\tau'\delta\) for any prescribed fixed \(\tau'>0\) by taking \(J_0\) large. On retaining only the good patterns and then using the triangle inequality,
+\[
+                              \sqrt Q\ge\sqrt{Q_g}-\tau'\delta .
+\]
+Taking \(R=\lfloor n\delta^2\rfloor\) proves the left circuit upper bound by (6) and (L2). Any initial logarithmic range omitted by rounding is covered in Section 1.
+
+\subsection{The right deviation}
+
+Now take \(R=\lfloor\eta\min(n\delta^2,\sqrt{n\delta})\rfloor\) with a small fixed \(\eta>0\). For \(n\delta^2>A\log n\), with \(A\) sufficiently large after fixing \(\eta,J_0\), all conditions of Section 2 hold. Restrict \(Q\) temporarily to \(T_S\le R\). All assignments of the good patterns with the forced idle gaps have \(T_S\le (M+1)M\), which could exceed \(R\). For an upper bound we may keep those good patterns exactly as in Section 2, omitting only their assignments that activate a gap longer than \(R\). For the \textbf{other complete patterns} omit all assignments with \(T_S>R\). The squared norm of the full omitted sum still has mean at most \(Ce^{-b_0R}\). The remaining squared norm is \(Q_g+Q_b\), where \(Q_b\) is the contribution from the other patterns. This separation avoids taking a square root of the bound on \(Q_b\).
+
+Apply the connected leaf expansion of \transition{B} Sections 2--3 to \(Q_b\) alone. Denote the nonnegative leaf weights there by \(X_B\) and let \(D_X=\sum_{t_B\le R}X_B\). The sum over unordered collections of distinct leaves of the products of these weights bounds \(Q_b\) when restricted to collections whose label union is a bad pattern. In particular, dropping feasibility after this test only increases the bound. A single boundary leaf has \(h_B\ge1\), and a closed leaf has \(h_B\ge2\), where \(h_B\) counts labels. Call a leaf exceptional if its duration exceeds \(M\), or if it has more than the indicated minimum number of labels for its type. Let \(D_X'\) denote their total weight for \(t_B\le R\).
+
+We claim that for any sufficiently small fixed \(\tau''>0\), by taking \(K\) large, \(\eta\) small and \(\delta_0\) small, outside probability \(C e^{-b R}\) one has
+\[
+                       D_X\le C_1,\qquad D_X'\le\tau''\delta .     \tag{7}
+\]
+Here \(C_1\) may be fixed independently of \(\tau''\). Use \transition{B} (G) with \(z=O(1)\) bounded away from zero. Each group of \(h\) labels at dyadic scale \(T\le1+t_B<2T\) has total at most
+\[
+             C(C_2 T^2/n)^h(p e^{-b_1T}+hR/T),
+ \qquad p\le
+    \begin{cases} C n/T &\text{boundary},\\
+                   C nL/T^2 &\text{closed}.
+    \end{cases}                                                     \tag{8}
+\]
+The exceptional probability for each group is \(e^{-R}\), summable over the polynomial number of groups by increasing \(J_0\). Choose \(\eta\) so \(C_2 T^2/n\le1/2\) for every \(T\le2R\). The second terms sum to \(O(R^2/n)\le C\eta^2\delta\). For the first terms sum the geometric series in \(h\) starting at the minimum. This gives \(C(T+T^2)e^{-b_1T}\) at each scale. Starting one higher gains a factor \(C_2 T^2/n\), summing to \(O(1/n)\). The scales with \(t_B>M\) have \(T>M/2\) and cost \(O(e^{-b_2 M})\). This proves (7).
+
+Every nonexceptional nonvanishing leaf is an atom. A closed pair must close inside the opening cone. Its leaf weight is bounded by \(C/n^2\), and every singleton boundary weight by \(C/n\). Therefore the sum of products in \(Q_b\) involving an exceptional leaf is at most \(e^{D_X}D_X'\). The remaining collections are bad only by excess total labels, a close pair of boundary labels, or a bulk atom too close in time to a boundary or another bulk atom. Apply the same counting as (5) with the leaf weights and total bound \(D_X\), or use the Poisson law with these weights. The resulting upper bound on \(Q_b\) is
+\[
+ e^{C_1}\left(\tau''\delta+
+          \Pr\{\mathrm{Poisson}(C_1)>M/2\}
+                      + C(1+M)^J(R+1)/n\right).
+\]
+It is at most \(\delta/8\) by the preceding parameter choices. Combining this with (6), the triangle inequality for the omitted sum, and (L2) proves the right circuit upper bound in (1).
+
+\subsection{A first-layer change of measure}
+
+For a first-layer pair let \(p\) be the purity of either one-site reduction of the pure two-qubit output. By companion Section~4.4,
+\[
+                    p_0=\mathbb E p=4/5,\qquad
+                    v=\operatorname{Var}p=3/175 .
+\]
+Take a small real \(h\) and change each first-layer gate independently by the density
+\[
+                            1+h(p-p_0)/v
+\]
+relative to Haar. Leave all other gates unchanged. Denote the new law by \(\mathbb P_h\). For \(|h|\le h_0\) sufficiently small this density is between \(1/2\) and \(3/2\), the new mean purity is \(p_h=p_0+h\), and
+\[
+  D_{\rm KL}(\mathbb P_h\|\mathbb P_0)\le n h^2/(2v),\qquad
+  \left\|\frac{d\mathbb P_h}{d\mathbb P_0}\right\|_\infty
+                   \le \exp(C n|h|).                              \tag{9}
+\]
+The entropy bound uses \(\log x\le x-1\). In particular by shrinking \(h_0\), the exponentially small exceptional probabilities of \transition{G} (7) and (12) remain exponentially small at any fixed inverse polynomial accuracy. For (7) one may directly multiply the fractional moment by the density bound.
+
+The following more precise typical value under this law is useful. Given any \(\epsilon>0\), there exists \(J_\epsilon\) such that uniformly in \(a,h\) as above,
+\[
+ \mathbb P_h\left\{\left|C/\mu-
+       \exp\!\left[a(7h/3+5h^2/6)\right]\right|>
+                               J_\epsilon/\sqrt n\right\}<\epsilon       \tag{10}
+\]
+for sufficiently large even \(n\).
+
+We give the details of extending the short-factor approximation. The density is invariant under all product unitaries acting on the two output qubits of a gate. It therefore respects first-path Pauli absorption at that matching. Averaging across that layer annihilates every traceless input by the same local invariance. Consequently the positive-strip orthogonality proof of \transition{C} (2) still applies. The zero-length terminal case is unchanged, since either the scalar and traceless diagonals are orthogonal in the output average or one uses only gates after an earlier idle strip.
+
+The cut bound \transition{C} (3), including its marked version, continues to hold. The only segment changed is the initial one. Start immediately after the first gate layer with an arbitrary pure vector. To bound the expected final purity of this segment propagate the full swap backwards through its remaining channels and independent Haar layers. All coefficients in the partial-swap expansion are nonnegative by \transition{A} Section 1. Evaluation of every partial swap on two copies of the starting vector is at most one, attained simultaneously by the computational product input. Also the first noise can be omitted in this upper comparison, because its adjoint applied to each swap word has coefficient sum at most one. The remaining segment with product input is covered by \transition{A} (7) and \transition{D} (4) as in \transition{C}. Omitting one noise costs at most a fixed factor. A segment before the first noise has purity one. For marked slots the modified purity bound follows again by restricting to equal relative labels there and using the output local invariance for common Pauli absorption. Equivalently, a common forced Pauli preserves every partial swap, and removing the noise on finitely many prescribed sites costs at most the inverse probability of label equality there.
+
+For \transition{C} (4) the count tilt now uses this same cut bound at a larger noise parameter. The required short-pattern estimate \textsc{Critical} (17) also holds. Only the input factor changes. Run its Pauli calculation backwards up to just after the first layer. With at least one ordinary matching traversed, \textsc{Strips} (5) bounds the absolute partial-swap coefficient sum there by \(D_0^j((4/5)^{T-1}+d^{-1})\) up to an absolute constant, with \(j\) the number of occupied layers in this excursion and \(T\) its distance to the input. A last relative twist at layer one preserves the operator-norm-one bound on each twisted swap. Evaluating on two copies of any unit vector therefore has the same upper bound, also after deleting an early return, which subtracts a nonnegative contribution. The diagonal Pauli covariance used before that terminal test follows from the later Haar matchings exactly as before. If \(T=1\) the bound one suffices. This proves the required estimate with uniform constants. Thus the orthogonality, marked cut, and exponential truncation arguments are valid for \(\mathbb P_h\).
+
+Take \(M=\lceil C_0\log n\rceil\). \transition{C} Sections 5--6 applied inside \(Q\) now give
+\[
+               \mathbb E_h |Q-e^{P_M}|\le C(1+\log n)^J/n.         \tag{11}
+\]
+For clarity, removal of long active strips uses the preceding exponential truncation. Irregular placements use the marked cut. The reduction to separated local objects and the Poisson count use deterministic estimates. The bounded differences estimate on \(P_M\) requires only independence and its bounded expectation, which also follows from the calculation below. In particular (11) does not multiply a polynomial error by the density bound in (9).
+
+Only the \(A_t^-\) terms in \(P_M\) can depend on the first-layer gates. Indeed every closed pair starts with a label at time at least one and propagates using later gates. At \(t=1\) the mean shift in \(A_1^-\) is \(2h/3\), since the squared Bloch radius is \(2p-1\). For \(2\le t\le M\) use the interval calculation of companion Section~3.5 backwards through layers \(t,\ldots,2\). Every surviving nonempty interval is aligned with the second matching. Since its length is less than \(n-2\), it cuts exactly two distinct first-layer pairs. Its mean test on the first-layer output is \(p_h^2\) by independence, with value one for the empty interval. Therefore, for \(K_0=(4/25)\operatorname{tridiag}(1,2,1)\) killed at zero on positive integers,
+\[
+ \mathbb E_h A_t^--\mathbb E_0 A_t^-=
+        \tfrac4{15}(p_h^2-p_0^2)(K_0^{t-2}\mathbf1)_1 .
+\]
+The sum of the first row of \((I-K_0)^{-1}\) is \(25/12\) by companion Section~3.5. Hence
+\[
+ \begin{aligned}
+ \mathbb E_h P_M-\log D(a)
+    &=\xi_n\left(\tfrac{2h}{3}+\tfrac59(p_h^2-p_0^2)\right)+O(1/n)\\
+    &=a(7h/3+5h^2/6)+O(1/n).                                      \end{aligned}\tag{12}
+\]
+Here we used the exponential row-sum bound on \(K_0\) and \(C_0\) sufficiently large. All site means still decay exponentially in time, uniformly in \(h\). The bound \(\operatorname{Var}_h P_M\le C/n\) follows by coloring each time as in Section 1 and summing standard deviations, using \(\sum_t (1+t)e^{-b_0t/2}<\infty\). Chebyshev, (11), and \transition{G} (7) with (9) prove (10).
+
+\subsection{Circuit lower bounds}
+
+Apply (10) with \(\epsilon=1/8\). For either sign \(s\) and any fixed \(J>0\), choose
+\[
+                       h=s H(\delta+n^{-1/2})
+\]
+with a fixed sufficiently large \(H\), then shrink \(\delta_0\) to ensure \(|h|\le h_0\) for large \(n\). The derivative in \(h\) of the exponential in (10) is uniformly positive on this interval since \(a\ge a_*\). We obtain with \(\mathbb P_h\)-probability at least \(7/8\) that
+\[
+   s(C/\mu-1)>\delta+J/\sqrt n,\qquad 1/2\le C/\mu\le2.            \tag{13}
+\]
+For any event of probability at least \(p_*>0\) under a law \(\nu\), its probability under \(\pi\) is at least \(\exp[-(D_{\rm KL}(\nu\|\pi)+\log2)/p_*]\), by binary data processing. Use (9) to obtain the circuit lower bounds in (1). This argument also allows the additional restriction in (13) to any event with exponentially small complementary probability under the original law, provided \(h_0\) is sufficiently small for that exponent.
+
+\subsection{Sample bounds}
+
+On the interval of the theorem \(w\le e^{-b_3n}\). \transition{G} (11) with \(R=1/(2\sqrt w)\) and Markov give, outside a set of circuits of exponentially small probability,
+\[
+              \mathbb E_u Z^2\mathbf1_{|Z|>1/2}\le w e^{-b_4n}.    \tag{14}
+\]
+Write \(T=Z\mathbf1_{|Z|\le1/2}\). On (14),
+\[
+ \mathbb E_q|Z-T|\le 3w e^{-b_4n},\qquad
+ \mathbb E_q T^2\le2C .
+\]
+For the upper bound it suffices to take \(n\delta^2\ge1\). Apply the one-sided circuit estimate at accuracy \(\delta/3\), and also the right-tail bound at fixed accuracy to ensure \(C\le2\mu\). For the left sample bound the latter event with a stretched exponential bound is unnecessary. Indeed the one-sided Laplace estimate (L5) of \partnote{D} with \(\lambda=c_0\delta\) gives
+\[
+ (1-\lambda)J_\lambda\ge
+   \frac{1-\lambda}{1+\lambda}\big(C-w e^{-b_4n}\big)
+                           \ge (1-2\delta/3)\mu
+\]
+on the left circuit good event, using (14) and a sufficiently small \(c_0>0\). Exponential Markov gives the conditional left bound \(e^{-bkw\delta^2}\). For the right sample bound the right circuit good event already ensures \(C\le2\mu\). Apply Bernstein to \(T\) and Markov to the average of \(|Z-T|\), both at a small fixed multiple of \(\delta w\). The resulting failure bound is \(e^{-bkw\delta^2}+C e^{-b'n}\). This proves the two upper bounds in (1).
+
+For the lower bounds first let \(kw\ge n\). Use the change of circuit law of Section 5, with (14) included and with \(J\) sufficiently large in (13). Under this law the conditional sampling distribution remains \(q\). Chebyshev on \(T\) shows that any deviation of its sample mean from its expectation by more than \(J\mu/(3\sqrt n)\) has probability \(O(n/(J^2kw))\). Markov handles the omitted part at the same accuracy, including its conditional mean. Thus the claimed sample deviation has probability bounded below under the changed joint law. The joint relative entropy is exactly the circuit relative entropy, so (9) proves the lower bound.
+
+Next let \(K_1\le kw<n\), with \(K_1\) sufficiently large and fixed. On a set of original circuits of probability at least \(1/2\), (14) holds and
+\[
+                    |C/\mu-1|\le J_1/\sqrt n
+\]
+by (10) at \(h=0\). Fix any such circuit. With \(B_0=\{|Z|\le1/2\}\), define a law \(\nu\) with density relative to \(u\) proportional to
+\[
+       \mathbf1_{B_0}[1+(1+\beta)Z],\qquad
+        \beta=s H_1(\delta+(kw)^{-1/2}).
+\]
+Choose \(H_1\) sufficiently large and then \(K_1\) large and \(\delta_0\) small, so \(|\beta|\le1/2\). By (14) the normalization factor is \(1+O(w e^{-b_4n})\), and
+\[
+ \mathbb E_\nu Z=(1+\beta)C+O(w e^{-b_4n}),\quad
+ \mathbb E_\nu Z^2\le C_2 w,\quad
+ D_{\rm KL}(\nu\|q)\le C_2(\beta^2 w+w e^{-b_4n}).               \tag{15}
+\]
+For the last assertion upper bound entropy by the chi-square divergence. On \(B_0\) the \(q\)-density is at least \(1/2\), and the density difference relative to \(u\) is \(O(|\beta Z|+w e^{-b_4n})\). Outside \(B_0\) the chi-square cost is just \(q(B_0^c)=O(w e^{-b_4n})\). Since \(kw<n\), the shift in (15) dominates both the circuit uncertainty and a sufficiently large multiple of the sample standard deviation. Chebyshev gives conditional probability at least \(1/2\) for the strict deviation under \(\nu^{\otimes k}\). The entropy cost of all draws is \(O(1+kw\delta^2)\), since \(kw e^{-b_4 n}\le n e^{-b_4 n}\). Binary data processing and averaging over the circuits give the desired estimate.
+
+Finally suppose \(kw<K_1\). Along every sequence with \(k\to\infty\), \transition{G} (2) gives a fixed positive lower limit for either deviation probability, since the standardized thresholds are bounded. For bounded \(k\), \transition{G} (11) and the circuit concentration give a positive-probability set of circuits with
+\[
+       \tfrac12\le\mathbb E_u Y^2\le C_3,\qquad
+       \mathbb E_u Y^2\mathbf1_{|Y|>J_2}\le1/4,\qquad
+                              Y=Z/\sqrt w ,
+\]
+where \(J_2\) is a sufficiently large fixed number. Thus \(\mathbb E_u |Y|\ge1/(4J_2)\). Centering implies equal expectations for both parts of \(Y\). By Cauchy--Schwarz each sign exceeds a small fixed positive magnitude with probability bounded below. This persists under \(q\) by total variation at most \(\sqrt C/2\). Taking all draws on the chosen side proves the lower bound for bounded \(k\), since \(\mu=o(\sqrt w)\). A subsequence argument combining the bounded and diverging cases gives a uniform positive constant throughout \(kw<K_1\).
+
+If \(m/\mu=1+O(n^{-1/2})\), the thresholds centered at \(m\) have signed offsets from \(\mu\), in units of \(\mu\), between \(\delta-C/\sqrt n\) and \(\delta+C/\sqrt n\). Use the larger offset for the lower bounds. For upper bounds use \(\delta/2\) when \(\delta\ge2C/\sqrt n\) and enlarge the prefactor otherwise. This proves the final statement of the theorem.
+
+\subsection{Consequences at the sample transition}
+
+For fixed \(0<\delta'<1\), set \(u_n=1-(1-\delta')m/\mu\). Whenever \(0<u_n\le\delta_0\), (1) gives
+\[
+ e^{-B(1+u_n^2\min(n,kw))}
+ \ \le\ \Pr\{\widehat C_k<(1-\delta')m\}
+ \ \le\ B e^{-b u_n^2\min(n,kw)}.                                 \tag{16}
+\]
+Thus a circuit contribution to failure of order at least \(e^{-B(1+nu_n^2)}\) persists for arbitrarily large preassigned counts. This conclusion uses the distance to the typical threshold and can hold even if \(\delta'\) itself is large.
+
+For the calibrated threshold \(a_{n,\delta'}\) of \transition{L}, put
+\(a=a_{n,\delta'}-h_n n^{-3/2}\), where \(h_n\to+\infty\) and \(h_n=o(\sqrt n)\). \transition{L} (1) yields
+\[
+                   u_n\sim(3c\delta'/2)h_n/\sqrt n .
+\]
+Consequently the exponent in (16) is of order \(h_n^2\min(1,kw/n)\) whenever that quantity diverges. The same result for the lower circuit deviation uses \(h_n^2\). The calibration here uses the finite \(R_n\) of \transition{L}. Replacing that number by its limit would require additional precision on this scale.
+
+These estimates are analytic consequences of the preceding local arguments. They do not include a claim of formal machine verification.
+
+
+
+\section{Exact moderate-deviation costs}\label{sec:F}
+
+This note uses the random circuit, gates, cut convention and notation in \transition{G} and \partnote{E}. The depth coefficient $c$ is sufficiently large and fixed. Work uniformly for
+\[
+       0<a_*\le a=n\gamma\le\alpha_c+\Delta
+\]
+where \(a_*<\alpha_c\) and \(\Delta>0\) is a sufficiently small fixed number. Define
+\[
+  D=D(a)=\exp(11a/6+8ca^2/15),\qquad \mu=wD,\qquad
+  V=V(a)=(3a/2)^2\sigma^2.
+\]
+The constant \(\sigma^2>0\) is exactly the boundary covariance series (26) in \textsc{Fluctuations}. Write \(X=C/\mu-1\) and \(X_k=\widehat C_k/\mu-1\). Allow \(k=\infty\) to indicate just the circuit, \(X_\infty=X\).
+
+\textbf{Theorem.} For each sequence \(\delta>0\) tending to zero with
+\[
+    h=\frac{\delta^2}{V/n+1/(k\mu)}\ \longrightarrow\ \infty
+\]
+one has
+\[
+ \log\Pr\{X_k\le-\delta\}=-(1+o(1))h/2.                         \tag{1}
+\]
+If also \(h=o(\sqrt{n\delta})\), then
+\[
+ \log\Pr\{X_k\ge\delta\}=-(1+o(1))h/2 .                         \tag{2}
+\]
+Both conclusions allow strict inequalities. For the circuit alone the additional condition in (2) says \(\delta=o(n^{-1/3})\). We obtain the probability \textbf{lower bound} in (2) throughout the larger range of (1). Part $G$ extends the upper bound to every speed bounded by a power strictly below the square root of the system size. Larger deviations remain open. A count $k$ is always chosen before the circuit.
+
+When \(m/\mu=1+o(\delta)\), replace \(\mu\) throughout the assertions by \(m\). In particular this holds up to the moving endpoint of \transition{D}. A consequence at the calibrated sample threshold appears in Section 6.
+
+The main point in (1) is the lower bound on a rare left deviation even at scales where the right tail estimate of \partnote{E} has the wrong exponent. A tilt depending on finitely many complete layers at both ends can achieve the full asymptotic variance. We prove an approximation uniform under fixing those layers.
+
+\subsection{Exponential comparisons in the original law}
+
+Use the positive restricted projection norm \(Q=Q_{\mathcal A_0}\) and (L2) in \partnote{D}. Write \(P_M\) for the \textbf{exponent} of \transition{C} (7). Fix a sufficiently large constant \(K_0\) and take
+\[
+          M=\lceil K_0\log(1/\delta)\rceil.
+\]
+In this note \(M=O(\log n)\) and \(n\delta^2\to\infty\). The following comparisons hold for each fixed \(\varepsilon>0\). The phrase negligible at speed $u$ means log probability divided by $u$ tends to minus infinity.
+\[
+ \begin{array}{ll}
+ C/w<e^{P_M}-\varepsilon\delta
+     &\text{is negligible at speed }n\delta^2,\\
+ C/w>e^{P_M}+\varepsilon\delta
+     &\text{is negligible at speed }h
+                   \text{ if }h=o(\sqrt{n\delta}).
+ \end{array}                                                     \tag{3}
+\]
+
+Here are the adjustments to \partnote{E} Sections 1--3. First \(P_M\) is bounded by a fixed constant except on an event negligible at \(n\delta^2\). Use the same colored Bernstein bound at fixed accuracy with per-time tolerances proportional to \((1+t)^{-2}\). This costs at most \(C M\exp[-b n/(1+M)^6]\). The deterministic mean is \(\log D+o(\delta)\) by taking \(K_0\) sufficiently large. Also (L2) transfers any of the comparisons between \(Q\) and \(C/w\) at the cost of an exponentially small exception in $n$.
+
+For the first line choose \(R=\lfloor n\delta^{3/2}\rfloor\), and for the second take an integer \(R\) satisfying
+\[
+  h+\log n+M^2\ll R\ll\sqrt{n\delta}.
+\]
+Here \(f\ll g\) means \(f/g\to0\). Such a choice exists by \(n\delta^2\to\infty\) and the extra hypothesis. For both choices \(R\gg M^2+\log n\) and
+\[
+    (1+M)^J(R+1)/n=o(\delta)
+\]
+for each fixed $J$. These inequalities replace the preliminary restriction \(R\le n\delta^2\) in \partnote{E}. Indeed retain the good complete patterns there and force all their gaps longer than $R$ idle. On bounded \(P_M\), their squared norm is \(e^{P_M}+o(\delta)\) by the Poisson count (4)--(5) of that note. The tail of a Poisson variable of bounded mean above \(M/2\) is \(o(\delta)\). The squared norm of omitted terms from these patterns has mean at most \(C e^{-b R}\). Its norm is thus \(o(\delta)\) outside probability \(C e^{-b'R}\). Nonnegativity of other complete pattern contributions gives the first line.
+
+For the second line retain also the bad complete patterns with assignments of active duration at most $R$. Apply \partnote{E} (8) to them, using \(R^2/n=o(\delta)\). The exceptional leaves in that bound have total weight at most
+\[
+       C\left(e^{-b M}+n^{-1}+R^2/n\right)=o(\delta)
+\]
+outside probability \(C e^{-b'R}\), while the total weight of all leaves is bounded. Take \(K_0\) large once for all exponential tails in $M$. The counting bound for the remaining bad collections is \(o(\delta)\) as before. These squared contributions add to the good squared norm without a cross term. The deleted amplitude sum has norm \(o(\delta)\) outside probability \(C e^{-b'R}\), proving the second line.
+
+\subsection{A conditional scalar approximation with arbitrary end gates}
+
+Fix an integer $B$. Prescribe arbitrarily the first $B$ and last $B$ matching layers, allowing every two-qubit gate there to be deterministic. The remaining layers are independent Haar matchings. Expectations over these remaining gates are written \(\mathbb E_{\mathrm{mid}}\). The two error histories and output index in every norm retain their usual averaging convention. We claim
+\[
+              Q-e^{P_M}=o_{\Pr_{\mathrm{mid}}}(\delta)             \tag{4}
+\]
+uniformly in the prescribed gates. We use this statement only for $Q$. The exponential approximation of $C$ by $Q$ is used separately under a change of measure.
+
+\subsubsection{Orthogonality and positive bounds}
+
+For a fixed pair of histories and pattern $E$, call a strip exposed if it contains no middle matching. There are at most \(2B+1\) exposed strips, counting the possibly empty terminal strip. In every other strip the scalar and traceless projections are orthogonal after integration of just one independent full matching in it, by companion Section~3.4. Consequently the expected squared norm of any partial sum is bounded by \(2^{2B+1}\) times the sum of the expected squares. This only uses Cauchy--Schwarz within each class of assignments agreeing on all nonexposed strips.
+
+Here and below the diagonal bounds concern sums with the first path averaged \textbf{conditionally on the relative labels}, without absorbing it into the prescribed gates' law. With \(H=|E|\) one has, for some \(b>0\),
+\[
+ \sum_E r_n^H\mathbb E_{f\mid E}
+ \sum_{S\in\mathcal A_0(E)}
+   e^{b(H+T_S)}\mathbb E_{\mathrm{mid},x}|a_S(E,f,x)|^2\le C_B .     \tag{5}
+\]
+Without the exponential, restricting the sum to patterns containing any given $q$ distinct prescribed labels with axes gives \(C_{B,q}r_n^q\) for each fixed $q$ as an upper bound.
+
+To see the unweighted assertions, start with the random cuts of \transition{C} Section 1. A fixed \(S\in\mathcal A_0(E)\) survives the requirement that all selected strips be idle with probability bounded below. Drop all other restrictions after this requirement. To control the resulting diagonal sum by ordinary overlap norms, separate the exposed strips by inclusion--exclusion. For fixed assignments on the nonexposed strips and fixed requirements of idle cuts, each exact choice of the remaining exposed assignments is a signed sum of at most \(2^{2B+1}\) choices with some exposed strips forced idle and the others free. This is just \(R=I_{\rm op}-\Pi\). Use Cauchy--Schwarz, then sum over the nonexposed assignments by their orthogonality. The result is bounded by \(C_B\) times the sum of the ordinary squared norms with the selected cuts and additional forced scalar cuts on exposed strips.
+
+The latter cuts can be allowed at \textbf{fixed positions} independent of $E$. Each occupied exposed strip of positive length contains a matching in the two prescribed bands. Choose one such layer as representative, with a cut just before its following label. The empty terminal strip uses the point after the last label. Distinct exposed strips use distinct representatives. Enlarge the sum to all subsets of these at most \(2B+1\) positions using nonnegativity of the raw squared norms. The argument is valid at fixed histories before integrating over them. Extra cuts never increase the maximum segment length.
+
+Each such norm factors into ordinary boundary and Choi purities as in \transition{C}. For the expected purity bound consider the consecutive middle Haar matchings of a segment. Remove any deterministic trailing portion by Hilbert--Schmidt contraction of unitary and depolarizing channels. The deterministic initial portion leaves an arbitrary density matrix, possibly with a reference. For the middle segment, evolve the final full swap backward. Its coefficients in the swap words are nonnegative, with a fixed reference swap if there is a reference. Every resulting swap expectation on two copies of the initial density matrix is at most one. The product pure input attains one simultaneously for all these words. Thus the expected purity is bounded by the ordinary product-input estimate in \transition{A} (7) or \transition{D} (4). One may drop an unpaired noise at either endpoint at bounded cost. For a segment without any middle gates use one. All lengths are at most \(n/3\) so the product-state floor is absorbed, and omitting the \(O_B(1)\) deterministic operations costs a constant after division by the appropriate power of \(\omega\).
+
+For prescribed relative marks first remove their probability weights. Condition on the first path at those slots. The second path there is now fixed too. All remaining slots have the original independent histories after summing their labels. On each segment apply Hilbert--Schmidt Cauchy--Schwarz to the two modified densities whose overlap is being tested. Each modified purity has the preceding bound. In fact each deterministic Pauli in a marked slot preserves all swap words, so in the middle transfer we may replace it by identity. In the physical purity sum restrict both paths at those locations to identity, a positive sub-sum with probability factor \((1-3\gamma/4)^{2q}\). This costs at most the reciprocal of that factor. A deterministic end portion is already bounded uniformly. This proves the marked assertion.
+
+For the $H$ weight compare at a slightly larger fixed layer parameter as in \transition{C} Section 2. Conditional first-path Paulis in all middle matchings are absorbed by Haar invariance. At the \(2Bn\) prescribed slots the ratio of the original conditional probability to the enlarged one for each possible first-path choice is at most \(1+O(1/n)\). Indeed with equal labels the identity probability is \(1-O(n^{-2})\) and each nonidentity probability increases for small noise. With a prescribed nonidentity difference there are two probabilities \(1/2-O(n^{-1})\) and two equal small probabilities increasing from zero. Thus the total cost is \(O_B(1)\). The strictly smaller ratio of label odds absorbs \(e^{b_0 H}\) for some \(b_0>0\).
+
+\subsubsection{Duration decay with arbitrary endpoint tests}
+
+For the remaining length weight in (5), it suffices to justify \textsc{Critical} (17) with an additional constant depending on $B$. Each block of a term in \(\mathcal A_0\) has length at most \(\epsilon_0 n\), so cannot touch both prescribed bands. Blocks entirely in the middle use the previous proof. For an affected block propagate toward its prescribed band. For an input block use the adjoint, and for a closed block choose either orientation as needed. The closed factor starts with identity under normalized trace in either orientation. Reverse multiplication or a scalar phase does not affect the diagonal Pauli covariance. A block with no middle gates can use the deterministic bound from companion Section~3.2 since its length is at most \(2B+1\).
+
+For every other affected block, stop the propagation immediately after its last middle matching. The random Pauli coefficients still have diagonal covariance with weights \(p_P\) from the nonreturn chain. \textsc{Strips} (5), in its absolute-coefficient form before the final twist, bounds
+\[
+ \left\|\sum_P p_P S(P\otimes P)\right\|_{\rm op}
+        \le C_0^j\big((4/5)^{T-B-1}+d^{-1}\big)
+\]
+when the block has $j$ occupied times and length $T$. In using the bound take the traceless projection on the final active stretch on the middle side of its pending end twist. This is allowed by commutation with conjugations. A departing Pauli is nonidentity, and the nonreturn condition deletes earlier scalar coefficients.
+
+The rest of the scalar test is a functional \(Y\mapsto\operatorname{Tr}(A Y)\) with \(\|A\|_1\le2^{B+2}\). A basis projector and \(I/d\) both have trace norm one, remaining conjugations and Pauli multiplications preserve trace norm, and each remaining projection costs at most two. The mean square is
+\[
+ \sum_P p_P |\operatorname{Tr}(AP)|^2
+    =\operatorname{Tr}\Big[(A\otimes A^*)\sum_P p_P(P\otimes P)\Big],
+\]
+bounded by the preceding operator norm times \(\|A\|_1^2\), since $S$ is unitary. This argument also handles the terminal diagonal average at every $x$. Multiplication over blocks gives (17) with adjusted constants, because blocks use disjoint gates, all nontrivial blocks carry labels, and empty blocks cost one. The sparse-label argument of \transition{C} Section 2 now proves (5). On \(H\ge\kappa T_S\) use the $H$ weight, and on the complement absorb the constants per label by half the duration decay, reducing the odds in \textsc{Strips} (8). All constants here may depend on $B$.
+
+\subsubsection{Passage to local averages}
+
+Use \transition{C} Sections 5--6 inside $Q$. With the present \(M=\lceil K_0\log(1/\delta)\rceil\), the mean squared norm of the amplitude sum omitted by the conditions \(H\le M\) and all gaps longer than $M$ idle is at most \(C_B e^{-b M}\) by (5) and the partial-sum comparison of Section 2.1. The marked assertion with at most four labels bounds the mean squared norm from irregular placements by \(C_B(1+M)^J/n\) as there. These irregularities discard \textbf{entire patterns} from the retained norm, so their contribution after squaring costs that same bound, with no square root. For a separated nonzero pattern the deterministic overlap identities, disjoint cones, common-Pauli correction and Poisson calculation are unchanged.
+
+For precision, take \(K_0\) sufficiently large depending on $B$ so \(e^{-bM/2}=o(\delta)\). All omitted amplitude norms then cost \(o(\delta)\) in mean after comparison with the bounded mean squares of the full and retained norms. Here only the duration and count cutoff uses Cauchy--Schwarz between kept and deleted amplitudes. The bad complete patterns and Poisson exclusions cost \(o(\delta)\) since \((1+M)^J/n=o(\delta)\). Finally \(P_M\) is bounded in probability uniformly under the prescribed gates. Indeed each boundary one-site test at \(t>B\) has mean \(O_B((4/5)^{t-B}+d^{-1})\) by the same last-middle-matching estimate. The bulk terms touching end gates cost \(O_B(M^2/L)\) deterministically by Parseval, and the untouched ones have bounded total expectation. On \(P_M\le A\) for each fixed A the deterministic Poisson and common-Pauli comparison has an error tending to zero relative to \(\delta\), uniformly over the gates there. Letting A increase proves (4). In subsequent applications $B$ is fixed before the limit in $n$. Taking \(K_0\) larger preserves Section 1.
+
+\subsection{The Gaussian boundary cost}
+
+Set \(t_n=n\delta^2\). Pass to a subsequence with \(a\to a'\) and put \(V'=V(a')>0\). Let \(G=P_M-\log D\), with $M$ as before. For each \(x>0\) and sign \(s=\pm1\),
+\[
+ \limsup\frac1{t_n}\log\Pr(sG\ge x\delta)
+                 \le-\frac{x^2}{2V'}.                              \tag{6}
+\]
+We also obtain a change of measure producing any signed shift in the \textbf{actual circuit}. For fixed real $x$, \(\varepsilon>0\), and \(\zeta>0\),
+\[
+ \liminf\frac1{t_n}\log\Pr(|X-x\delta|<\varepsilon\delta,\ \mathcal G_n)
+                    \ge-\frac{x^2}{2V'}-\zeta,                    \tag{7}
+\]
+where \(\mathcal G_n\) can be any sequence of events with complementary probability bounded by \(e^{-b n}\) for a fixed \(b>0\).
+
+Here is the construction. Fix $B$ large, then an even block length $J$ large compared to $B$. Divide the ring into J-site blocks separated by even gaps \(g=4B+4\), leaving at most \(J+2g\) extra sites in the closing gap. Retain the \textbf{centered} terms in \(P_M\) for the two boundary averages at \(t\le B\) whose starts are in the blocks, and call their sum \(G_{B,J}\). It uses only the first and last $B$ layers, and is a sum of independent centered terms \(Y_i/n\) indexed by the blocks, \(|Y_i|\le C_{B,J}\). Then
+\[
+ n\,\operatorname{Var}G_{B,J}\to v_{B,J},\qquad
+  \lim_{B\to\infty}\lim_{J\to\infty}v_{B,J}=V'.                   \tag{8}
+\]
+One can pass to subsequences of the matching parity. The inner limit is independent of parity by the two-site covariance sum of companion Section~4.3, since the omitted fraction tends to zero at fixed $B$. The outer limit follows from absolute convergence of that series.
+
+For each fixed \(\rho>0\), the log probability of \(|G-G_{B,J}|>\rho\delta\), divided by \(t_n\), has limsup tending to minus infinity as first $J$ then $B$ increase. The deterministic mean error is \(o(\delta)\). At fixed $B$ the discarded boundary starts at \(t\le B\) have count \(O_B(n/J)+O(J+B)\), bounded summands and fixed dependence range. Coloring and Hoeffding give exponent at least \(c_{B,\rho}J t_n\) for large $n$. The bulk terms at \(t\le B\) give exponent at least \(c_{B,\rho}n t_n\) by the same argument with \(nL\) starts. For \(B<t\le M\) use \partnote{E} Section 1 at per-time accuracy \(c_\rho\delta/(1+t)^2\). The resulting exponent for each mean is at least
+\[
+           \frac{c_\rho t_n}
+                    {(1+t)^6(e^{-b_0t}+\delta)}.
+\]
+For fixed \(K_0\), \(\delta(1+M)^8\to0\). Thus the exponent is at least \(c'_\rho(1+t)^2 t_n\) for all sufficiently large $n$, with \(c'_\rho\) independent of $B$ and the fixed \(K_0\). Summing the series proves the assertion also when \(K_0\) is fixed separately for each $B$.
+
+At every fixed real $u$, by the bounded independent block variables,
+\[
+ \frac1{t_n}\log\mathbb E\exp(u n\delta G_{B,J})
+                    \ \longrightarrow\ u^2v_{B,J}/2 .            \tag{9}
+\]
+The total Taylor remainder is \(O_{B,J,u}(n\delta^3)=o(t_n)\). The same Taylor argument after differentiating once or twice gives convergence of those derivatives. Exponential Markov followed by the comparisons just proved gives (6) by taking $J$ and $B$ large, then the comparison tolerance to zero. For this upper bound one may also take a single fixed sufficiently large \(K_0\) throughout.
+
+For (7), choose $B$ and $J$ so large that \(v=v_{B,J}>0\) is close to \(V'\), and change the gate law by the density
+\[
+           \frac{\exp(u n\delta G_{B,J})}
+                {\mathbb E\exp(u n\delta G_{B,J})},
+                      \qquad u=x/v .
+\]
+Under this law \(G_{B,J}/\delta\to x\) in probability by the derivative statements. Its log density divided by \(t_n\) converges in probability to \(x^2/(2v)\). The second moment of the density is at most \(\exp[(u^2v+o(1))t_n]\) by (9) at $u$ and \(2u\). Choose the discarded-term exponents larger than this cost by a fixed margin at tolerance \(\varepsilon/4\), which is possible by (8). Then \(G/\delta\) lies within \(\varepsilon/3\) of $x$ with probability tending to one under the tilt. Take \(K_0\) sufficiently large for (4). The density uses only the prescribed bands, so (4) holds in this law. The approximating norm $Q$ can be replaced by \(C/w\) with error \(o_{\Pr}(\delta)\) by (L2) and Cauchy--Schwarz since \(t_n=o(n)\). The same applies to the event \(\mathcal G_n\). Using \(e^G=1+G+O(G^2)\) in this range shows \(|X-x\delta|<\varepsilon\delta\) with probability tending to one. Transform back on the event where the log density is at most \((x^2/(2v)+\zeta/2)t_n\), and take $v$ sufficiently close to \(V'\). This proves (7).
+
+In particular, (3) and (6) give the circuit upper bounds. For later use, if \(h/t_n\to r\) and \(x>0\), then for either asserted upper-tail range in (1)--(2),
+\[
+ \limsup h^{-1}\log\Pr(s X\ge x\delta)
+                     \le-\frac{x^2}{2 V'r},                       \tag{10}
+\]
+where a zero denominator gives minus infinity. Indeed the second comparison of (3) is negligible at speed $h$ even when \(h/t_n\to0\). For (10) one first spends an arbitrarily small fraction of \(x\delta\) in (3), then passes to zero. Notice also that \(X=o_{\Pr}(\delta)\) in the original law by \transition{G} (9) throughout the entire range of (1).
+
+\subsection{Conditional shot cost}
+
+For \(k<\infty\) put \(l_n=k\mu\delta^2\). It tends to infinity. \transition{G} (11) with \(R=e^{-b_1 n}/\sqrt w\), choosing \(b_1>0\) sufficiently small, gives an event \(\mathcal G_n\) with probability \(1-O(e^{-b_2 n})\) on which
+\[
+           \mathbb E_u Z^2\,{\bf1}_{|Z|>e^{-b_1 n}}
+                            \le w e^{-b_2 n}.                     \tag{11}
+\]
+All constants can be chosen uniformly since $w$ is exponentially small. Put \(T=Z{\bf1}_{|Z|\le e^{-b_1 n}}\). The conditional $q$ expectation of \(|Z-T|\) is at most \(w e^{-b_3 n}\), shrinking \(b_1\) or choosing it smaller at the outset so that \(b_2>b_1\). Thus the discarded sample mean exceeds \(\varepsilon\mu\delta\) in absolute value with probability at most \(e^{-b_4 n}\), regardless of $k$. For the retained observations,
+\[
+       \mathbb E_q T=C+O(w e^{-b_3 n}),\qquad
+       \mathbb E_q T^2=C(1+O(e^{-b_1 n}))+O(w e^{-b_2 n}).
+\]
+In particular, for fixed \(u\ge0\) and either sign $s$, on \(\mathcal G_n\)
+\[
+ \log\mathbb E_q e^{s u\delta T}
+ \le \big(s u\delta+u^2\delta^2/2+o(\delta^2)\big)C
+                              +O(w e^{-b_5 n}).                   \tag{12}
+\]
+This uses \(\log(1+x)\le x\), so requires no upper bound on $C$. For bounded \(C/\mu\), the inequality is an equality with the same errors, since the square of the first-order term is \(O(\delta^2 w^2)\).
+
+Write \(\overline T\) for the sample average. On circuits with \(sX\le x\delta\) for \(0\le x<1-\varepsilon\), the conditional probability that \(s(\overline T/\mu-1)\ge(1-\varepsilon)\delta\) is at most
+\[
+            \exp\big[-l_n((1-\varepsilon-x)^2/2+o(1))\big].       \tag{13}
+\]
+Indeed apply (12) with \(u=1-\varepsilon-x\). The coefficient of $C$ there has sign $s$, so one may substitute \(\mu(1+s x\delta)\) even on the left with $C$ very large.
+
+Conversely, on any circuits in \(\mathcal G_n\) with \(X=O(\delta)\), for any fixed \(y\ge0\) and \(\varepsilon>0\), the conditional probability of
+\[
+      |s(\overline T-C)/(\mu\delta)-y|<\varepsilon
+\]
+is at least \(\exp[-(y^2/2+y\varepsilon+o(1))l_n]\), uniformly there. Tilt each conditional observation by \(e^{s y\delta T}\). From the Taylor estimates underlying (12) the mean shift in the indicated units is \(y+o(1)\), and the variance of the rescaled average is \(O(1/l_n)\). Changing back on that interval gives the bound. When \(y=0\) the probability actually tends to one by Chebyshev. Replacement by the untruncated sample average loses only \(e^{-b_4n}\) at any fixed tolerance in these units. For \(y>0\) we use this replacement in the lower bound only when \(l_n=O(h)=o(n)\).
+
+\subsection{Adding the two costs}
+
+Pass to a further subsequence so that
+\[
+       p=\lim\frac{V h}{t_n},\qquad
+       q=\lim\frac h{l_n},\qquad p+q=1 ,
+\]
+setting \(l_n=\infty\) in the circuit case. Neither $p$ nor $q$ need be positive individually. For the upper bound, partition the possible signed circuit deviations \(sX/\delta\) from zero to \(1-\varepsilon\) by a fixed finite mesh. Attach the whole negative half-line to the first cell and use the circuit bound alone above the last endpoint. On a cell \([x_-,x_+]\) use (10) at \(x_-\) and (13) at \(x_+\), with cost zero at either zero numerator. In the first cell use only the conditional bound. All exceptions of order \(e^{-b n}\) are negligible since \(h=O(t_n)=o(n)\). Taking the mesh to zero gives a rate at least
+\[
+       \inf_{0\le x\le1-\varepsilon}
+           \left\{\frac{x^2}{2p}+
+                    \frac{(1-\varepsilon-x)^2}{2q}\right\}
+            =\frac{(1-\varepsilon)^2}{2}.
+\]
+A zero denominator means infinite cost away from a zero numerator. The same mesh argument works in these endpoint cases since the endpoint cell width then tends to zero. Let \(\varepsilon\downarrow0\).
+
+For the lower bound take the signed circuit shift \(x=(1+6\varepsilon)p\), and the signed conditional shot shift \(y=(1+6\varepsilon)q\), with positive \(\varepsilon\) small. If \(p>0\), use (7) at the signed target \(s x\) and tolerance \(\varepsilon\), with \(\zeta\) arbitrarily small. If \(p=0\), use \(X=o_{\Pr}(\delta)\) on \(\mathcal G_n\). For \(q>0\), use the conditional lower estimate with shift $y$ on that circuit event. Here \(l_n=O(h)\). For \(q=0\) the conditional shot deviation is within \(\varepsilon\) of zero in the indicated units with probability tending to one. In the circuit case omit it altogether. After allowing another \(\varepsilon\) for trimming, the event gives the desired strict inequality. Taking first \(\zeta\downarrow0\), then \(\varepsilon\downarrow0\), yields total limiting cost \(p/2+q/2=1/2\). This lower bound did not use the second comparison in (3). Every subsequence admits the specified further subsequences, proving (1)--(2).
+
+\subsection{An application at the moving mean threshold}
+
+Use \transition{L} with fixed \(0<\delta'<1\) and
+\[
+      a=a_{n,\delta'}-d_n n^{-3/2},\qquad
+                     d_n\to\infty,\quad d_n=o(\sqrt n).
+\]
+By its calibrated ratio estimate,
+\[
+  1-(1-\delta')m/\mu\sim (3c\delta'/2)d_n/\sqrt n .
+\]
+Consequently, if \(d_n^2\min(1,k\mu/n)\to\infty\), then
+\[
+ \log\Pr\{\widehat C_k<(1-\delta')m\}
+    \sim -\frac{(3c\delta'/2)^2d_n^2}
+                 {2[V(\alpha_c)+n/(k\mu)]}.
+\]
+The same conclusion for $C$ uses \(k=\infty\). This refines the order estimate in \partnote{E} Section 7 without changing the finite calibration. It uses the typical scale \(\mu\), even when \(m/\mu\) stays away from one.
+
+
+
+
+
+\section{Upper deviations at polynomial speeds below the square root}\label{sec:G}
+
+We use the periodic circuit and notation of \partnote{E} and \partnote{F}. Fix a sufficiently large \(c\), an interval \(0<a_*\le a\le\alpha_c+\Delta\) as there, and any constant \(0<\epsilon<1/4\). This note strengthens the second comparison in \partnote{F} (3). Let
+\[
+ \delta\to0,\quad n\delta^2\to\infty,\quad
+ M=\lceil K_0\log(1/\delta)\rceil ,
+\]
+where \(K_0\) is a sufficiently large constant depending on \(\epsilon\). For every fixed \(b>0\),
+\[
+ \frac1{n^{1/2-2\epsilon}}
+ \log\Pr\{|C/w-e^{P_M}|>b\delta\}\longrightarrow-\infty.           \tag{1}
+\]
+Here \(P_M\) is the exponent of \transition{C} (7). In particular \partnote{F} (2) holds also whenever its speed \(h=O(n^{1/2-2\epsilon})\). For circuits alone this includes every \(\delta\le n^{-1/4-\epsilon}\) with \(n\delta^2\to\infty\). The proof does not yield an exponential bound at fixed positive right deviation.
+
+The idea is to control long connected factors with bounded numbers of labels by a hierarchy of sums over unions of intervals. The hierarchy has fixed finite size depending on \(\epsilon\). A gate influences a small part of these sums when the purity of the corresponding truncated ensemble is bounded. We prove that bound first. No moment estimates of growing order for a Haar gate are required.
+
+\subsection{Local tests and the layer contraction}
+
+Use the three one-site Pauli axes and the identity, ignoring scalar phases. For a complex \(d\)-by-\(d\) matrix \(W\) and a set \(A\) of sites put
+\[
+ p(W)=|\operatorname{Tr}W|^2,\qquad
+ v_A(W)=2^{-|A|}\sum_{I\ne P,\ {\rm supp}(P)\subseteq A}
+                                      |\operatorname{Tr}(PW)|^2 .
+\]
+Then \(v_\emptyset=0\), and \(v_A+2^{-|A|}p=\|\operatorname{Tr}_{A^c}W\|_2^2\) with the Hilbert--Schmidt norm. In particular \(v_A\le\|W\|_1^2\) by trace norm duality. Both tests extend by nonnegative weighted summation to a family of matrices. The projection \(R_0(W)=W-\operatorname{Tr}(W)I/d\) sets $p$ to zero and leaves all \(v_A\) unchanged.
+
+Fix an integer \(D_0\) and a constant \(u_0>0\), independent of $n$. Paths will have at most \(D_0\) nonidentity labels \textbf{on each side}, each label weighted by \(u=u_0/n\). A pair of paths therefore has total count \(j\le2D_0\) and weight \(u^j\). At a step each matrix transforms by a Haar matching \(W\mapsto U W U^*\), followed by left and right multiplication by the two label strings. The same gates are used for all paths. We allow scalar deletion between label layers. Let \(V_{A,j}\) and \(P_j\) be the sums of \(v_A\) and $p$ with these weights for paths of count $j$ at a given slice. Write \(P=\sum_j P_j\).
+
+For a matching \(\mathcal M\) use masks A that are unions of its pairs. For nonempty proper A let \(k(A)\) be its number of cyclic runs. With \(1/2<\lambda<1\), define
+\[
+ Z_{k,j}(\mathcal M)=n^{-k}
+       \sum_{\substack{A\ {\rm matched\ on}\ \mathcal M\\ k(A)=k}}
+                         \lambda^{|A|}V_{A,j},
+ \qquad 1\le k\le K_j=2D_0+1-j.                                  \tag{2}
+\]
+Full and empty masks are excluded. Only the stated finitely many pairs \(k,j\) occur. Define \(Z=\sum c_{k,j}Z_{k,j}\) with positive constants to be chosen.
+
+Before a Haar matching use that matching in (2). Immediately after it and through the following label step use the opposite matching. Denote the quantities just after the Haar gates and before labels by a tilde. Conditional on the past,
+\[
+ \mathbb E\widetilde Z_{k,j}
+ \le d_0^{2k} Z_{k,j}
+        +C_{D_0}\sum_{1\le l<k}Z_{l,j}+e^{-b_0n},
+ \qquad d_0=\tfrac25(\lambda+\lambda^{-1})<1 .                    \tag{3}
+\]
+We use only families with \(\|W\|_1\le 2^{2D_0+2}\) per path and at most \(O(n)\) layers, hence all summed trace-norm squares are polynomial in $n$. This handles the full mask in the last error.
+
+To check (3), averaging \(v_A\) over a gate crossing A gives \(2/5\) times the sum of the tests on the masks removing or adding the one crossing site. Indeed the formula for the squared partial-trace norm follows from the mixed swap twirl, and \(2^{-|A|}p\) obeys that same formula. Uncrossed gates leave the test unchanged. Each of the \(2k\) walls moves by one edge in either direction. Two walls arriving at the same edge cancel, and no order reversal can occur. For \(k\) surviving runs, fixing the output mask in this backward calculation leaves at most two choices per wall of a predecessor edge. The sum of the tilted weights, counting \(\lambda^{|A|-|A'|}\) for the backward output \(A'\), is at most \(d_0^{2k}\). For \(l<k\) surviving runs, there were \(k-l\) canceled pairs. Specify their collision edges in at most \(n^{k-l}\) ways. The remaining inverse choices, ordering of these edges relative to surviving walls, and ratios of weights cost only a constant at bounded $k$. This accounts for the factor \(n^{-k}\) on the left. The empty mask gives zero. A full backward output requires \(|A|\ge n-2k\), so its contribution is exponentially small.
+
+\subsection{Label additions}
+
+From the post-Haar family form the next family by all choices of label strings, with the two per-side count limits. Denote quantities after this step by primes. A scalar deletion after the step is allowed. Then
+\[
+ \begin{aligned}
+ Z'_{k,j}&\le\widetilde Z_{k,j}
+     +C\sum_{\substack{i<j\\1\le l\le k+j-i}}\widetilde Z_{l,i}
+     + C P/n+e^{-b_0 n},\\
+ P'_{\rm raw}-P &\le C\sum_{k,j}\widetilde Z_{k,j}+ C P/n .        \end{aligned}\tag{4}
+\]
+The second line refers to the scalar total before any deletion. Here $P$ is unchanged by the matching. One can also apply the bound just to the new scalar contributions. The range \(l\le k+j-i\) is within \(K_i\).
+
+Here is a counting verification. In a branch adding \(q=j-i>0\) individual labels let $D$ be the support of the relative Pauli of the two added strings and \(r=|D|\). For fixed $D$ the total weight is at most \(C n^{-r}\), since every extra site outside $D$ must have two equal labels. For \(r=0\) the weight is \(O(1/n)\). All nonidentity tests on A are permuted up to phase into tests on the matched enlargement \(B=A\cup\mathcal M(D)\), where \(\mathcal M(D)\) includes both sites of each touched pair. For tests remaining nonidentity this costs at most \(2^{|B|-|A|}\le 2^{2r}\). A scalar term can arise only for nonempty \(D\subseteq A\), and then costs \(2^{-|A|}p(W)\). The sum of these scalar terms in (2) is \(O(P/n)\). Indeed for each size $m$ the number of masks of $k$ runs is at most \(C n^k(1+m)^k\), and the relative choices in A have weight at most \(C(1+m)^{2D_0}/n\).
+
+For a fixed proper $B$ of $l$ runs, \(l\le k+r\). The number of choices of \(A,D\) is at most \(C n^{k+r-l}\). If \(l\le k\), choose $D$ freely and recover A up to a subset of the at most $r$ touched pairs. If \(l>k\), at least \(l-k\) components of $B$ contain no part of A. Select them in boundedly many ways. Each consists of at most $r$ pairs and must contain at least one point of $D$. This fixes at least \(l-k\) choices up to a constant, proving the count. The ratio \(\lambda^{|A|-|B|}\) is bounded. A full $B$ again forces \(|A|\ge n-2r\). This proves the first line. For the second use \(A=\emptyset\) and the scalar test itself. The unchanged branch contributes $P$, the nonempty equal branches cost \(O(P/n)\), and every nonempty $D$ is contained in the at most $r$ pairs of its matched enlargement. The same count with \(k=0\) and \(l\le r\) applies.
+
+The comparison (3) puts a strictly contractive diagonal on each of the finite coordinates. The off-diagonal terms of the composed comparison (4) after (3) involve only earlier coordinates in increasing lexicographic order of \((j,k)\). Therefore choose fixed positive coefficients \(c_{k,j}\) so that for some \(\rho<1\), with \(Y\) the weighted sum of the tilde terms on the right of the first line of (4),
+\[
+             Z'\le Y+C P/n+e^{-b_0'n},\qquad
+             \mathbb E[Y\mid{\rm past}]\le \rho Z+e^{-b_0'n}.    \tag{5}
+\]
+For example use successive sufficiently small powers of one positive constant as weights in that order. The unit diagonal in (4) ensures \(\sum\widetilde Z_{k,j}\le C Y\). All constants may depend on \(D_0,u_0,\lambda\). The \(P/n\) bounds in (4)--(5) vanish for families with zero trace on every path before the matching.
+
+\subsection{A stopped purity bound}
+
+First use the raw paths, with no projections. Start from either a pure vector projector or the normalized identity \(I/d\). In the latter case take the initial vector to be maximally entangled with a reference of dimension $d$. If \(\psi_f\) is the vector at the current time for one path $f$, define
+\[
+                  T=\sum_{|f|\le D_0} u^{|f|}
+                                    |\psi_f\rangle\langle\psi_f| .
+\]
+The cross matrices are partial traces of \(|\psi_f\rangle\langle\psi_g|\) over the reference when present. Thus \(P=\operatorname{Tr}T^2\). It is initially one and nondecreasing since old paths have an unmodified continuation. For any output mask A at any fixed gates,
+\[
+      \sum_j V_{A,j}\le
+       2^{-|A|}\sum_{\mathrm{supp}(Q)\subseteq A}
+                          \operatorname{Tr}(TQTQ)\le 2^{|A|}P.     \tag{6}
+\]
+Paulis in this formula are extended by the identity on the reference. The last inequality follows by Hilbert--Schmidt Cauchy--Schwarz. Also every \(V_{A,j}\) is bounded by \(C n^{2D_0}\), since there are \(O(n^2)\) sites in space and time, powers of \(u\) are included, and every initial cross matrix has trace norm one.
+
+Consider a path prefix before a matching, stopped if its $P$ already exceeds a fixed constant \(K_*\). Each summand of $Y$ indexed by a mask A only depends on the Haar gates crossing its walls. This follows from invariance of the norm of the partial trace under all unitaries internal or external to A. Its uniform upper bound follows from (6) and the polynomial bound. For any fixed \(\eta>0\), choosing \(\lambda>1/2\) sufficiently close to \(1/2\) gives
+\[
+    \max_{\text{one gate}}
+       \sum_{\text{summands using it}}\|\text{summand}\|_\infty
+                                  \le C_{K_*} n^{-1+\eta}=:G .   \tag{7}
+\]
+Indeed the number of masks of size $m$ and $k$ runs with that specified wall is at most \(C n^{k-1}(1+m)^k\). After the weights in (2), it suffices to estimate
+\[
+   n^{-1}\sum_{m\ge1}(1+m)^{2D_0+1}
+                   \lambda^m\min(2^m K_*, C n^{2D_0}).
+\]
+Split at \(m=\lceil2D_0\log_2 n\rceil\). Take \(2D_0\log_2(2\lambda)<\eta/2\), absorbing the logarithms into the remaining power.
+
+For nonnegative functions \(Y_i\le b_i\) of independent gates with \(\sum_{i\text{ using }g}b_i\le G\) at each gate $g$, iterated Hölder and the chord bound on the exponential give
+\[
+       \log\mathbb E\exp(\tau\textstyle\sum_i Y_i)
+             \le \frac{e^{\tau G}-1}{G}\sum_i\mathbb E Y_i .       \tag{8}
+\]
+Indeed apply Hölder in each variable with reciprocal exponents \(b_i/G\) and use a constant-one factor for any deficit. This gives a product of \((\mathbb E e^{\tau G Y_i/b_i})^{b_i/G}\) over positive \(b_i\), then use convexity on \([0,1]\). Terms using no gates satisfy the inequality deterministically.
+
+For a small fixed positive constant \(c_0\) set \(\tau=c_0/G\). Take \(c_0\) so small that \(\rho(e^{c_0}-1)/c_0\le\rho'<1\). By (5)--(8),
+\[
+       \mathbb E[e^{\tau (Y-\rho'Z)}\mid{\rm past}]
+                         \le\exp(\tau e^{-b_0''n}) .              \tag{9}
+\]
+The same inequality holds at any parameter from zero to \(\tau\). After stopping, use zero increments. The initial \(Z\le C\) follows from \(v_A\le1\) and summing geometric series in (2). Equation (9) and exponential Markov, summed over prefixes, show that except with probability \(C n e^{-\tau/2}\) every prefix through the stopping step satisfies
+\[
+             \sum_{t\le l}Y_t\le1+\rho'\sum_{t\le l} Z_{t-1}.
+\]
+Here \(Z_t\) is the post-label potential at step $t$. Using (5) and isolating the sum of $Y$ gives \(\sum_{t\le l}Y_t\le C+C n^{-1}\sum_{t<l}P_t\). Now the second line of (4) yields \(P_l\le C+C n^{-1}\sum_{t<l}P_t\). The discrete Gronwall bound up to any fixed multiple of $n$ is a constant independent of \(K_*\). Choose \(K_*\) larger than that bound and only then take $n$ large. This excludes the stopping step and proves the bounded purity assertion.
+
+A possible initial label layer without a Haar matching is allowed. The initial values after it are still bounded. Indeed the individual trace norm bound and the sum of all weights over this single layer give \(O(1)\). This convention is used on reversing an output segment.
+
+\subsection{Traceless paths}
+
+We need two types of projected families. In both cases use all the label choices with the same per-side limit as in Section 3, but require the two labels at a site either both to be identity or to differ modulo phase. This restriction excludes a nontrivial common label. It can only decrease the positive bounds in (4).
+
+
+\noindent\hangindent=1.2em\makebox[1.2em][l]{\textbullet}A boundary family starts with the initial vector projector after scalar deletion. It evolves with scalar deletion after every step. Record separately the squared scalar contribution at each step before deleting it.
+
+\noindent\hangindent=1.2em\makebox[1.2em][l]{\textbullet}A closed family starts empty. At each step allow a new path starting just then with \(I/d\) and a nonempty string of relative labels. Every such new path has trace zero. Propagate the earlier paths as in the boundary family, recording their squared scalar contributions before deleting them.
+
+All recorded quantities include the path weights. A nonzero recorded contribution in a closed family has a unique first and a unique last occupied layer. The status is traceless across the intervening strips. A boundary contribution has a unique deepest occupied layer and is traceless between the boundary and that layer, counting also a zero strip if the boundary label is immediate. The deletion on extra clean layers has no effect by commutation. The rules therefore compute exactly the individual nonreturn tests, up to harmless complex conjugation or reversal of orientation. Below we need only subsets of these nonnegative sums.
+
+For these families the post-step bounds become
+\[
+             Z_t\le Y_t+C/n,\qquad
+              0\le D_t\le C Y_t+e^{-b_0'n},                      \tag{10}
+\]
+where \(D_t\) is the recorded scalar sum at that step. The \(C/n\) term is needed only for births in the closed family. Indeed all old paths have zero trace, so their scalar source terms in (4) vanish. Births have exactly the nonidentity contribution obtained from a parent \(I/d\), whose \(v_A\) all vanish and whose $p$ is one. Thus the scalar-source estimate of (4) applies to them. With no births one may replace \(C/n\) by \(e^{-b_0'n}\). A possible initial label without a matching on reversing an output segment is treated as part of the initial value. It contributes no long-duration closing test.
+
+We verify the gate estimate (7) for these families after stopping on the two raw purities of Section 3 for the initial vector and \(I/d\), using the same gates. It suffices to prove, on unstopped prefixes and also just after the next matching before labels, that
+\[
+                      V_{A,j}\le C_{K_*,D_0}2^{|A|}.             \tag{11}
+\]
+For this purpose expand each scalar deletion by \(R_0=I_{\rm op}-\Pi\), where \(\Pi(W)=\operatorname{Tr}(W)I/d\). Collapse consecutive deletions between labels first. There are at most \(2D_0+1\) deletion positions including the boundary. Cauchy--Schwarz bounds the squared test by a constant times a sum of squared tests of the resulting terms. Each term is a product of raw scalar overlaps for successive completed blocks and a raw final test \(v_A\) on the last block. The first block starts from the boundary vector or \(I/d\). Every subsequent one starts from \(I/d\).
+
+For a fixed ordering of these blocks, pad each with identity labels outside its own time interval, using all prefix gates. This does not change the overlaps. For a completed block the clean suffix preserves trace. For a block started at \(I/d\) the clean prefix leaves that matrix fixed. The only block started at a boundary vector already uses the whole initial interval up to its first cut. The last test uses all gates up to the current slice. Hence the sum over all paths of these products with the given weights is at most the product of the raw scalar sums and the raw final test sum for the same prefix, dropping ordering and count restrictions between the padded blocks. To check multiplicities, the union of the padded labels recovers the original pair of paths. Cuts occur only between occupied layers or at a boundary, with boundedly many choices at fixed \(D_0\). In the closed family the birth time is forced by the first occupied layer. These arguments cover empty end blocks as well. The raw scalar sums are bounded by \(K_*\) and the raw last test by (6), proving (11). The polynomial bound on \(V_{A,j}\) still holds because every deletion costs at most two in trace norm and there are boundedly many effective deletions per path. Thus (7)--(9) hold on the unstopped prefixes, including for any subfamily selected by its birth times.
+
+We give the time summation explicitly. Apply (9) as in Section 3, now with (10). Except on probability \(C n e^{-b n^{1-\eta}}\), the raw purities are bounded everywhere and the sum of the full projected potentials \(Z_t\) over all times is bounded by a constant. Fix a duration cutoff \(M\to\infty\), \(M=O(\log n)\), and write \(m_0=\lfloor M/3\rfloor\). Divide the closing steps into successive blocks of \(m_0\) steps numbered from zero, the last possibly shorter. A recorded path of duration \(>M\) closing in a block \(l\ge1\) must already be present just before block \(l-1\). During blocks \(l-1,l\) follow just the paths present at this earlier slice, with their ordinary continuations and no births. No path of duration \(>M\) closes in block zero. This applies to either projected family, including a possible initial unpaired label.
+
+For the two-block calculation let \(Z^o_t,Y^o_t\) refer to this old subfamily. The superscript indicates that the initial slice is reset at the start of each two-block calculation. Use one parity of $l$ at a time so that the time intervals of the calculations are disjoint. Write
+\[
+ Z^o_t\le \rho' Z^o_{t-1}+E_t+e^{-b_0'n},\qquad
+                    E_t=Y^o_t-\rho' Z^o_{t-1}.
+\]
+The recorded old sum is bounded by \(C Y^o_t+e^{-b_0'n}\). Iterating gives the sum of these bounds on the second block at most
+\[
+ C(\rho')^{m_0} Z^o_{\rm start}
+       + \sum_{\text{both blocks}} b_t E_t + C n e^{-b_0'n},       \tag{12}
+\]
+with deterministic \(0\le b_t\le C/(1-\rho')\), obtained by summing the geometric coefficients of all later tests including the current one in the second block. The starting potentials summed over all resets are bounded by the sum of the full potentials. In (9) use the deterministic multipliers \(b_t\) by reducing the common parameter by a fixed factor. The increments after the raw stop are again set to zero. Exponential Markov and (12), for both parities, show that for \(x\ge n^{-1}\) the total of all recorded contributions of duration \(>M\) is at most
+\[
+                          C e^{-b_1 M}+x                            \tag{13}
+\]
+outside probability \(C n e^{-b_2 n^{1-\eta}x}\), with adjusted constants. The raw-stop event and the full-potential exception are absorbed here for \(x\le1\), the only range needed. The result is uniform for an arbitrary fixed initial vector.
+
+\subsection{Applying the estimates to connected leaves}
+
+Use \transition{B} Sections 2--3 and the complete-pattern comparison of \partnote{E} Sections 2--3. Recall that a connected leaf $B$ has duration \(t_B\), relative count \(h_B\) and weight
+\[
+        X_B=(C_3 r_n)^{h_B}
+             \mathbb E_{f\mid B}\,\mathbb E_x |A_B(x)|^2,
+\]
+where \(A_B\) is the scalar nonreturn factor. The first-history averaging at all sites of no difference uses the conditional law given equality. We claim for any fixed \(D_0\) and \(\eta>0\) that for \(n^{-1}\le x\le1\),
+\[
+    \sum_{\substack{h_B\le D_0\\t_B>M}}X_B
+            \le C e^{-b_1M}+C x                                  \tag{14}
+\]
+outside probability bounded by a polynomial in $n$ times \(e^{-b_2 n^{1-\eta}x}\), provided \(n^{1-\eta}x\) dominates \(\log n\). The sum may be restricted to any desired duration range.
+
+First sample a common background Pauli independently at every site-time, from its law at equality. Absorb it into the original gates. For fixed background the transformed gates are still independent Haar. At the differing sites retain only the cases with identity background, dividing by their probability. This costs at most a constant at each such site since the identity probability is \(1-O(n^{-2})\). Conditional on a nonidentity relative axis, the two extra individual labels at that site must differ. Their joint weight including \(C_3 r_n\) is bounded by \(C/n\) if exactly one is nonidentity and by \(C/n^2\) if both are nonidentity. This follows directly from the original pair probabilities divided by the equal-label probability. Thus the positive weight is bounded by the product of the individual weights \(u=u_0/n\) for a fixed large \(u_0\). After this comparison drop the restriction on the background at those sites, using nonnegativity. The two paths use at most \(D_0\) individual labels each. Any phases in the common absorption cancel in the squared test.
+
+Consequently the left side of (14) is bounded by the conditional average of a constant times the sum in (13) for the three types of factors. Dropping connectedness and enlarging the allowed paths is valid for this bound. The input boundary uses the forward calculation from the input vector. For the output use the reversed propagation from the output vector, with the first reversed label allowed immediately at the boundary. Common background labels can be combined with an adjacent full matching, including at a reversed endpoint by the original order of absorption. At the opposite end any extra clean conjugation before taking trace is immaterial. The closed factors use the forward calculation from \(I/d\), or its adjoint with reversed order. The scalar test normalizations agree because the closed or output factor starting at I uses normalized trace or a basis expectation, respectively. A particular labelled path of one type determines its leaf including duration, direction up to a fixed flag, and terminal status. Only a fixed multiplicity is needed. In the output case also average the bound over the independently uniform computational vector.
+
+Finally the deterministic upper bound for the random variable before background and vector averaging is polynomial in $n$ by the count limit and the trace norm estimate. Integrate its excess over (13) and use Markov at accuracy $x$ for the conditional average over the background and vector. This proves (14), including the polynomial prefactor, without any union over all background histories or basis vectors.
+
+\subsection{Conclusion}
+
+Choose \(R=\lfloor n^{1/2-\epsilon}\rfloor\), \(\eta=\epsilon/2\) and \(x=n^{-1/2-\epsilon/2}\). Then \(n^{1-\eta}x=n^{1/2-\epsilon}\). Use \partnote{E} (8) solely for the leaves with \(h_B>D_0\), \(t_B\le R\), choosing the fixed \(D_0\ge3\) so large that \(2\epsilon(D_0+1)>1\). With probability at least \(1-C e^{-b R}\) their total weight is
+\[
+       O_{D_0}\big(n^{1-D_0}+(R^2/n)^{D_0+1}\big)=o(n^{-1/2}).
+\]
+Indeed the first terms there sum a geometric series starting at \(h=D_0+1\), then a summable polynomial times the exponential decay in the dyadic $T$. The second terms sum at each scale to at most \(C_{D_0}(R/T)(T^2/n)^{D_0+1}\) up to time \(2R\).
+
+For the bounded counts use (14). With \(K_0\) sufficiently large its upper bound is \(o(\delta)\). The short leaves of duration at most $M$ that are neither boundary singletons nor closed pairs have deterministic total weight \(O_{D_0}((1+M)^{C_{D_0}}/n)\) by the connected placement count of \transition{B}. Indeed a connected boundary leaf has one free spatial start and any closed leaf one free time and space start, the rest costing polynomial in $M$ at bounded count. Thus all leaves exceptional in the sense of \partnote{E} (7) have total weight \(o(\delta)\). The total weight of the remaining leaves is bounded outside the same order of exceptional probability, by (8) there with its minimum allowed counts and \(R^2/n\le1\).
+
+We spell out the remaining comparisons to track the probability scale. The exponent \(P_M\) is bounded outside probability \(C(1+M)\exp[-b n/(1+M)^6]\) by \partnote{F} Section 1. Since \(M=O(\log n)\) and \(R/n\le n^{-1/2-\epsilon}\), all the Poisson incidence bounds \(C(1+M)^J(R+1)/n\) are \(o(\delta)\). For the complete good patterns in \partnote{E} Section 2 force gaps longer than $R$ idle. The resulting squared norm is \(e^{P_M}+o(\delta)\) by the deterministic atom comparison there. For the other complete patterns keep just assignments of active duration at most $R$. Their squared norm is \(o(\delta)\) by the unordered collection bound of \partnote{E} Section 3 using the exceptional-leaf estimate just proved. No cross term occurs between the two complete pattern families. The omitted amplitude sum has mean squared norm \(O(e^{-b R})\) by \partnote{D} (L2). Its norm is \(o(\delta)\) outside probability \(C e^{-b'R}\) by Markov. Finally (L2) replaces $Q$ by \(C/w\) with exponentially small probability of error larger than \(n^{-1}\). These estimates give (1).
+
+For the moderate-deviation claim, use (1) in \partnote{F} Section 1 at the new speed $h$. The later steps of that note use no additional restriction \(h=o(\sqrt{n\delta})\). Its prescribed-band comparison may require a larger fixed \(K_0\) after choosing the band width. Every argument above remains valid on increasing that constant. This proves the stated extension.
+
+The comparison controls sequences of polynomial speeds strictly below \(n^{1/2}\). The count limit depends on \(\epsilon\), so the argument does not extend by taking \(\epsilon\) to zero with $n$.
+
+\end{document}

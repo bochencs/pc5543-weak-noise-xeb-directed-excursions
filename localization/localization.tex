@@ -1,0 +1,713 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=0.95in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{microtype,booktabs,graphicx,xcolor,fancyhdr,titlesec}
+\usepackage[bookmarksopen=true,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{122D44}
+\definecolor{teal}{HTML}{006861}
+\definecolor{muted}{HTML}{436375}
+\hypersetup{linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Localization of noisy output scores},pdfsubject={Noisy periodic Haar brickwork}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Localization of noisy output scores}
+\fancyhead[R]{\small\sffamily\color{muted}Sample complexity}
+\fancyfoot[L]{\small\sffamily\color{muted}Physics Commons PC-5543 \quad 21 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{teal}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\setlength{\parskip}{3.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\issue}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+
+\begin{document}
+\thispagestyle{empty}
+{\small\bfseries\sffamily\color{teal}QUANTUM INFORMATION \hfill PC-5543 \ \ / \ \ ADDENDUM}\par
+\vspace{8pt}
+{\fontsize{22}{26}\selectfont\sffamily\bfseries\color{ink}\raggedright
+Localization of noisy output scores\\in random quantum circuits\par}
+\vspace{6pt}
+{\large\sffamily\color{muted}A uniform obstruction at every sample count\par}
+\vspace{9pt}
+
+Take any $0<\gamma_0<1$, $c>0$ and $0<\delta<1$. Consider an even ring of $n$ qubits initially in $|0^n\rangle$, $L=\lceil cn\rceil$ alternating nearest-neighbor perfect matchings of independent Haar two-qubit gates, each matching followed by single-qubit depolarization on every wire. Write $s=1-\gamma$, $t=s^2$, for $\gamma_0\le\gamma<1$. Given the gates let $q$ be the noisy computational-basis law, $C=\mathbb E_{\rm unif}(2^n q-1)^2$ and $m=\mathbb E_U C$. For $k$ independent draws from $q$ on that same circuit let $P_k$ be the joint probability that the sample average of $2^n q-1$ is at least $(1-\delta)m$.
+
+For some $\epsilon,a>0$, uniformly in this noise range and all integers $k\ge1$ chosen before the gates, for all sufficiently large even $n$,
+\[
+ \begin{split}
+ P_k&\le 1-\epsilon,\\
+ P_k&=\mathbb E_U\overline\Phi\big((1-\delta)m\sqrt{k/C}\big)
+                      +O(k^{-a}+e^{-an}).
+ \end{split}                                                     \tag{1}
+\]
+Here $\overline\Phi$ is the standard normal upper tail. In particular the upper limit is at most $1/2$ whenever $k\to\infty$. The proof upgrades the sublinear degree cutoff and subsequence result of Part P of \emph{The noise transition of collision statistics in random quantum circuits} to a uniform exponential tail for the relative squared norm at high degrees. For completeness Appendix A reproduces the positive transfer and separation estimate (A) from Part E of that supplement. Appendix B treats decreasing noise for $n\gamma$ sufficiently large. In particular if $n\gamma\to\infty$, no number of samples gives exponentially small failure in $n$. Appendices C and D supply the remaining estimates for that extension.
+
+\section{Two-qubit projections}
+
+Equip traceless Hermitian two-qubit matrices with the real Euclidean norm $\|H\|^2=\operatorname{Tr}(H^2)/4$. For $\|H\|=1$, apply one Haar conjugation and let $F,F'$ be the squared projection lengths on the three singleton Paulis on the respective sides. For any specified singleton Pauli on the first side let $X$ be its coefficient. By local unitary invariance $X^2$ has the law of $F Z^2$ for $Z$ uniform on $[-1,1]$ independent of $F$.
+
+Here is a derivation of the moment bounds, including the inverse moment used in Part P and in review \issue{1273}. On $\bigwedge^2\mathbb C^4$ the anti-linear Hodge star given by the Hermitian form and a unit volume element squares to one. Equivalently it exchanges each pair of complementary coordinate wedges with the sign of their concatenation, conjugating coefficients. The fixed real form has dimension six, is preserved by $\mathrm{SU}(4)$, and the induced group action has image $\mathrm{SO}(6)$. Indeed for eigenvalues $\lambda_i$ of $H$ the infinitesimal action $D(iH)$ on the complexification has eigenvalues $i(\lambda_i+\lambda_j)$, $i<j$. The derivative is injective, and both Lie algebras have dimension 15, giving surjectivity by connectedness. Haar therefore maps to Haar. Scalar phases in the original conjugation have no effect.
+
+The skew matrix $A=D(iH)/2$ has squared bivector norm
+\[
+  \operatorname{Tr}(A^*A)/2=\sum_{i<j}(\lambda_i+\lambda_j)^2/8
+          =\operatorname{Tr}(H^2)/4.
+\]
+A Pauli with eigenvalues $1,1,-1,-1$ maps to a simple unit bivector. By equivariance and polarization, $X$ has the law of $(Au,v)$ for a uniform orthonormal pair in $\mathbb R^6$. Thus $X^2$ has law $|Au|^2 B$, $B\sim\mathrm{Beta}(1/2,2)$ independent, by conditioning on $u$. In skew canonical coordinates $|Au|^2=\sum_{i=1}^3 p_i T_i$ for nonnegative $p_i$ summing to one, where each $T_i$ is the sum of two coordinate squares of $u$ and has law $\mathrm{Beta}(1,2)$. Jensen gives
+\[
+ \mathbb E\log|Au|^2\ge-3/2,\qquad \mathbb E|Au|^4\le 1/6.
+\]
+Since $\mathbb E\log B=-8/3$, $\mathbb E B^2=3/35$, we get $\mathbb E\log X^2\ge-25/6$ and $\mathbb E X^4\le 1/70$. Also $\mathbb E X^2=1/15$. Dividing moments by those of $Z^2$ and subtracting $\mathbb E\log Z^2=-2$ gives
+\[
+ \mathbb EF=1/5,\qquad \mathbb E\log F\ge-13/6,\qquad
+ \mathbb EF^2\le1/14.                                             \tag{2}
+\]
+Moreover $\mathbb E|X|^{-1/2}\le K$ uniformly, by convexity of $x^{-1/4}$ and the finite negative quarter moments of $T_i,B$. The same inverse estimate holds for the ratio of outgoing to incoming Euclidean norms when contracting one index of any real tensor against the indicated random row. Average the squared scalar ratios over nonzero slices with weights proportional to squared slice lengths and use Jensen. For specified rows on $r$ independent active gates, successive conditioning gives $K^r$.
+
+Write $a_0=114/1000<e^{-13/6}$. For $A\ge B\ge0$ define
+\[
+ G(A,B)=\max\left\{a_0 A+(1-a_0)B,\
+       \left[B^{11}\left(\frac{5A+9B}{14}\right)^{14}\right]^{1/25}\right\}.
+\]
+Then
+\[
+ \exp\mathbb E\log\big(AF+B(1-F)\big)\ \ge\ G(A,B).                \tag{3}
+\]
+First apply convexity of $\log(B+(A-B)e^x)$ to $\log F$. For the second bound take $B>0$, $z=(A-B)/B$. The function $\log(1+zf)/f=\int_0^z(1+uf)^{-1}\,du$ is convex decreasing. Under size bias by $F$ the mean of $F$ is at most $5/14$ by (2). Therefore $\mathbb E\log(1+zF)\ge(14/25)\log(1+5z/14)$. The second bound at $B=0$ is trivial. For the union of the two singleton classes, $\exp\mathbb E\log(F+F')\ge 2a_0$ by the arithmetic-geometric mean inequality. Thus the first bound in (3) applies there with $2a_0$ replacing $a_0$.
+
+For arbitrary tensors with extra real indices the same assertions apply to squared output fractions. This follows by concavity of log over the slice weights. For two independent gates mark a prescribed singleton side of each as inward. Assign squared weights $A,B,D$, with $A\ge B\ge D\ge0$, to outputs with respectively two, one, zero inward marks. On every unit input tensor the geometric mean of the weighted squared norm is at least
+\[
+                     G\big(G(A,B),G(B,D)\big).                    \tag{4}
+\]
+Indeed condition on the second gate and split into its two classes. The first gate gives geometric bounds $G(A,B)$ and $G(B,D)$ on the respective squared norm ratios. Convexity of log-sum-exp combines them with their class masses. Apply (3) to the second gate. Zero weights and zero classes follow by limits or omission.
+
+\section{A lower estimate for a localized part of the norm}
+
+Let $v_{i,P}=\operatorname{Tr}(\rho_i P)$ for nonidentity Pauli strings after layer $i$. Put $w_i=s^{-i}v_i$. A step of this real vector evolution consists of the orthogonal conjugation followed on weight $r$ by $s^{r-1}$. In particular the norm does not increase. Write $D_L=\|\Pi_{\rm diag}w_L\|^2=s^{-2L}C$. The filtration $\mathcal F_i$ records all gates through step $i$.
+
+Group strings by the exact set of occupied pairs in the next matching. This set is unchanged by that matching's conjugation and damping, so different input groups have disjoint outputs. The span $j$ is the length in pair positions, including gaps, of the shortest cyclic arc covering that set. For $j\le4$ it is unambiguous on a large ring. Fix $1\le d\le4$, $h_1=1$, ratios $x_j=h_{j+1}/h_j\in(0,1)$ for $j<d$, and $x_d=0$, with all $h_j=0$ for $j>d$. Put
+\[
+                     A_i=\sum_P h_{j(P)}w_{i,P}^2.
+\]
+Here $j(P)$ uses the matching of layer $i+1$. Initially $A_0\ge1$.
+
+For an input group of span one, the singleton outputs have new span one and doubles have span two. The geometric lower bound for the ratio of outgoing to incoming weighted squared norm is $b_1=2a_0+(1-2a_0)t x_1$. For $2\le j\le d$, mark the inward singleton side on each extremal pair. Any other nonempty output on that pair includes the outward site. Thus the new span is $j-1,j,j+1$ when respectively two, one, zero marks occur. This includes the merger into a common pair at $j=2$. The damping on squared norm is bounded below in those cases by $t^{2j-3},t^{2j-2},t^{2j-1}$ since at most $j-2$ interior pairs can be active. Applying (4), with homogeneity of $G$, gives the lower bound
+\[
+ b_j=\frac{t^{2j-3}}{x_{j-1}}
+        G\big(G(1,t x_{j-1}),\ t x_{j-1}G(1,t x_j)\big).
+                                                                    \tag{5}
+\]
+Interior gates preserve the Euclidean norm before damping and may be absorbed into the extra tensor indices.
+
+Use the finite choices in Section 3, where $d>1$ only for $t\ge0.8$. If $b_-$ lies uniformly strictly below $b=\min_{1\le j\le d}b_j$ and stays bounded away from zero, some common $0<p\le1/4$ gives
+\[
+ \mathbb E\big[(A_i/A_{i+1})^p\mid\mathcal F_i\big]\le b_-^{-p}.
+                                                                    \tag{6}
+\]
+In detail, each group's output ratio $Y$ is bounded above by a fixed constant since the positive weights are on a finite list. Its negative quarter moment is uniformly bounded. For $j=1$ retain a specified singleton Pauli, and for $j\ge2$ contract each extremal pair against one specified inward singleton row, keeping all interior indices. The retained damping and new weight are bounded below by fixed positive constants. Apply the tensor inverse estimate from Section 1. Hence $\mathbb E Y^{-p}\le 1-p\log b+O(p^2)$ uniformly for $p\le1/8$, by Taylor expansion and the negative quarter moment. Choose $p$ sufficiently small. Combine groups by Jensen with weights proportional to their input weighted squared norms, discarding additional nonnegative outputs from groups with zero initial weight. This proves (6) and inductively $A_i>0$ almost surely.
+
+\section{Comparison with two separated sites}
+
+For the ordinary, unnormalized squared coefficients, an occupied pair gives left singleton, right singleton, or double with Haar-averaged weights $t/5,t/5,3t^2/5$. Empty pairs stay empty. Right Pauli signs kill crossed inputs and the squared row entries on the nontrivial block have common mean $1/15$. These rules also evaluate mean squared norms after any sequence of deterministic coordinate restrictions between layers, from any fixed starting vector. Write $q_B$ for the total remaining mass on the line after $B$ steps from a singleton. By Appendix A.1, $\lambda(t)=\lim_B q_B^{1/B}$ exists and for $0<t<1$ the weight $u_B$ from a singleton to any singleton satisfies $u_B\ge a(t)\lambda(t)^B$ with $a(t)>0$.
+
+Test this transfer on the function $4^{1-j}$ of the next matching's span on the line. At $j=1$ the one-step ratio is $t(8+3t)/20$. At $j\ge2$ each inward boundary contributes $2t/5$, each outward boundary $(t+3t^2)/10$, and interior pairs have total weight at most one. The ratio is at most $t^2(5+3t)^2/100$. Since the test equals one on every singleton, iteration bounds $u_B$ by the larger ratio to power $B$. Taking roots gives
+\[
+ \lambda(t)^2/t\le U(t)
+       =t\max\{(8+3t)/20,\ t(5+3t)^2/100\}^2.                    \tag{7}
+\]
+
+The following table uses $10^3t$ and $10^3x_j$. The last two columns give a lower bound for $10^6 b$ and an upper bound for $10^6 U$ throughout the row.
+\[
+\begin{array}{rrlrr}
+ \toprule
+ 10^3 t_{\min}&10^3 t_{\max}&10^3 x&\lfloor 10^6 b_{\rm low}\rfloor&\lceil 10^6 U_{\rm high}\rceil\\
+ \midrule
+ 0&800&0&228000&216320\\
+ 800&860&100,0&246472&240664\\
+ 860&910&100,0&277553&269056\\
+ 910&930&190,75,40,0&303555&296210\\
+ 930&950&190,75,40,0&330092&325574\\
+ 950&970&190,75,40,0&358332&357291\\
+ 970&979&240,105,55,0&374022&372370\\
+ 979&987&240,105,55,0&389015&386209\\
+ 987&994&240,105,55,0&401934&398664\\
+ 994&1000&240,105,55,0&412168&409600
+\\\bottomrule\end{array}
+\]
+Both functions are nondecreasing in $t$ for fixed ratios. Evaluate (5) at the left endpoint, rounding every 25th root down to a multiple of $10^{-7}$ by integer powering. Evaluate (7) at the right endpoint. The companion \code{check_localization.py} uses only rational arithmetic and also checks the degree-13 Taylor lower bound for $e^{-13/6}$. In each row take $b_-$ equal to the tabulated lower bound in original units minus $1/4000$, and take $b_+$ equal to the upper bound plus $1/4000$. Then
+\[
+                  \lambda(t)^2/t < b_+ < b_- < b.                 \tag{8}
+\]
+Use either applicable row at shared endpoints.
+
+\section{An exponential tail relative to the observed norm}
+
+Write $t_*=(1-\gamma_0)^2<1$. All constants from now on may depend on $\gamma_0,c$. We show that for some $K,\kappa>0$ and all integers $M\ge0$,
+\[
+  \mathbb E_U\frac{\|\Pi_{>M}\Pi_{\rm diag}w_L\|^2}{D_L}
+                       \le K e^{-\kappa M},                         \tag{9}
+\]
+where $\Pi_{>M}$ keeps strings on more than $M$ sites. The ratio uses the actual final norm of that circuit.
+
+\subsection{Blocks outside a bounded arc}
+
+For $1/10\le t\le t_*$ choose a block length $B$ with
+$q_B^2/t^B\le b_+^B$. By (8) this can be done with strict inequality. Only a finite menu of lengths is needed by continuity of $q_B$ for each fixed $B$ and compactness separately on each closed table row. A string is called compact if its support fits inside $R=6B+10$ consecutive sites. A noncompact support contains two sites of cyclic distance greater than $2B+2$. Otherwise the ball of that radius around any one occupied site would suffice. Their first $B$ cones are disjoint. As in Appendix A.1, ordinary squared mass survival starting there is at most $q_B^2$. Indeed sample independent nonempty pair outcomes with the three weights divided by their sum. Use the same draws for all starting supports, multiplying the path weight by that sum per active pair. Inclusion is preserved, so retaining only the two sites increases survival, and the two cones evolve independently. The ring is sufficiently large for these cones to agree with the line. Normalization costs $t^{-B}$, giving survival at most $b_+^B$ for $w$.
+
+For $0<t<1/10$ take $B=1$ and call a string compact exactly when its next matching span is one. Put $R=2$. Every other string uses at least two active pairs, so the one-step squared survival after normalization is at most $t\le b_+$. In this case the compact set depends on the layer parity.
+
+It follows that a vector supported outside the compact set and evolved for $h$ layers with all intermediate strings outside this set has expected squared norm at most $K b_+^h$ times its initial squared norm. Apply the preceding estimate in each complete block, using the positive squared transfer of Section 3 to discard restrictions within blocks. Use norm contraction on the remainder. This works conditionally on the starting vector and its past. With a compact starting vector and the same intermediate restrictions one omits the first layer of the estimate, costing only another fixed factor.
+
+\subsection{From any bounded arc to the diagonal norm}
+
+Let $B_i$ be the squared norm of $w_i$ restricted to compact strings. For some bounded integer $J$,
+\[
+ \mathbb E[(B_i/A_{i+J})^p\mid\mathcal F_i]\le K
+                          \qquad(i+J\le L-1).                       \tag{10}
+\]
+At $t<1/10$, $J=0$ works because $B_i=A_i$. Otherwise take $J=2R+6$. For each compact input string $P$ choose in advance a sequence of Pauli strings from $P$ to a singleton in $J$ steps, requiring exactly one specified singleton axis output per active pair at each step. Such a route exists by the matching center construction in Appendix A.1. More explicitly, on a lift to the line the possible centers in the next matching are one site left and right of the current center. After $J-1$ steps the reachable centers from all the initially occupied pairs have a common point, since they have the same lattice parity and initial range at most $R+1$. At each step choose for each active center one successor still able to reach that point. Merging creates no conflict. At the last step the sole active pair outputs a singleton.
+
+For any step on this route, the prescribed output coefficient receives contributions only from the full input group of the same active pairs. That group's norm dominates the absolute value of the prescribed input coefficient. Hence the conditional negative $p$ moment of the ratio of squared coefficients is bounded by a constant, by the tensor estimate of Section 1. The number of gates in this contraction is bounded by $R$, and the squared damping costs at worst $t^{R-1}$ with $t\ge1/10$. Starting from a nonzero coefficient all designated coefficients are thus nonzero almost surely. Iterating conditionally gives
+\[
+  \mathbb E\left[\left(\frac{w_{i,P}^2}{w_{i+J,f(P)}^2}\right)^p
+                    \,\middle|\,\mathcal F_i\right]\le K
+\]
+for the designated final singleton $f(P)$. No assertion about a single trajectory dominating a possibly cancelling sum is needed. All amplitudes here are actual coefficients. Each terminal singleton has bounded multiplicity under $f$, since the entire initial support must lie within $J$ sites of its location. Thus $\sum_P w_{i+J,f(P)}^2\le K A_{i+J}$ over compact $P$. Apply Jensen with weights $w_{i,P}^2/B_i$, omitting zero terms, to obtain (10).
+
+At $i=L-1$ take all groups with positive $h_j$ and retain one output with $Z$ on one specified leg of each occupied pair. These outputs are distinct and diagonal. There are at most four occupied pairs per group, and only one at $t<1/10$. The same inverse estimate and Jensen now give $\mathbb E[(A_{L-1}/D_L)^p\mid\mathcal F_{L-1}]\le K$, in particular $D_L>0$ almost surely. Iterate (6) between these two comparisons. By conditioning at the cut times,
+\[
+ \begin{aligned}
+ \mathbb E[(B_i/D_L)^p\mid\mathcal F_i]&\le K b_-^{-p(L-i)}
+                       &&(i+J\le L-1),\\
+ \mathbb E[D_L^{-p}]&\le K b_-^{-pL},
+ \end{aligned}                                                      \tag{11}
+\]
+the latter using $A_0\ge1$.
+
+\subsection{Last visits}
+
+Decompose the vector $\Pi_{>M}\Pi_{\rm diag}w_L$ by the last compact visit at times $0,\ldots,L-1$, including a separate term for no visit. This is an exact expansion of the linear evolution by complementary coordinate projections. The term $Y_i$ with last visit at $i$ starts with the entire compact projection of $w_i$, then forbids compact strings at times $i+1,\ldots,L-1$. For $h=L-i$, Section 4.1 gives
+\[
+                    \mathbb E[\|Y_i\|^2\mid\mathcal F_i]\le K b_+^h B_i.
+\]
+Every initial compact support lies in an arc of $R$ sites and spreads at most one site each way per step, so $Y_i=0$ if $M\ge R+2h$. Take $M\ge R+2(J+1)$, as smaller values can be handled by a larger constant. For the remaining $i$, (11) applies. Put $z=p/(1+p)$ and $\rho=b_+/b_-<1$. Conditional Hölder on $\|Y_i\|^2/B_i$ and $B_i/D_L$ gives
+\[
+                    \mathbb E(\|Y_i\|^2/D_L)^z\le K \rho^{zh}.     \tag{12}
+\]
+
+For the no-visit term $Y_*$ one needs to control the initially exponential number of coefficients. For a fixed initial segment of $D$ layers each allowed support path $S_0,\ldots,S_D$ satisfies
+\[
+  \sum_{j=1}^D |S_j|\ge H_D|S_0|/3,\qquad H_D=\sum_{j=1}^D1/j.
+\]
+Indeed each initial site has a descendant at step $j$ and a site then has at most $2j+1$ possible ancestors. The normalized squared damping on the segment is thus at most $t_*^{-D} t_*^{H_D|S_0|/3}$, since its exponent in $t$ is also nonnegative. The undamped mean squared transition preserves total mass. Initially one coefficient per nonempty support is one and all others vanish. Ignoring restrictions in this first segment in the positive transfer and estimating all subsequent blocks outside the compact set gives
+\[
+ \mathbb E\|Y_*\|^2\le K b_+^{L-D} t_*^{-D}(1+t_*^{H_D/3})^n.
+\]
+Choose a fixed $D$ so that $\log(1+t_*^{H_D/3})<-(c/2)\log\rho$ for every row. This is possible uniformly by the finite table. Now (11) and Hölder give $\mathbb E(\|Y_*\|^2/D_L)^z\le K e^{-\kappa_1 n}$ for some $\kappa_1>0$.
+
+Since $2z\le1$, the triangle inequality and subadditivity at power $2z$ sum these bounds without a factor of $L$. Sum (12) for $h>(M-R)/2$ as a geometric series. This bounds the expected $z$ power of the ratio in (9) by $K e^{-\kappa M}$ for $M\le n$ after adjusting constants. The ratio itself is between zero and one, and vanishes for $M>n$. This proves (9).
+
+\section{Sampling}
+
+For a uniform bit string $y$ let $T(y)=(2^n q(y)-1)/\sqrt C$. It is a centered Walsh polynomial of norm one, with coefficients equal to the diagonal nonconstant Pauli coefficients divided by $\sqrt C$. Write $W$ for its degree at most $M$ projection and $e_M=\|T-W\|_2^2$. By (9), $\mathbb E_U e_M\le K e^{-\kappa M}$. Let $V,Y$ be the sums of $T,W$, respectively, on $k$ independent uniform strings divided by $\sqrt k$. On each circuit $Y$ is the degree at most $M$ projection of $V$ and $\mathbb E_{\rm unif}(V-Y)^2=e_M$.
+
+As in Part P Section 3, any degree at most $M$ polynomial $f$ on the uniform cube satisfies $\mathbb E f^4\le9^M(\mathbb E f^2)^2$. This follows by induction on the dimension, writing $f=g+\epsilon h$ in the last sign and using Cauchy--Schwarz on $6\mathbb E g^2 h^2$, with $h$ of degree at most $M-1$. Take $M$ fixed large enough that $e_M\le1/4$ on at least half the circuits. On those circuits $\mathbb E_{\rm unif} VY\ge3/4$. For $R_0=4\cdot 3^M$,
+\[
+  \left|\mathbb E_{\rm unif} VY{\bf1}_{|Y|>R_0}\right|
+       \le (\mathbb E_{\rm unif}Y^4/R_0^2)^{1/2}\le1/4 .
+\]
+Thus $\mathbb E_{\rm unif}|V|\ge1/(2R_0)$, and centering and Cauchy--Schwarz imply $\Pr_{\rm unif}(V<0)\ge1/(16R_0^2)$. This is a strict failure for every positive target and every $k$.
+
+For the normal approximation take $M=\lfloor(\log k)/(4\log 3)\rfloor$. Discard circuits with $e_M>1/2$ at cost at most $2\mathbb E_U e_M$. On each other circuit the variance of $W$ is $1-e_M$, and $\mathbb E_{\rm unif}|W|^3\le3^M$ by Cauchy--Schwarz. By Berry--Esseen the Kolmogorov distance of $Y$ from standard normal is at most $K(3^M/\sqrt k+e_M)$, using boundedness of the normal density times its argument for the variance correction. Replacing $Y$ by $V$ costs at most $K u+e_M/u^2$ in the resulting bound for any $u>0$, by Chebyshev and the normal interval bound. Take $u=e^{-\kappa M/3}$. Averaging the resulting bounds gives error $O(k^{-a})$ for some $a>0$, uniformly even at circuit-dependent non-strict thresholds by continuity of the normal law.
+
+Finally, for $km\le1$ the total variation distance from $k$ uniform draws to $k$ actual draws is at most $\sqrt{kC}$ conditionally on the gates. The one-shot squared distance between square roots of the densities is at most $C$, tensorization costs at most $k$, and total variation is bounded by that square-root distance. By (A) in Appendix A, $\mathbb E_U\sqrt{C/m}\le e^{-\eta n}$, so the averaged cost is exponentially small. The threshold for $V$ is $(1-\delta)m\sqrt{k/C}$. For $km\ge1$ Appendix A.7 gives exponentially small actual success, and the proposed normal tail is exponentially small on average by $\overline\Phi(x)\le1/x$ for $x>0$ and the same bound (A). This proves (1).
+
+The proof of (1) uses a strictly positive lower bound on $\gamma$. In particular the finite block menu and the initial segment length in Section 4 need not stay bounded as $\gamma_0$ decreases to zero. Appendix B gives an explicit dependence on $\gamma$ in the range $n\gamma\ge A$ for a sufficiently large constant $A$.
+
+\clearpage
+\appendix
+\section{Separation of the typical score and its mean}
+This appendix uses the ensemble and notation introduced on page 1, with local equation letters. Set $s=1-\gamma$ and $t=s^2$. For every $\gamma_0>0$ and every fixed $c>0$, uniformly for $\gamma_0\le\gamma<1$,
+\[
+       0<m,\qquad
+       \mathbb E\sqrt{C/m}\le e^{-\eta n}                         \tag{A}
+\]
+for some $\eta>0$ and all sufficiently large even $n$. In particular the relative tail at each fixed accuracy in $(0,1)$ tends to one exponentially fast. The proof extends the singleton-tube strategy attributed to Asagiri \issue{1262} and discussed in \issue{1273}. The latter review handles $s=o(1)$, with a perturbative cutoff for the contraction estimate. Here multiple supports inside each block are treated by an exact positive transfer and its return law. We also give a uniform high-sample obstruction below.
+
+\subsection{Renewal for the positive transfer}
+
+Use the ordinary Hermitian Pauli coordinates $v_P=\operatorname{Tr}(\rho P)$, omitting identity, and write $v_S$ for the vector with support exactly $S$. With this normalization $C=\sum_{P\text{ diagonal},\,P\ne I} v_P^2$ at the end. At one noisy matching the vector transform is the real orthogonal conjugation matrix followed by multiplication by $s^{|P|}$ in each coordinate, with $|P|$ the support size. On squared coefficients averaged over the matching, each nonempty pair gives the left singleton, right singleton or both with weights
+\[
+                         t/5,\quad t/5,\quad 3t^2/5.
+\]
+Empty pairs stay empty. Indeed averaging over right Pauli signs kills crossed input terms. Haar conjugation mixes the 15 nonidentity Paulis uniformly in mean square. Given the output support the axes are uniform. This defines a substochastic transition $K$ on finite nonempty supports.
+
+For now fix $0<t<1$ and work on the infinite line. Use alternating perfect matchings. For time-homogeneous notation translate by one site after every matching, returning the matching to the original parity. Physical positions and distances below undo these translations. Put
+\[
+     p=(2t+3t^2)/5,\qquad q_j=(K^j{\bf1})(\{0\}),\qquad
+     \lambda=\inf_{j\ge1}q_j^{1/j}.
+\]
+All singleton starts have the same survival $q_j$, including either parity of the first bond. Every start has survival at most $q_j$. Indeed given a current nonempty pair, draw one of the three outputs using the displayed weights divided by $p$, independently at all pairs and times, and give the path weight $p$ per active pair. Subset inclusion is preserved under the same draws. This also shows that a start with two sites at distance $>2j+2$ has survival at most $q_j^2$, by disjointness of their first $j$ cones. Consequently $q_{i+j}\le q_iq_j$ and
+\[
+             0<2t/5\le \lambda=\lim q_j^{1/j}\le p<1 .
+\]
+The lower bound uses paths that stay at singleton supports.
+
+There is a function $h$ with $0<h\le1$, equal to 1 on every singleton, and $Kh=\lambda h$. To see this, normalize
+$\sum_{j\ge0} x^{-j}K^j{\bf1}$ by $\sum_{j\ge0}x^{-j} q_j$ and take a pointwise subsequential limit along $x\downarrow\lambda$. The denominator diverges because $q_j\ge\lambda^j$. Each row has finite support, so the resolvent equation gives the eigenfunction. Positivity follows since every finite support can reach a singleton. For example in the graph of successive matching centers each center sends to one neighboring center with positive probability. Route all centers in an interval to a common later center, merging paths on contact, then output one singleton. A set of diameter $d$ can do this within $2d+6$ steps. Equivalently one may use all centers in the backward cone of a prescribed center and choose for each a successor still in that cone.
+
+Let $R(S,T)=K(S,T){\bf1}_{|T|>1}$. For some $C_1<\infty$ and $\mu<\lambda$,
+\[
+         \sup_S R^j{\bf1}(S)\le C_1\mu^j .                         \tag{B}
+\]
+Here is a direct uniform proof. Choose a large integer $r$, $D=10r$. For diameter $>3r$,
+\[
+      \lambda^{-D}K^D{\bf1}(S)\le \lambda^{-D}q_r^2q_{D-r}<1/2
+\]
+since $\log q_j=j\log\lambda+o(j)$. For diameter $\le3r$, there are finitely many starting shapes up to translation by two, and every one can be at a singleton at step $D$ with positive probability. Therefore $\lambda^{-D}R^D h\le h-\kappa$ there for some $\kappa>0$. Everywhere $\lambda^{-D}R^D h\le h$. Choose a sufficiently small fixed $\varepsilon>0$. On the bounded diameters the gain $\kappa$ absorbs $\varepsilon\lambda^{-D}q_D$, and outside them the constant term contracts by at least half. Hence
+\[
+        \lambda^{-D}R^D(h+\varepsilon)\le (1-\kappa')(h+\varepsilon)
+\]
+uniformly, with $\kappa'>0$. Iteration gives (B).
+
+For singleton visits one has $K^j(S,\{|T|=1\})\le\lambda^j$ by $h$. Split by the last visit at a positive time, adding the no-visit term (B). This gives $q_j\le C_2\lambda^j$. Write $u_j$ for the weight of paths from a singleton to any singleton in $j$ steps. There is also a constant $a>0$ such that
+\[
+                   a\lambda^j\le u_j\le\lambda^j.                  \tag{C}
+\]
+Indeed, from a singleton the total weight $q_j\ge\lambda^j$ with last visit more than $M$ steps before the end contributes at most $C_1\lambda^j\sum_{\ell>M}(\mu/\lambda)^\ell$, counting also the initial visit. For large fixed $M$ this is at most $\lambda^j/2$. Hence $\sum_{i=0}^{\min(j,M)} u_{j-i}\ge\lambda^j/2$ and $u_j\ge (2t/5)^i u_{j-i}$ gives (C).
+
+\subsection{A strict derivative for a uniform local change of measure}
+
+On one gate let $\mathcal S$ be the six single-site pair Paulis and
+\[
+ F(U)=\tfrac16\sum_{P,Q\in\mathcal S}
+              \left(\tfrac14\operatorname{Tr}(QUPU^*)\right)^2,
+ \qquad V=\operatorname{Var}(F)>0 .
+\]
+We have $0\le F\le1$, the mean is $2/5$, and $F(I)=1$. Tilt Haar by density
+$1-e(F-2/5)$ for $0\le e\le e_0$ small. It is invariant under left and right local unitaries and swaps. Second moments are still diagonal in the individual input and output Pauli axes, by signs. Before noise, the total probabilities of a singleton output for a fixed singleton input and for a fixed two-site input are respectively
+\[
+                     p_1=2/5-e V,\qquad p_2=2/5+2e V/3 .
+\]
+Indeed uniformity within each class follows by the symmetries, and $6p_1+9p_2=6$ follows from orthogonality of conjugation. The law within each output class is uniform. All individual nonempty to nonempty transitions are positive. Let $K_e$ be the resulting support transition with noise included.
+
+We claim for some $a_1>0$, all $B$ and all $S$,
+\[
+                 K_e^B{\bf1}(S)\le 2 q_B e^{-a_1 e B}.           \tag{D}
+\]
+It suffices to work on a finite even ring much larger than every cone under consideration, with homogeneous tilt across the ring. For an arbitrary $S$ on a ring of size $>4B+4$, no extra assumption on $S$ is needed.
+
+Write $M_e(P,Q)$ for the one-pair transition before noise on individual Pauli strings and $D_t(Q)=t^{|Q|}$. Use the product over each matching for whole layers. At $e=0$ the active submatrix is constant. Choose $e_0$ small enough that any ratio of its active entries at a given $e$ is at most $1+\varepsilon_0\le2$, with $\rho=t(1+\varepsilon_0)<1$. On the set of nonidentity strings order by extension of supports, requiring the existing axes to be unchanged. Say a nonnegative array $f$ decreases at rate $\rho$ if adding any one occupied site makes it at most $\rho$ times the original value, whenever the original support is nonempty.
+
+Start with a uniform mass on all singleton Paulis. Every subsequent forward array $f$ just before a matching decreases at rate $\rho$. This follows for the update $f'=D_t M_e^\top f$. If the added output site is in an already active pair, compare the columns using the ratio bound and the extra factor $t$. If it activates a new pair, change the input on that pair from empty to nonempty and sum with column weights, which add to one. Every changed input still has the old nonempty input on other pairs, so monotonicity applies. The same proof with row weights shows that $D_t M_e$ preserves this property. Thus if $g$ is the remaining survival after a specified layer, $D_t g$ decreases at rate $\rho$, by induction backwards from $D_t{\bf1}$. Here $D_t$ on all strings means the product over the sites, independent of the matching.
+
+Differentiate the survival $Z$ of this uniform singleton start with respect to the common tilt $e$. For one gate in the product rule fix all input and output axes off that gate at its layer. The remaining factors outside the gate are nonnegative. Write $f_1,f_2$ for the sums of the forward input array over singleton and double inputs at the gate, and $g_1,g_2$ for the averages of $D_tg$ over singleton and double outputs there. Each double extends two singleton strings and each singleton has three such extensions. Hence
+\[
+                      f_2\le(3\rho/2) f_1,\qquad g_2\le\rho g_1.
+\]
+The differentiated contribution is exactly
+\[
+                    -V(f_1-2 f_2/3)(g_1-g_2)
+                          \le -V(1-\rho)^2 f_1g_1 .
+\]
+The undifferentiated active contribution at this gate is at most $(1+3\rho/2)f_1g_1$. Empty-pair contributions have zero derivative. Summing the active contributions for all gates in one layer counts every surviving trajectory at least once. Therefore $Z'(e)\le-a_1 B Z(e)$ for some $a_1>0$ depending only on $t$. At $e=0$ one has $Z(0)=q_B$ and all individual singleton starts have survival $Z$ for every $e$ by symmetry. Integrating proves (D) for singleton starts.
+
+For any other start keep one active input pair. Removing all other active pairs can only increase survival, since $D_t g$ decreases under adding any output sites to a nonempty string and the removed pair transitions before noise are stochastic. Replacing the kept input by a singleton costs at most $1+\varepsilon_0$ by the active entry ratio. This proves (D).
+
+\subsection{Excursions and a spatial tube}
+
+All constants through Appendix A.5 may depend on the fixed $t$. Consider a block of $B$ successive matchings on a ring with $n>40 B+40$ and $B$ large. All positions here refer to the physical chain. Select a site $x_0$ of the given starting support $S$. Let $\mathcal T$ be the set of gates whose centers are at distance at most $W=B^{3/4}$ from $x_0$. A path stays in the tube if all its active gates belong to $\mathcal T$. Its end support then lies within $W+1$ of $x_0$.
+
+The total untilted weight of paths leaving the tube satisfies
+\[
+           K^B(S,\text{exit})\le C_3\lambda^B e^{-b_1\sqrt B}.       \tag{E}
+\]
+Here and below a path restriction on the right argument of a transition matrix means a sum over full trajectories. If two initial sites have distance $>2B+2$, total survival is at most $q_B^2$, which suffices. Otherwise the initial support lies in an arc of length at most $4B+4$, so the entire path can be lifted to the line. If some initial site is at distance $>W/8$ from $x_0$, a singleton cannot be reached in the first $\lfloor W/20\rfloor$ steps. Indeed every occupied site has a descendant at every subsequent time and moves at most one site per step. Use (B) for those first steps and the ordinary survival bound $C_2\lambda^j$ for the rest. It remains to treat starts within $W/8$.
+
+For this case paths with any interval of $\lfloor W/20\rfloor$ consecutive steps avoiding singleton outputs have total weight at most
+$C B\lambda^B(\mu/\lambda)^{\lfloor W/20\rfloor}$ by (B) and a union bound. On the other paths every active center is within $W/20+2$ of the most recent singleton center, or within $W/8+W/20+2$ of $x_0$ before the first singleton. For a singleton at time $j$ use the center of its gate in layer $j+1$, extending the matching pattern past the end if necessary. Its future depends only on that center.
+
+Starting at a singleton, the first positive return to any singleton, with each path of length $i$ reweighted by $\lambda^{-i}$, gives a probability law for the duration and the change in center. Indeed expand $K^j h=\lambda^j h$ at the first return and use (B) for the term with none. This law has an exponential duration tail. The displacement is bounded by the duration plus one, and its conditional law given duration is symmetric by reflection around the starting bond center. Translation or switching matching parity does not change the law after recentering. Successive excursions under this law are independent. For any sequence of complete returns of total duration $i\le B$, the original weight of the prefix is the law'$s$ probability times $\lambda^i$. The following survival is at most $C_2\lambda^{B-i}$. For an arbitrary start, the first visit has total reweighted mass at most a constant by (B). Its center is within $W/8+W/20+2$ of $x_0$ on the paths under consideration.
+
+Thus it suffices to bound a centered random walk'$s$ chance of displacement $>W/2$ at any of its first $B$ returns. Each increment has exponential moments in a fixed neighborhood of zero, so its moment generating function is at most $\exp(Cu^2)$ there. Use $u=c'W/B$ with $c'>0$ small for both signs and sum over at most $B$ possible return counts. This gives $2B\exp(-c''W^2/B)$. Together with the preceding estimates it yields (E).
+
+Tilt just the gates of $\mathcal T$ by $e=B^{-7/8}$ and call the resulting product law $Q$. With $P$ the original Haar product law, the single-gate estimate
+$\mathbb E_{\rm Haar}(1-e(F-2/5))^{-1}\le1+C e^2$
+follows by expansion and centering. Consequently
+\[
+            \mathbb E_Q (dP/dQ)^2\le\exp(C e^2 B W)\le C_4 .      \tag{F}
+\]
+The tilted weight of all paths staying in the tube equals their weight under the uniform tilt. Inactive gates have identity transitions independent of the tilt. Hence their weight is at most $C\lambda^B\exp(-b_2 B^{1/8})$ by (D).
+
+\subsection{Endpoint counting and weighted survival}
+
+For a support $T$ on the circle let $g$ run through its cyclic gaps, measured in site spacings, with the unique gap $n$ for a singleton. Put
+\[
+                  J_B(T)=\sum_g\min(g,B)-B\ge0.
+\]
+Let $S_0,\ldots,S_B$ be any allowed support path with $S_0=S$, $S_B=T$, and write $A_B=\sum_{j=1}^B |S_j|$ and $H_B=\sum_{j=1}^B 1/j$. We use
+\[
+      A_B\ge (H_B/3)|S|,\qquad A_B\ge (H_B/2)|T|,
+      \qquad J_B(T)\le 2A_B .                                   \tag{G}
+\]
+Each site at time $j$ accounts for at most $2j+1$ initial sites or $2(B-j)+1$ terminal sites. For the gap estimate sum, over $0\le i<B$, the number of gaps $>i$. The terminal sites can be covered by $|S_{B-i}|$ arcs of length $2i$ in site spacings. The sites immediately following gaps $>i$ are mutually separated in cyclic order by at least $i+1$ spacings. Each such arc covers at most two of them, proving the estimate.
+
+For any fixed sufficiently large $M$ there is a fixed $a_2>0$, independent of $M$, with
+\[
+         \sum_T K^B(S,T)\exp\{a_2 J_B(T)+M|T|\}\le C_M\lambda^B   \tag{H}
+\]
+for all sufficiently large $B$ and every $S$. First work with a starting arc of length at most $4B+4$, lifting to the line as above. Consider $j$ steps avoiding singleton outputs. For any sufficiently small $u>0$, weighting these paths by $\exp(u A_j)$ gives total at most $C(\mu')^j$ with $\mu'<\lambda$. In fact (B) controls the unweighted sum, and weighting by $\exp(v A_j)$ with $v=-\log t$ gives a sum at most one, by removing the damping entirely. Hölder gives the claim for every $u>0$ with $\mu^{1-u/v}<\lambda$.
+
+For paths having no positive-time singleton visit take $j=B$. Then (G) absorbs $a_2J_B(T)+M|T|$ into $u A_B$ once $2a_2<u/2$ and $B$ is large. If the last singleton visit is at $B-j$, $0\le j<B$, its subsequent support is contained in an arc of length $2j$. Thus $J_B(T)\le 2j\le 2 A_j$ for that last segment, since the exterior gap exceeds $B$. The term $M|T|$ is absorbed on the segment for large $j$ by (G). For bounded $j$, $|T|\le2j+1$ gives a constant instead. Summing the resulting $C_M\lambda^{B-j}(\mu')^j$ bounds proves (H). If the start has two sites at distance $>2B+2$, no lift is needed. Use the upper bound $q_B^2\le C\lambda^{2B}$ in place of (B), interpolate with the undamped sum, and decrease $u$ and $a_2$ if necessary. This covers every $S$.
+
+We spell out the endpoint entropy needed in using (H). Every reachable $T$ lies in a set of $N\le(2B+1)|S|$ possible sites. For each fixed $a>0$ and all sufficiently large fixed $b$, summing over nonempty subsets of those sites gives
+\[
+        \sum_T e^{-aJ_B(T)-b|T|}\le
+                   1+C N\exp(C N e^{-aB}).                       \tag{I}
+\]
+If no gap is at least $B$, then $J_B(T)=n-B$ and the unrestricted sum is at most $e^{-a(n-B)}(1+e^{-b})^n\le1$. Otherwise choose the $r$ sites immediately following the gaps of size at least $B$. There are at most $\binom Nr$ choices. Each begins a cluster. Discard all consistency tests and sum the inner positive gaps in forward cyclic order, giving a factor per cluster at most
+$e^{-b}/(1-e^{-b}\sum_{j\ge1}e^{-aj})$. The large gaps contribute $e^{-aB(r-1)}$. Sum over $r\ge1$ to get (I).
+
+\subsection{Contraction of the expected norm}
+
+On the full nonempty Pauli array use
+\[
+                         D(v)=\sum_S e^{|S|}\|v_S\|_2 .
+\]
+Let $\mathcal L_B$ be the actual random B-layer map, with damping included. We prove
+\[
+       \mathbb E D(\mathcal L_B v)
+                \le o_B(1)\lambda^{B/2}D(v)                       \tag{J}
+\]
+uniformly for $n>40B+40$ and the two starting parities. By the triangle inequality start with one support $S$ with $\|v_S\|_2=1$.
+
+Expand the output by support paths, inserting orthogonal support projections at each step. For any deterministic subfamily of paths ending at $T$, the expected squared Euclidean norm of its sum is its positive transition weight under either $P$ or $Q$. Indeed right and left Pauli signs force equal input and output strings on every gate in the two copies. Each surviving squared term has exactly the one-path transition probability after summing over output axes. This argument allows arbitrary initial axes and applies also to paths selected by their entire history.
+
+For paths staying in the tube with $|T|\le B^{1/16}$, use Cauchy--Schwarz under $Q$ with (F) and the last estimate of Appendix A.3. This gives expected norm in each such $T$ under $P$ bounded by
+$C\lambda^{B/2}e^{-b_2 B^{1/8}/2}$. Their number times the largest norm weight is at most $\exp(O(B^{1/16}\log B))$, since only $2W+3$ terminal sites are possible. Their combined contribution is $o_B(1)\lambda^{B/2}$.
+
+All remaining paths have total $P$ weight at most
+$C_M\lambda^B e^{-b_3 B^{1/16}}$ by (E) and (H). Let $r_T$ be these restricted weights and write $W_T=a_2J_B(T)+M|T|$. Then
+\[
+ \sum_T e^{|T|}\sqrt{r_T}
+   \le \left(\sum_T e^{2|T|-W_T/2}\right)^{1/2}
+       \left(\sum_T r_T\right)^{1/4}
+       \left(\sum_T r_T e^{W_T}\right)^{1/4}.
+\]
+This bounds their expected $D$ norm. The last two factors together are bounded by $C_M\lambda^{B/2}e^{-b_3 B^{1/16}/4}$. Choose $M$ in (H) large enough for (I) with $a=a_2/2$ and $b=M/2-2$. The first factor is at most $C\sqrt{B|S|}\exp(CB|S|e^{-a B})$. Dividing by the input weight $e^{|S|}$ now proves (J).
+
+\subsection{Uniformity, initial cost and proof of (A)}
+
+To include the limit $s\downarrow0$, divide every nonempty amplitude step by $s$, so the diagonal factor becomes $s^{|P|-1}$. Denote the normalized random map by $\overline{\mathcal L}$, and the corresponding squared transition by $\bar K$, with $t^{|P|-1}$ in place of $t^{|P|}$. These normalized maps are defined at zero by continuity. Put $\bar u_B$ for the normalized singleton-to-singleton weight on the line. For $s>0$, $\bar u_B=t^{-B}u_B$ and $\bar u_B\ge(2/5)^B$. At $s=0$, $\bar u_B=(2/5)^B$.
+
+For each fixed $0<s<1$, (C) and (J) give, for all sufficiently large $B$,
+\[
+   \mathbb E D(\overline{\mathcal L}_B v)
+                      \le\tfrac14\sqrt{\bar u_B}\,D(v).           \tag{K}
+\]
+The same statement holds at zero. Indeed only paths with exactly one occupied site after every step survive there. Starts with more than one active input pair are killed. Within one pair the first step has total normalized survival $2/5$, and every remaining step has that same survival. The successive active pair centers then form a simple symmetric random walk. The survival weight outside the same tube is at most $C(2/5)^B e^{-b\sqrt B}$ by the elementary random-walk estimate in Appendix A.3. Under the tube tilt the probability weight for inside paths is at most
+$(2/5+2eV/3)(2/5-eV)^{B-1}$, allowing for a double at the start. Each final support is a singleton within $2B+1$ possible sites of the initial pair, up to an additive two. Summing after applying (F) to inside paths and ordinary Cauchy--Schwarz to outside paths proves (K).
+
+Fix $0<s_*=1-\gamma_0<1$. We may choose $B$ sufficiently large at each reference $s\in[0,s_*]$ that (K) extends to a neighborhood of $s$ in this interval with $1/2$ in place of $1/4$, uniformly over rings $n>40B+40$. We give the details since $B$ is held fixed before $n$ goes to infinity.
+
+Set $v_*=-\log s_*^2>0$, $a=v_*/8$, and choose $M$ large enough for (I) at a and $b=M-2$. Take $B$ sufficiently large that $2M/H_B\le v_*/2$. For each fixed unit-norm input support $S$ and every parameter in the interval, (G) gives
+\[
+        \sum_T e^{aJ_B(T)+M|T|}\bar K^B(S,T)\le e^{v_* B}.
+\]
+Indeed a path'$s$ normalized damping is at most $e^{-v_*(A_B-B)}$ times its undamped weight and the latter weights sum to one. Cauchy--Schwarz with (I) therefore gives
+\[
+  \mathbb E D(\overline{\mathcal L}_B v_S)
+       \le C e^{v_* B/2}\sqrt{B|S|}\exp(C B|S|e^{-a B}).
+\]
+For $B$ sufficiently large, division by $e^{|S|}$ sends this to zero uniformly as $|S|\to\infty$ at that fixed $B$. Thus the desired $1/2$ bound holds uniformly for sufficiently large input cardinalities using $\bar u_B\ge(2/5)^B$. For bounded input cardinality there are only finitely many B-step causal gate diagrams up to renaming sites and gates. Their sizes are bounded by a constant times $B^2|S|$. The normalized entries depend continuously on $s$, including zero, and the input unit spheres are compact. The expected norms are continuous uniformly over these finitely many diagrams and their input unit spheres. The same holds for $\sqrt{\bar u_B}>0$. This proves the neighborhood claim.
+
+By compactness there is a finite menu of lengths $B$ such that every $s\in[0,s_*]$ admits a choice from this menu with
+\[
+        \mathbb E D(\overline{\mathcal L}_B v)
+                           \le \tfrac12\sqrt{\bar u_B}\,D(v).      \tag{L}
+\]
+All bounds below are uniform over this menu. For the initial state, every nonempty support has precisely one nonzero coefficient equal to one. First apply $j$ layers, where $\sqrt n\le j\le\sqrt n+2B+2$ and $L-j$ is a multiple of $B$. These initial layers have expected $D$ norm $\exp(o(n))$ or smaller in the normalized model. Indeed write $\bar v$ for their output, let $a_j=v_*H_j/6$, and use (G) to obtain
+\[
+ \sum_T e^{a_j|T|}\mathbb E\|\bar v_T\|_2^2
+    =\sum_{S,T}e^{a_j|T|}\bar K^j(S,T)
+    \le e^{v_*j}(1+e^{-a_j})^n .
+\]
+For each path use $A_j\ge H_j(|S|+|T|)/6$. Cauchy--Schwarz adds the factor $(1+e^{2-a_j})^{n/2}$ after taking the square root. Since $a_j\to\infty$, both costs are subexponential.
+
+Write $J=(L-j)/B$. Conditional iteration of (L) now gives
+\[
+               \mathbb E\sqrt C
+                    \le s^L \exp(o(n))\,2^{-J}\bar u_B^{J/2}.
+\]
+For the mean, take one diagonal singleton input, restrict to paths staying at singleton supports for $j$ steps, then returning to a singleton at every block end, and finally require a diagonal axis. All these restrictions are in the positive transfer. The full ring and line agree on a B-step singleton start, and axis uniformity gives
+\[
+                   m\ge \tfrac13 s^{2L}(2/5)^j\bar u_B^J>0.
+\]
+The quotient proves (A), since $J$ is bounded below by a positive multiple of $n$. This proves the uniform statement even for $n$-dependent $s>0$ arbitrarily close to zero. At $s=0$ itself the physical mean is zero and the ratio is undefined.
+
+\subsection{High sample counts}
+
+For $Z=2^n q_i-1$ write $\mathbb E_u$ for uniform averaging over $i$ within a fixed circuit. Then $\mathbb E_u Z^2=C$, $\mathbb E_q Z=C$. For any fixed $0<\delta<1$ and any fixed positive lower bound on $km$, (A) implies
+\[
+ \Pr_{U,\,i_j\sim q}\left\{\frac1k\sum_{j=1}^k Z(i_j)
+                              \ge (1-\delta)m\right\}\le e^{-\eta' n}
+\]
+uniformly at $\gamma\ge\gamma_0$ for large $n$, with $\eta'>0$ independent of $k$. Indeed except on an exponentially rare event $C/m\le e^{-\eta n}$. Use $V=\min(Z,1)$ and $R=(Z-1)_+$. Then
+$\mathbb E_q V\le C$, $\mathbb E_q V^2\le2 C$, $\mathbb E_q R\le 2 C$.
+For the last two bounds use $(1+Z)V^2\le2 Z^2$ and $(1+Z)R\le2 Z^2$. Chebyshev on the average $V$ and Markov on the average $R$, each at half the target, give $O_\delta(C/(k m^2)+C/m)$ on the good circuits. This proves the claim. At smaller $k$ the same method gives no universal conclusion. Appendix A.7 alone does not show that no sample count is successful.
+
+
+\clearpage
+\section{Degree localization for diminishing local noise}
+
+Use the circuit, sampling event and notation of the main text. Fix \(c>0\) and \(0<\delta<1\). There exist \(A,C,a,\kappa>0\) such that for all sufficiently large even \(n\), all \(A/n\le\gamma<1\), all \(M\ge0\) and all integer \(k\ge1\) chosen in advance,
+\[
+ \begin{split}
+ \mathbb E_U\frac{\|\Pi_{>M}\Pi_{\rm diag}w_L\|^2}{D_L}
+       &\le \exp(C/\gamma-\kappa M),\\
+ 1-P_k&\ge \exp(-C/\gamma),\\
+ P_k&=\mathbb E_U\overline\Phi((1-\delta)m\sqrt{k/C_U})
+                       +O\left(e^{C/\gamma} k^{-a}+e^{-an}\right).
+ \end{split}                                                     \tag{V1}
+\]
+Here \(C_U\) denotes the collision statistic called \(C\) in that paper, to distinguish it from the generic constant. In particular, for \(\gamma n\to\infty\) no sample count gives exponentially small failure in \(n\). If \(\gamma\log k\to\infty\), the upper limit of success is at most \(1/2\). For diminishing noise these estimates leave open whether a smaller count can yield success tending to one with slower convergence.
+
+By (1) and (9) it suffices to handle \(0<\gamma\le10^{-4}\). Put \(t=(1-\gamma)^2\), \(r=16/25\). Use the last row of the table in Section 3 with
+\[
+ b_-=0.412168-0.00025,\qquad b_+=0.409600+0.00025,\qquad
+          \rho_*=b_+/b_-<1 .
+\]
+In its (6) the inverse moment \(p>0\) can be fixed independently of \(\gamma\) in this range. The proof below gives the needed control on block length, comparison with the observed norm, and the initially exponential mass. All constants in intermediate estimates can depend on \(c,\delta\), and never on \(n,\gamma\).
+
+\subsection{Survival from a singleton on the line}
+
+For the ordinary squared transfer before any normalization, let \(q_B(t)\) be the total mass after \(B\) layers started at a singleton on the infinite line. We claim
+\[
+                   q_B(t)\le r^B e^{C_1/\gamma}.                \tag{V2}
+\]
+It is enough to use undamped support paths with the multiplicative weight \(t^{\sum_{i=1}^B|S_i|}\), where \(S_i\) is the occupied set after layer \(i\). Let \(j_i\) be the length in pair positions of the shortest interval of the next matching containing \(S_i\). The initial \(j_0=1\). At \(j_i\ge2\) the leftmost and rightmost occupied pairs send a site outwards independently with probability \(4/5\), inwards alone with probability \(1/5\). Consequently
+\[
+           \mathbb E[4^{1-j_{i+1}}\mid S_i]\le r\,4^{1-j_i}.
+\]
+At \(j_i=1\) the ratio is \(2/5+(3/5)/4\le r\). Thus
+\(\Pr(j_B=j)\le r^B4^{j-1}\).
+
+Under the undamped law, conditional on the entire trajectory of the two outermost occupied \emph{sites}, at any one time all sites strictly between them are occupied independently with probability \(3/4\). To see this, sample the full Pauli output of each active pair uniformly among its 15 nonidentity strings, and leave empty pairs empty. For a boundary pair that sends an occupied site outwards, the inner site is a uniform Pauli including the identity. For one that sends only inwards, the inner site is the new extremal site. Pairs strictly between the boundary pairs start with independent uniform Pauli inputs by induction. Their outputs are again independent uniform Pauli inputs for the next slice, independent of the boundary draws. If both extremal sites are in one pair there is no interior after its update. This proves the conditional claim for the past and present endpoints. Future endpoint probabilities depend only on the current endpoints, so conditioning on them does not alter that claim. No independence across different times is asserted.
+
+On \(j_B=j\) one has \(j\le B+1\) and \(j_i\ge 3j/4\) during the last \(\lfloor j/4\rfloor+1\) layers. There are at least \(2j_i-4\) interior sites. Conditional on the extremal history, on each such layer
+\[
+ \Pr(|S_i|<j/100)
+ \le e^{6j/100}\left(\tfrac14+\tfrac34e^{-6}\right)^{3j/2-4}
+ \le C e^{-1.9j}.
+\]
+The first bound is Markov applied to \(e^{-6|S_i|}\). Excluding those events by the union bound, \(\sum|S_i|\ge j^2/400\). Since \(t\le e^{-2\gamma}\),
+\[
+ q_B(t)\le r^B\sum_{j\ge1}4^{j-1}
+       \left(e^{-\gamma j^2/200}+C(j+1)e^{-1.9j}\right).
+\]
+The second sum converges. Complete the square in the first sum and bound the centered Gaussian sum by \(1+C/\sqrt\gamma\). This proves (V2).
+
+In particular choose \(B=\lceil C_2/\gamma\rceil\) with \(C_2\) fixed sufficiently large that
+\[
+              q_B(t)^2/t^B\le b_+^B .
+\]
+Indeed \(r^2/(1-10^{-4})^2<b_+\) and the extra exponential factor per step is at most \(e^{2C_1/C_2}\). With \(R=6B+10\), taking \(A\) sufficiently large makes \(n>20R+100\). A support is compact if contained in \(R\) consecutive sites. Section 4.1 now gives mass at most \(e^{C/\gamma} b_+^h\) times the initial squared mass on each stretch of \(h\) layers with no intermediate compact visit. The exponential factor pays for an initial step and a final incomplete block.
+
+\subsection{Compression by the two extreme gates}
+
+For compact input mass \(B_i\), we need to avoid a cost exponential in the square of \(R\) in (10). For integer \(j\ge1\) let \(U_i(j)\) be the sum of squares of all normalized coefficients \(w_i\) whose occupied pairs fit in \(j\) successive pair positions of the next matching. Use \(j\le R+1\), so these short arcs lift to the line. Then \(B_i\le U_i(R+1)\), \(U_i(1)\le A_i\). For \(2\le j\le R+1\),
+\[
+ \mathbb E\left[\left(\frac{U_i(j)}{U_{i+1}(j-1)}\right)^p
+            \ \middle|\ \mathcal F_i\right]\le K\,t^{-2jp}.       \tag{V3}
+\]
+For each exact group of occupied input pairs of span between 2 and \(j\), retain a specified singleton Pauli on the inward leg of each \emph{extremal} pair. Leave all interior output indices unrestricted. By the tensor inverse estimate of Section 1, two contractions cost at most a fixed constant in the indicated inverse moment. Interior conjugations are norm-preserving on their active input blocks. The new span is at most \(j-1\), and every retained squared coefficient has damping at least \(t^{2j}\). From a span-one group retain one specified singleton. All retained groups have disjoint outputs by preservation of the active matching blocks. Apply Jensen with the fractions of input squared norm as weights to get (V3). As in Section 2, \(A_i>0\) almost surely.
+
+Iterating from \(j=R+1\) down to 2 costs at most
+\[
+ K^R \exp\big(O(|\log t| R^2)\big)\le e^{C/\gamma}.
+\]
+Thus for \(i+R\le L-1\), conditional iteration of (6) and the final diagonal comparison give
+\[
+ \mathbb E[(B_i/D_L)^p\mid\mathcal F_i]
+               \le e^{C/\gamma} b_-^{-p(L-i)},\qquad
+ \mathbb E D_L^{-p}\le K b_-^{-pL}.                              \tag{V4}
+\]
+The latter inequality uses \(A_0\ge1\) without compression.
+
+\subsection{A short initial segment}
+
+For all integers \(D\ge1\) we have the normalized estimate
+\[
+              \mathbb E\|w_D\|^2\le t^{-D}(1+t^D)^n .           \tag{V5}
+\]
+For this estimate include the identity string in the undamped squared transition and start its Markov chain from the uniform law on all \(4^n\) Pauli strings. Every matching preserves this law by double stochasticity. Write \(S_i\) for the support. In the original initial vector there is exactly one nonzero squared coefficient, of value one, per nonempty support. The undamped support transition does not depend on Pauli axes. Thus for an upper bound one may include the empty input and use weight \(3^{-|S_0|}\) per individual string. Consequently
+\[
+ \begin{split}
+ \mathbb E\|w_D\|^2
+    &\le t^{-D}4^n\mathbb E\left[3^{-|S_0|}
+                                      \prod_{i=1}^D t^{|S_i|}\right]\\
+    &\le t^{-D}4^n\mathbb E\left[(t^D/3)^{|S_0|}\right]
+       =t^{-D}(1+t^D)^n .
+ \end{split}
+\]
+The second line is generalized Hölder under the stationary marginal laws. Use reciprocal exponents proportional to \(\log3,-\log t,\ldots,-\log t\). The common support size law is binomial with success probability \(3/4\).
+
+Choose \(D=\lceil C_3/\gamma\rceil\) such that \(\log(1+e^{-2C_3})<-(c/2)\log\rho_*\). By increasing \(A\) we can arrange \(D<L\). The no-visit term \(Y_*\) of the last-visit decomposition in Section 4.3 now obeys
+\[
+             \mathbb E\|Y_*\|^2
+      \le e^{C/\gamma} b_+^{L-D}t^{-D}(1+t^D)^n .
+\]
+Indeed the positive squared transfer allows discarding the restrictions in the first segment and retaining the no-visit estimate thereafter.
+
+\subsection{Completion}
+
+Let \(z=p/(1+p)\). Equations (V4)–(V5) and Hölder give
+\[
+             \mathbb E(\|Y_*\|^2/D_L)^z\le e^{C/\gamma-\kappa_1 n}
+\]
+for some \(\kappa_1>0\). If the last compact visit was at time \(i\le L-1\), set \(h=L-i\). To reach degree above \(M\) one needs \(M<R+2h\). For \(M\ge3R+2\) this implies \(h>R+1\), so (V4) applies. The conditional squared norm bound in Appendix B.1 and (V4) give
+\[
+             \mathbb E(\|Y_i\|^2/D_L)^z\le e^{C/\gamma}\rho_*^{zh}.
+\]
+The terms are exact linear fragments selected by complementary projections. Sum by the triangle inequality at power \(2z\le1\) and bound the resulting geometric tail. Since the total squared ratio lies in \([0,1]\), this proves the first assertion in (V1) for \(3R+2\le M\le n\). For smaller \(M\) enlarge the constant \(C\) since \(R=O(1/\gamma)\). The ratio vanishes at \(M\ge n\).
+
+For uniform independent bit strings, Section 5 with \(M=\lceil C_4/\gamma\rceil\) now gives failure at least \(e^{-C_5/\gamma}\) for any \(k\) at any positive threshold. Indeed choose \(C_4\) so that the expected relative projection error is at most \(1/8\). Then at least half the circuits have error at most \(1/4\), giving failure at least \(1/(256\cdot 9^M)\) conditionally. For the normal estimate take \(M=\lfloor(\log k)/(4\log3)\rfloor\) there. The same smoothing with \(u=e^{-\kappa M/3}\) gives error at most \(O(e^{C/\gamma}k^{-a})\).
+
+Take \(A\) large enough to use (R1) in Appendix D. That estimate uses only the first three sections of this appendix and the line contraction in Appendix C. If \(km\le1\), the cost is at most \(\mathbb E_U\sqrt{C_U/m}\le e^{-\eta n}\) for some \(\eta>0\). Increase \(A\) once more so that \(C_5/\gamma\le\eta n/2\) throughout. If \(km\ge1\), success under actual draws and the averaged upper normal tail are exponentially small by the same separation and the truncation estimate in Appendix A.7. This proves (V1).
+
+\section{Two moving boundaries on the line}
+The following contraction is the line estimate of Part F of the transition supplement, specialized for use in Appendix D. Its constants are absolute.
+
+\subsection{Weighting the two boundaries of a Pauli support}
+
+Use the real Pauli coefficients of Appendix A, excluding identity. For a nonempty finite support $S$ just before a gate layer on the infinite line, let $L$ and $R$ be the physical centers of the leftmost and rightmost active gates in that layer, measured in units of the site spacing. In this section only $L$ denotes a position. Define
+\[
+                    j=(R-L)/2+1,\qquad h(S)=4^{-j}.
+\]
+For the next support $S'$ use the next matching, so both centers step by one unit. If $j\ge2$ the two outgoing steps under the ordinary undamped squared Haar transfer are independent, each outward with probability $4/5$ and inward with probability $1/5$. An outward step contributes a factor $1/2$ and an inward step a factor 2 to $h(S')/h(S)$. This applies also when the new extremal centers coincide. Therefore
+\[
+      \mathbb E\{h(S')/h(S)\}=r=16/25
+\]
+and the normalized weighted steps are independent fair signs. If $j=1$ the expected ratio is $2/5+(3/5)/4=11/20<r$. In all cases, writing $X$ for either of the two centers,
+\[
+    \mathbb E \{h(S')e^{u(X'-X)}\}
+                 \le r(\cosh u)\, h(S)                            \tag{C2}
+\]
+for all sufficiently small real $|u|$, using the strict gap in the coincident case.
+
+Alternate an ordinary Haar layer and a layer with the tilt of Appendix A.2 on its extremal active gates. The tilt parameter is $e>0$. In this calculation a path-dependent kernel is permitted. A fixed product law for actual amplitudes will be used in Appendix C.2. The law on other active gates at the second step can be either ordinary or tilted, and can be prescribed as a function of the current support. For a gate of input type $i$, where $i=1,2$ is the number of occupied input sites, the total one-site output probability is
+\[
+            p_i=2/5+e d_i,\qquad d_1=-V,\quad d_2=2V/3,
+\]
+with $V>0$ the variance in Appendix A. A distinct extremal gate has expected outward-weight factor
+\[
+             \tfrac12+\tfrac34p_i=\tfrac45+\tfrac34e d_i .
+\]
+This follows because the inward step occurs exactly for a single output on the inner side. At a coincident extremal gate the ratio is $1/4+3p_i/4$.
+
+There are absolute $b,e_0>0$ such that the two-step kernel satisfies
+\[
+                \mathbb E h(S'')\le r^2(1-b e) h(S)
+                           \qquad (0<e\le e_0).                   \tag{C3}
+\]
+Indeed if $j\ge3$ the intermediate extremal gates are distinct. Under the first-step $h$-weighted law, each intermediate extremity arrived by an outward step with probability $1/2$. On that event its type is necessarily 1 since the gate beyond the old frontier was empty. On the complementary event its $d_i$ is at most $2V/3$. Thus at each of the two gates the weighted expectation of $d_i$ is at most $-V/6$. The product of the two displayed factors has strictly negative expected linear coefficient, with uniformly bounded quadratic term. Independence of the two types is unnecessary. If $j=2$, with weighted probability $1/4$ the intermediate gates coincide, giving a fixed gap at $e=0$. If $j=1$, the initial step already has a fixed gap. All second-step ratios vary by $O(e)$ uniformly. This proves (C3).
+
+All the bounds on nonnegative path sums remain upper bounds with arbitrary damping $0\le t\le1$, since damping only multiplies transition weights by numbers in $[0,1]$. In particular the argument does not require uniform localization of a stationary conditioned process at small noise.
+
+\subsection{A contraction for actual amplitudes on a line}
+
+For a finite vector $v$ on the nonempty Pauli strings write $v_{x,y}$ for its restriction to the indicated extremal gate centers and set
+\[
+              D(v)=\sum_{x,y}2^{-((y-x)/2+1)}\|v_{x,y}\|_2 .
+\]
+The norm changes its matching after each layer. For a deterministic input and $B$ consecutive independent layers with damping denote the output by $\mathcal L_B v$. We claim
+\[
+       \mathbb E D(\mathcal L_B v)
+                       \le C r^{B/2}e^{-b'B}D(v)                  \tag{C4}
+\]
+with absolute positive constants, uniformly in $t$, $B$ and the two matching parities.
+
+Fix first a large even block length $q$, let $W=q^{3/4}$ and $e=q^{-7/8}$. By the triangle inequality we may use an input of norm one with given initial centers $x,y$, allowing arbitrary interior support, axes and linear combinations. Separate paths whose two centers stay within $W$ of their respective starts for the entire block, including the next matching at the output. Under ordinary Haar, the total squared weight times the terminal $h$ of paths which leave is at most
+\[
+                 C r^q h(S)e^{-b_1\sqrt q}.                      \tag{C5}
+\]
+In fact (C2), followed by the untilted bound at all remaining steps, gives at each step count a displacement cost at most
+$2(\cosh u)^q e^{-uW}$ for either center relative to $r^q h(S)$. Take $u=W/q$ and sum over both centers and all step counts.
+
+Tilt the gates on every second layer in the union of the two fixed tubes of width $W$ about $x,y$, leaving all others Haar. For paths that stay, all extreme gates on those layers are tilted. Thus (C3) bounds their total terminal $h$-weighted squared mass by
+\[
+               C r^q h(S)\exp(-b_2 q^{1/8}).                     \tag{C6}
+\]
+To justify the bound on restricted paths, outside the tubes replace a kernel whenever needed by one tilting its missing extreme gates. This changes no retained transition and permits (C3) on the unrestricted nonnegative sum. The inverse density squared costs at most $\exp(C q W e^2)\le C'$ under the tilted product law by Appendix A (F).
+
+In (C5)--(C6) the squared masses can equivalently be obtained by taking the expectation of the squared norm of each selected sum of actual amplitudes. Insert Pauli-string projections between layers. The ordinary and tilted laws both have left and right Pauli sign invariance on each gate, forcing both strings in a squared sum to agree at every step. This remains true for paths restricted by their entire sequence of centers. Thus one averages the stated path estimates with the squared input coefficients, whose sum is one.
+
+There are at most $(2q+1)^2$ terminal center pairs. For the exiting contribution use Cauchy--Schwarz under the ordinary law and (C5). For the staying contribution use Cauchy--Schwarz with the inverse density under the tilted law and (C6). In either case the sum over pairs costs at most $2q+1$ after taking the square root of the $h$-weighted squared mass. By the triangle inequality the combined bound is
+\[
+        C(2q+1)e^{-b_3 q^{1/8}}r^{q/2}\sqrt{h(S)} .
+\]
+Choose $q$ once so that the prefactor is less than $1/2$. Iterate by conditioning, using for a remaining shorter block only the ordinary estimate and the factor $2q+1$. This proves (C4). All line computations can be made in a finite union of light cones.
+
+
+\section{A direct separation bound from short arcs}
+Here we prove the estimate needed at the end of Appendix B. This argument uses the first three subsections of Appendix B, the contraction in Appendix C and the fixed-noise estimate in Appendix A.
+
+For each fixed $c>0$ there exist $A,\eta>0$ such that uniformly for all large even $n$ and $A/n\le\gamma<1$,
+\[
+                 \mathbb E\sqrt{C_U/m}\le e^{-\eta n},             \tag{R1}
+\]
+where $C_U$ is the collision statistic. This suffices for the vanishing-noise extension. The sharper threshold $n\gamma\ge(2/3)\log(25/16)+\epsilon$ for any fixed $\epsilon>0$ in the transition supplement is unnecessary here.
+
+Use $r=16/25$ and first take $A/n\le\gamma\le10^{-4}$. Let $R=6B+10=O(1/\gamma)$ as in Appendix B.1, with $A$ sufficiently large that $20R+100<n$. Use the ordinary amplitude norm without dividing out any factor of $s$. The compact-visit estimates there then still hold, since each layer only contributes an extra factor $s\le1$. In particular if a segment of length $h$ has no compact visit at any strictly intermediate time, the expected Euclidean output norm is at most
+\[
+                  e^{K/\gamma} b_+^{h/2}\|v\|_2                   \tag{R2}
+\]
+from any input $v$. This follows by Cauchy--Schwarz from the squared estimate, omitting the first step if needed. The same bound holds with either endpoint restricted by coordinate projection. Constants $K$ may increase between occurrences. Choose a fixed $\xi>0$ with $b_+^{1/2}\le r^{1/2}e^{-\xi}$ and $\xi\le b'$ in the line contraction (C4).
+
+Consider a block of $H\le\lfloor n/8\rfloor$ layers on the ring. We claim its random amplitude map $\mathcal L_H$ satisfies
+\[
+              \mathbb E\|\mathcal L_H v\|_2
+                \le K n^3 e^{K/\gamma} r^{H/2}e^{-\xi H}\|v\|_2.  \tag{R3}
+\]
+Decompose exactly by the first and last compact visits among the $H+1$ slices, including both boundaries. The term without any visit satisfies (R2). For given first and last visits at $i\le j$, the prefix and suffix satisfy (R2) including their endpoint restrictions. The middle segment has only the compact restrictions at its two endpoints, with no condition at intermediate times. The pieces compose by ordinary linearity, and one can estimate the norm successively by conditioning on earlier layers.
+
+For this middle segment split the compact input among at most $n$ arcs of $R$ sites, assigning each string to a single covering arc. For one arc the full cone over $j-i$ layers stays within $R+2H$ sites, leaving ample room to lift all matchings, including the next matching at the output, to the line. The line coordinates of every compact output have pair span at most $R+1$. Indeed displacements within the lifted cone are less than half a circle, so any covering short arc has the same distances on the lift. The terminal norm after the compact projection is at most $2^{R+1}$ times the line norm $D$. On the input arc there are at most $n^2$ pairs of extreme centers, so $D$ is at most $n$ times the Euclidean norm by Cauchy--Schwarz. The line contraction thus gives expected Euclidean norm at most
+\[
+          K n\, 2^{R+1} r^{(j-i)/2} e^{-\xi(j-i)}
+\]
+times the initial arc norm. In fact the input bound improves to $K\sqrt n$ by summing $4^{-d}$ over the possible spans $d$ for each left center. Summing over the at most $n$ disjointly assigned input classes by Cauchy--Schwarz costs only another factor $\sqrt n$. Thus the middle segment costs at most $K n\,2^{R+1}$ times the indicated exponential. The same bound is immediate for $i=j$. Summing over $O(n^2)$ choices proves (R3).
+
+For a fixed large $C_0$ take $D_0=\lceil C_0/\gamma\rceil$. The stationary estimate (V5) gives
+\[
+             \mathbb E\|v_{D_0}\|_2
+                 \le (1+e^{-2C_0})^{n/2}.
+\]
+Increase $A$ so that $D_0<L$. Divide the remaining layers into at most $K_c$ blocks of length at most $\lfloor n/8\rfloor$. Iterating (R3) gives
+\[
+ \log\frac{\mathbb E\sqrt{C_U}}{r^{L/2}}
+ \le -\xi L+\frac n2\log(1+e^{-2C_0})
+        +(\xi-\tfrac12\log r)D_0+K_c/\gamma+O_c(\log n).
+\]
+Choose $C_0$ so the second term is at most $\xi c n/8$ and then increase $A$ so the next two together are at most $\xi c n/4$ for large $n$. The result is at most $-\xi L/2$.
+
+For the matching mean lower bound it suffices that the ordinary singleton return weight $u_h(1)$ in Appendix A.1 at zero noise satisfies $\liminf_h u_h(1)^{1/h}\ge r$. To see this directly, take a first step to pair span two (probability $3/5$). While the span is at least two, multiplying transitions by the ratio of the span test $4^{-j}$ and dividing by $r$ gives a lazy symmetric walk with increments $-1,0,1$ of probabilities $1/4,1/2,1/4$. During $h-3$ steps require a return to span two without dropping below it. The telescoping ratio is one and the lazy walk probability is
+\[
+ 4^{-l}\left[\binom{2l}l-\binom{2l}{l+2}\right],\qquad l=h-3.
+\]
+Reflection at the first visit one level below the start gives the difference, since the free displacement has law $\operatorname{Bin}(2l,1/2)-l$. This probability decays only polynomially. Finish with both extremal pairs sending inwards, and then one singleton, of combined probability $(1/25)(2/5)$. This proves the lower bound.
+
+Fix $h$ large, then $\gamma_1\in(0,10^{-4}]$ small enough by continuity of the finite transfer that $u_h(t)\ge r^h e^{-\xi h/4}$ whenever $\gamma\le\gamma_1$. Start with a single diagonal singleton, concatenate these returns every $h$ steps, use singleton-only steps in the remainder, and require a diagonal final axis at cost $1/3$. Positivity of the averaged squared transfer gives $m\ge r^L e^{-\xi L/2}$ for all large $n$. This proves (R1) in the small-noise range. For $\gamma\ge\gamma_1$ use Appendix A.6. All constant choices can be made before specifying $n,\gamma$.
+
+The stronger threshold proved elsewhere relies on further estimates near the transition. This proof uses only short arcs and gives the claimed comparison for a sufficiently large constant $A$.
+\end{document}
